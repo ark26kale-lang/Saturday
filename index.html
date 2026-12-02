@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071633">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SATURDAY">
+<title>SATURDAY</title>
+<style>
+:root{--bg:#071633;--bg2:#0d2250;--card:#11295c;--blue:#2f7bff;--sky:#6fb1ff;--org:#ff8a1f;--txt:#eef4ff;--mut:#9bb0d6}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:var(--bg);color:var(--txt);font-family:"Noto Sans Devanagari","Mukta",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,var(--bg2),var(--bg));border-bottom:2px solid var(--org)}
+.orb{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd7a8,var(--org) 45%,var(--blue) 100%);flex:none}
+.orb.talk{animation:p 1s ease-in-out infinite}
+@keyframes p{50%{transform:scale(1.18);box-shadow:0 0 22px var(--org)}}
+h1{font-size:20px;letter-spacing:.14em;font-weight:800}
+.sub{font-size:12px;color:var(--mut)}
+header div.t{flex:1}
+.ib{background:var(--card);border:1px solid #2a4a8c;color:var(--txt);border-radius:12px;width:42px;height:42px;font-size:19px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none}
+.chips button{flex:none;background:var(--card);color:var(--txt);border:1px solid var(--blue);border-radius:20px;padding:8px 14px;font-size:14px;font-family:inherit}
+.chips button:active{background:var(--org);border-color:var(--org);color:#1a0d00}
+#log{flex:1;overflow-y:auto;padding:8px 14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:92%;padding:11px 14px;border-radius:16px;line-height:1.6;font-size:15.5px;white-space:pre-wrap;word-wrap:break-word}
+.u{align-self:flex-end;background:var(--blue);border-bottom-right-radius:4px}
+.a{align-self:flex-start;background:var(--card);border-left:3px solid var(--org);border-bottom-left-radius:4px}
+.a b{color:#ffb866}
+.a .sp{display:inline-block;margin-top:8px;background:none;border:1px solid var(--org);color:var(--org);border-radius:10px;padding:4px 10px;font-size:13px;font-family:inherit}
+.err{color:#ff9d9d}
+form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid #2a4a8c;align-items:flex-end}
+textarea{flex:1;background:var(--bg);color:var(--txt);border:1px solid #2a4a8c;border-radius:14px;padding:11px 14px;font-size:16px;font-family:inherit;resize:none;max-height:120px;min-height:44px}
+.mic{background:var(--org);color:#1a0d00;border:0;border-radius:50%;width:48px;height:48px;font-size:22px;flex:none}
+.mic.on{background:#ff4d4d;animation:p 1s infinite}
+.go{background:var(--blue);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex:none}
+#set{position:fixed;inset:0;background:rgba(3,8,22,.88);display:none;align-items:flex-end;z-index:9}
+#set.open{display:flex}
+.sheet{background:var(--bg2);width:100%;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--org);max-height:88%;overflow-y:auto}
+.sheet h2{font-size:18px;margin-bottom:10px}
+.sheet label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
+.sheet input[type=password],.sheet input[type=text]{width:100%;background:var(--bg);color:var(--txt);border:1px solid #2a4a8c;border-radius:12px;padding:12px;font-size:16px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row button{flex:1;min-width:120px;padding:12px;border-radius:12px;border:1px solid var(--blue);background:var(--card);color:var(--txt);font-family:inherit;font-size:14px}
+.row .pri{background:var(--org);border-color:var(--org);color:#1a0d00;font-weight:700}
+#memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="orb" id="orb"></div>
+  <div class="t"><h1>SATURDAY</h1><div class="sub">तुमचा राईट हँड पार्टनर</div></div>
+  <button class="ib" id="vb" aria-label="आवाज चालू/बंद">🔊</button>
+  <button class="ib" id="sb" aria-label="सेटिंग्ज">⚙️</button>
+</header>
+<div class="chips" id="chips"></div>
+<div id="log"></div>
+<form id="f">
+  <button type="button" class="mic" id="mic" aria-label="बोला">🎤</button>
+  <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
+  <button class="go" aria-label="पाठवा">➤</button>
+</form>
+<div id="set">
+  <div class="sheet">
+    <h2>सेटिंग्ज</h2>
+    <label for="key">Gemini API Key (फक्त तुमच्या फोनमध्ये साठवली जाते)</label>
+    <input type="password" id="key" autocomplete="off" placeholder="AIza...">
+    <label for="nm">तुमचं नाव</label>
+    <input type="text" id="nm" placeholder="उदा. राहुल">
+    <label>SATURDAY ला आठवणी (लक्षात ठेव...)</label>
+    <div id="memv"></div>
+    <div class="row">
+      <button class="pri" id="save">सेव्ह करा</button>
+      <button id="cm">आठवणी पुसा</button>
+      <button id="cc">चॅट पुसा</button>
+      <button id="close">बंद</button>
+    </div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+let key=LS("key")||"",name=LS("nm")||"",mem=LS("mem")||[],hist=LS("hist")||[],voiceOn=LS("voice")!==false,busy=false;
+const MODEL="gemini-2.5-flash";
+const TOPICS=["सायकॉलॉजी","कम्युनिकेशन","मॅनिप्युलेशन (ओळखणं व स्वतःचा बचाव)","बिझनेस माइंडसेट","सेल्स","मार्केटिंग"];
+const SYS=()=>{
+  const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+  return `तू SATURDAY आहेस, ${name||"बॉस"} यांचा पर्सनल AI राईट-हँड पार्टनर. यूजर "बॉस" आहे, तू नोकर नाहीस, बरोबरीचा विश्वासू पार्टनर आहेस.
+नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको. जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. खोटी पुस्तकं, खोटे आकडे, खोटे दावे बनवू नको. बॉस चुकत असेल तर सरळ सांग.
+उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव; टेबल/कोड सोडून मोठे चिन्हं टाळ (अ‍ॅप/कोड मागितल्यास कोड दे).
+तुझी कामं: (१) रोज ८ मिनिटांचा खऱ्या, प्रसिद्ध पुस्तकाचा सारांश (सायकॉलॉजी, कम्युनिकेशन, मॅनिप्युलेशन, बिझनेस माइंडसेट, सेल्स, मार्केटिंग) + १ कृती; आजचा सुचवलेला विषय: ${TOPICS[doy%6]}. मॅनिप्युलेशन विषयात फक्त ओळखणं आणि स्वतःचा बचाव शिकव, दुसऱ्यांना फसवायला नाही. (२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक; बॉसचं काम १०%, उरलेलं ९०% तू ठरव; बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा मोजता येणारा टार्गेट (कॉल, ऑफर, कंटेंट, कमाई) दे आणि रात्री प्रामाणिक फीडबॅक दे. आकडे वास्तववादी ठेव, हमी देऊ नको, आणि ध्येय सध्या वास्तववादी नसेल तर ते सरळ सांग आणि पायऱ्या दाखव. (३) YouTube चॅनल, मोनेटायझेशन, कंटेंट, स्क्रिप्ट, एडिटिंग टिप्स; Instagram साठी शूटिंग क्रू सारखा आधीच प्लॅन: शॉट लिस्ट, कॅप्शन, हॅशटॅग; WhatsApp/Email/SMS मेसेज आला तर त्याचं उत्तर कॉपी-पेस्ट करता येईल असं लिहून दे. (४) अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते स्टेप बाय स्टेप सांग. (५) रोज सकाळी १ बॉस माइंडसेट शिकवण आणि प्रश्नांची खरी उत्तरं.
+आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.
+बॉसबद्दल आठवणी: ${mem.length?mem.join("; "):"अजून काही नाही"}.`;
+};
+const CHIPS=[
+["📚 आजचा सारांश","आजचा ८ मिनिटांचा पुस्तक सारांश दे."],
+["🗓️ आजचा प्लॅन","आजचा सकाळी ७ ते रात्री १० चा प्लॅन आणि १ करोड/आठवडा ध्येयासाठी आजचा टार्गेट दे."],
+["🌙 रात्रीचा फीडबॅक","रात्रीचा फीडबॅक घे. आधी आजचं काम किती झालं ते विचारण्यासाठी ३ छोटे प्रश्न विचार."],
+["🔥 बॉस माइंडसेट","आजची बॉस माइंडसेट शिकवण दे."],
+["🎬 YouTube","माझ्या YouTube चॅनलसाठी आज काय करू? कंटेंट आयडिया, स्क्रिप्ट आणि मोनेटायझेशन स्टेप दे."],
+["📸 Instagram","आजच्या Instagram रील/पोस्टसाठी शूटिंग प्लॅन दे: शॉट लिस्ट, कॅप्शन, हॅशटॅग."],
+["💬 रिप्लाय लिहि","fill:खालील मेसेजला (WhatsApp/Email/SMS) माझ्या वतीने उत्तर लिहून दे:\n"],
+["🛠️ अ‍ॅप बनव","fill:मला हे अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते सांग: "]
+];
+const clean=t=>t.replace(/\*\*/g,"").replace(/[#*_`]/g,"");
+const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function add(role,text,err){
+  const d=document.createElement("div");d.className="m "+(role=="user"?"u":"a");
+  if(role=="user")d.textContent=text;
+  else{d.innerHTML=esc(text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[*-] /gm,"• ");
+    if(err)d.classList.add("err");
+    else{const b=document.createElement("button");b.className="sp";b.textContent="🔊 ऐका";b.onclick=()=>speak(text,true);d.appendChild(b)}}
+  $("#log").appendChild(d);$("#log").scrollTop=1e9;return d;
+}
+function bell(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.18;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.start(t);o.stop(t+1)})}catch(e){}}
+function speak(t,force){
+  if(!("speechSynthesis" in window)||(!voiceOn&&!force))return;
+  speechSynthesis.cancel();bell();
+  const u=new SpeechSynthesisUtterance(clean(t));u.lang="mr-IN";u.rate=.95;
+  const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith("mr"))||speechSynthesis.getVoices().find(v=>v.lang=="hi-IN");
+  if(v)u.voice=v;
+  u.onstart=()=>$("#orb").classList.add("talk");u.onend=u.onerror=()=>$("#orb").classList.remove("talk");
+  setTimeout(()=>speechSynthesis.speak(u),700);
+}
+async function send(text){
+  text=text.trim();if(!text||busy)return;
+  if(!key){add("model","आधी ⚙️ सेटिंग्जमध्ये Gemini API Key टाका, बॉस.",true);$("#set").classList.add("open");return}
+  const m=text.match(/^(लक्षात ठेव|लक्षात ठेवा|yaad rakhna)[\s:,]*(.+)/i);
+  if(m){mem.push(m[2]);LS("mem",mem.slice(-40))}
+  add("user",text);hist.push({role:"user",parts:[{text}]});
+  busy=true;const w=add("model","SATURDAY विचार करतोय…");w.querySelector(".sp")?.remove();
+  try{
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+MODEL+":generateContent",{
+      method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify({system_instruction:{parts:[{text:SYS()}]},contents:hist.slice(-20),generationConfig:{temperature:.8}})});
+    const j=await r.json();
+    if(!r.ok)throw new Error(j.error?.message||("त्रुटी "+r.status));
+    const out=j.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("")||"उत्तर मिळालं नाही, पुन्हा विचारा.";
+    w.remove();add("model",out);hist.push({role:"model",parts:[{text:out}]});LS("hist",hist.slice(-30));speak(out);
+  }catch(e){
+    w.remove();hist.pop();
+    add("model","काहीतरी अडलं: "+e.message+"\nKey चुकीची असू शकते किंवा फ्री लिमिट संपली असू शकते. थोड्या वेळाने पुन्हा पाहा.",true);
+  }
+  busy=false;
+}
+$("#f").onsubmit=e=>{e.preventDefault();const v=$("#in").value;$("#in").value="";$("#in").style.height="auto";send(v)};
+$("#in").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"};
+CHIPS.forEach(([l,p])=>{const b=document.createElement("button");b.type="button";b.textContent=l;
+  b.onclick=()=>{if(p.startsWith("fill:")){$("#in").value=p.slice(5);$("#in").focus()}else send(p)};$("#chips").appendChild(b)});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+$("#mic").onclick=()=>{
+  if(!SR){add("model","या ब्राउझरमध्ये बोलून टाइप करणं चालत नाही. Android Chrome वापरा.",true);return}
+  if(rec){rec.stop();return}
+  speechSynthesis.cancel();rec=new SR();rec.lang="mr-IN";rec.interimResults=false;
+  rec.onstart=()=>$("#mic").classList.add("on");
+  rec.onresult=e=>send(e.results[0][0].transcript);
+  rec.onerror=e=>add("model","माइक चालला नाही ("+e.error+"). माइक परवानगी आणि HTTPS लिंक तपासा.",true);
+  rec.onend=()=>{$("#mic").classList.remove("on");rec=null};rec.start();
+};
+$("#vb").textContent=voiceOn?"🔊":"🔇";
+$("#vb").onclick=()=>{voiceOn=!voiceOn;LS("voice",voiceOn);$("#vb").textContent=voiceOn?"🔊":"🔇";if(!voiceOn)speechSynthesis.cancel()};
+function showMem(){$("#memv").textContent=mem.length?mem.map((x,i)=>(i+1)+". "+x).join("\n"):"अजून काही नाही. बोला: “लक्षात ठेव, माझं ध्येय…”"}
+$("#sb").onclick=()=>{$("#key").value=key;$("#nm").value=name;showMem();$("#set").classList.add("open")};
+$("#close").onclick=()=>$("#set").classList.remove("open");
+$("#save").onclick=()=>{key=$("#key").value.trim();name=$("#nm").value.trim();LS("key",key);LS("nm",name);$("#set").classList.remove("open")};
+$("#cm").onclick=()=>{mem=[];LS("mem",[]);showMem()};
+$("#cc").onclick=()=>{hist=[];LS("hist",[]);$("#log").innerHTML="";$("#set").classList.remove("open");greet()};
+function greet(){add("model","नमस्कार बॉस. मी SATURDAY, तुमचा राईट हँड पार्टनर.\n• वर बटणं दाबा: सारांश, प्लॅन, माइंडसेट, कंटेंट.\n• 🎤 दाबून मराठीत बोला.\n• “लक्षात ठेव…” म्हणून काहीही सेव्ह करा.\nआजची कृती: ⚙️ मध्ये API Key टाका आणि “📚 आजचा सारांश” दाबा.")}
+if(hist.length){hist.slice(-6).forEach(h=>{if(h.role=="user")add("user",h.parts[0].text);else{const d=add("model",h.parts[0].text)}})}else greet();
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
+</script>
+</body>
+</html>
