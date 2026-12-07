@@ -1,0 +1,13 @@
+{"audio":[
+{"id":"whoosh","name":"Whoosh","file":"assets/whoosh.mp3"},
+{"id":"boom","name":"Cinematic Boom","file":"assets/boom.mp3"},
+{"id":"impact","name":"Impact","file":"assets/impact.mp3"},
+{"id":"thunder","name":"Thunder","file":"assets/thunder.mp3"},
+{"id":"heartbeat","name":"Heartbeat","file":"assets/heartbeat.mp3"},
+{"id":"camera","name":"Camera Shutter","file":"assets/camera.mp3"},
+{"id":"swipe","name":"Swipe","file":"assets/swipe.mp3"},
+{"id":"riser","name":"Riser","file":"assets/riser.mp3"},
+{"id":"drop","name":"Drop","file":"assets/drop.mp3"},
+{"id":"glitch","name":"Glitch Sound","file":"assets/glitch.mp3"},
+{"id":"magic","name":"Magic Sound","file":"assets/magic.mp3"}
+]}
