@@ -277,15 +277,30 @@ async function send(text){
       if(voiceOn){
         for(;;){
           const rest=acc.slice(sent);
-          const m=rest.match(/^[\s\S]{10,}?[।.!?\n]/);
-          if(!m)break;
-          let chunk=m[0];
-          Spk.add(chunk);
-          sent+=chunk.length;
+          if(!rest.trim()) break;
+          
+          let m;
+          const isFirst = (sent === 0);
+          
+          if (isFirst && !/[।.!?\n]/.test(rest)) {
+            // पहिला आवाज १२-१५ अक्षरांनंतर लगेच येण्यासाठी
+            m = rest.match(/^[\s\S]{12,}?(?=\s)/);
+            if(m) m[0] = m[0] + " "; 
+          } else {
+            // पूर्ण वाक्य झाल्यावर (। . ! ? \n)
+            m = rest.match(/^[\s\S]+?[।.!?\n]/);
+          }
+          
+          if(!m) break;
+          
+          let chunk = m[0].trim();
+          if(chunk) Spk.add(chunk);
+          sent += m[0].length;
         }
-        if(fin&&acc.slice(sent).trim()){
-          Spk.add(acc.slice(sent));
-          sent=acc.length;
+        
+        if(fin && acc.slice(sent).trim()){
+          Spk.add(acc.slice(sent).trim());
+          sent = acc.length;
         }
       }
     };
@@ -347,109 +362,171 @@ async function gem(model,body){
 }
 const DEFSTYLE="Speak in fluent, authentic standard Maharashtrian Marathi with perfect native pronunciation, like an educated young Maharashtrian woman aged 18 to 24 with a deep, warm, rich, clear voice. Sound like a confident, friendly, premium professional presenter talking personally to one listener: natural human rhythm, smooth conversational flow, soft natural breathing, realistic pauses, emphasis and pitch variation, never robotic, no artificial stretching of words, minimal English mixing. Adapt emotion to the content: warm for greetings, energetic and persuasive for offers, calm and reassuring when helping, clear and confident when explaining, heartfelt when thanking. Read aloud only the transcript after the colon and never read these instructions";
 let spkId=0,chain=Promise.resolve();const bufCache={};
-function chunks(t){
-  t=clean(t);
-  const o=[];
-  const sentences = t.split(/(?<=[।.!?\n])\s+/);
-  let currentChunk = "";
-  for(let s of sentences){
-    if(!s.trim()) continue;
-    if(s.length > 150) {
-      const parts = s.split(/(?<=[,])\s+/);
-      for(let p of parts) {
-        if((currentChunk + p).length > 150 && currentChunk) { o.push(currentChunk.trim()); currentChunk = p; }
-        else { currentChunk += (currentChunk ? " " : "") + p; }
+
+function splitChunks(t) {
+  const arr = [];
+  const sentences = t.match(/[^।.!?\n]+[।.!?\n]?/g) || [t];
+  for (let s of sentences) {
+    s = s.trim();
+    if (!s) continue;
+    if (s.length > 150) {
+      const parts = s.match(/[^,]+,?/g) || [s];
+      for (let p of parts) {
+        p = p.trim();
+        if(p) arr.push(p);
       }
     } else {
-      if((currentChunk + s).length > 150 && currentChunk) { o.push(currentChunk.trim()); currentChunk = s; }
-      else { currentChunk += (currentChunk ? " " : "") + s; }
+      arr.push(s);
     }
   }
-  if(currentChunk.trim()) o.push(currentChunk.trim());
-  return o;
+  return arr;
 }
+
 async function gbuf(t){
   const cfg=l=>({contents:[{parts:[{text:(S.style||DEFSTYLE)+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{...(l?{languageCode:"mr-IN"}:{}),voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice||"Sulafat"}}}}});
   const ms=[S.tts||"gemini-3.1-flash-tts-preview","gemini-2.5-flash-preview-tts"];let er;
-  for(let a=0;a<3;a++){
+  for(let a=0;a<2;a++){
     for(const M of ms)for(const l of[true,false]){try{const j=await gem(M,cfg(l));const b=atob(j.candidates[0].content.parts.find(p=>p.inlineData).inlineData.data),n=b.length>>1,buf=audioCtx.createBuffer(1,n,24000),ch=buf.getChannelData(0);for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}return buf}catch(e){er=e;if(/quota|429|exhaust|rate/i.test(String(e.message)))break}}
-    await new Promise(r=>setTimeout(r,1500*(a+1)))}
+    await new Promise(r=>setTimeout(r,1000*(a+1)))}
   throw er}
+
 function play(buf,id){return new Promise(res=>{if(id!==spkId)return res();const s=audioCtx.createBufferSource();s.buffer=buf;s.connect(audioCtx.destination);cur=s;s.onended=res;audioCtx.resume();s.start()})}
-const Spk={q:[],busy:false,warned:false,playTime:0,currentSource:null,
- reset(){
-   spkId++;this.q=[];this.busy=false;this.warned=false;this.playTime=0;
-   if(this.currentSource)try{this.currentSource.stop()}catch(e){}
-   if(cur)try{cur.stop()}catch(e){}
-   if("speechSynthesis" in window)speechSynthesis.cancel();
-   $("#orb").classList.remove("talk");
-   $("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE";
- },
- async gen(item){
-   if(item.status==="loading"||item.status==="ready")return;
-   item.status="loading";
-   try{
-     const buf=await gbuf(item.t);
-     item.buf=buf;item.status="ready";
-     this.run();
-   }catch(e){
-     item.status="error";
-     if(!this.warned && /quota|429|exhaust|rate/i.test(String(e.message))){
-       this.warned=true;$("#stat").textContent="SATURDAY // आवाजाची फ्री मर्यादा संपली";
-     }
-     this.run();
-   }
- },
- add(t,f){
-   if(!voiceOn&&!f)return;
-   t=clean(t).trim();if(t.length<2)return;
-   audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-   const chunksArr=chunks(t);
-   for(let c of chunksArr){
-     const item={t:c,status:"pending",buf:null};
-     this.q.push(item);
-     this.gen(item);
-   }
-   this.run();
- },
- run(){
-   if(this.busy||!this.q.length||!audioCtx)return;
-   this.busy=true;
-   const id=spkId;
-   
-   const pump=()=>{
-     if(id!==spkId||!this.q.length){this.busy=false;return;}
-     const item=this.q[0];
-     
-     if(item.status==="ready"){
-       this.q.shift();
-       const src=audioCtx.createBufferSource();
-       src.buffer=item.buf;
-       src.playbackRate.value=1.15;
-       src.connect(audioCtx.destination);
-       
-       const now=audioCtx.currentTime;
-       const startAt=Math.max(now+0.05, this.playTime);
-       src.start(startAt);
-       this.playTime=startAt+(item.buf.duration/1.15);
-       
-       this.currentSource=src;
-       $("#orb").classList.add("talk");
-       
-       src.onended=()=>{
-         if(id===spkId) pump();
-         if(this.q.length===0 && id===spkId) $("#orb").classList.remove("talk");
-       };
-     } else if(item.status==="error"){
-       this.q.shift();
-       pump();
-     } else {
-       setTimeout(pump,50);
-     }
-   };
-   pump();
- }};
-function speak(t,force){if(!voiceOn&&!force)return;Spk.reset();bell();chunks(t).forEach(x=>Spk.add(x,force))}
+
+const Spk = {
+  q: [], 
+  generating: false,
+  currentSource: null,
+  nextPlayTime: 0,
+  warned: false,
+  
+  reset() {
+    spkId++;
+    this.q = [];
+    this.generating = false;
+    this.nextPlayTime = 0;
+    this.warned = false;
+    if (this.currentSource) try { this.currentSource.stop(); } catch(e){}
+    if (cur) try { cur.stop(); } catch(e){}
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    $("#orb").classList.remove("talk");
+    $("#stat").textContent = wakeOn ? "SATURDAY // HEY SATURDAY म्हणा" : "SATURDAY // ONLINE";
+  },
+
+  async genNext() {
+    if (this.generating) return;
+    const id = spkId;
+    
+    const activeCount = this.q.filter(x => x.status === "ready" || x.status === "loading").length;
+    if (activeCount >= 2) return; // API लिमिट वाचवण्यासाठी फक्त २ चंक्स
+    
+    const item = this.q.find(x => x.status === "pending");
+    if (!item) return;
+    
+    this.generating = true;
+    item.status = "loading";
+    try {
+      const buf = await gbuf(item.t);
+      if (id !== spkId) return;
+      item.buf = buf;
+      item.status = "ready";
+      this.run(); 
+    } catch (e) {
+      if (id !== spkId) return;
+      item.status = "error";
+      if (!this.warned && /quota|429|exhaust|rate/i.test(String(e.message))) {
+        this.warned = true;
+        $("#stat").textContent = "SATURDAY // आवाजाची फ्री मर्यादा संपली";
+      }
+      this.run();
+    }
+    if (id === spkId) {
+      this.generating = false;
+      this.genNext();
+    }
+  },
+
+  add(t, force) {
+    if (!voiceOn && !force) return;
+    t = clean(t).trim();
+    if (t.length < 2) return;
+    
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+
+    const parts = splitChunks(t);
+    for (let p of parts) {
+      this.q.push({ t: p, status: "pending", buf: null });
+    }
+    this.run();
+    this.genNext();
+  },
+
+  run() {
+    if (!audioCtx) return;
+    const id = spkId;
+    
+    const pump = () => {
+      if (id !== spkId) return;
+      
+      if (this.q.length === 0) {
+        $("#orb").classList.remove("talk");
+        return;
+      }
+      
+      const item = this.q[0];
+      
+      if (item.status === "ready") {
+        this.q.shift();
+        
+        const src = audioCtx.createBufferSource();
+        src.buffer = item.buf;
+        src.playbackRate.value = 1.15; // नैसर्गिक वेग
+        src.connect(audioCtx.destination);
+        
+        const now = audioCtx.currentTime;
+        // Gapless Playback (जिरोंड न पडता सलग वाजणे)
+        const startAt = Math.max(now + 0.05, this.nextPlayTime);
+        src.start(startAt);
+        this.nextPlayTime = startAt + (item.buf.duration / 1.15);
+        
+        this.currentSource = src;
+        $("#orb").classList.add("talk");
+        
+        src.onended = () => {
+          if (id === spkId) {
+            if (this.q.length === 0 && !this.generating) {
+              $("#orb").classList.remove("talk");
+            }
+            pump();
+          }
+        };
+        
+        this.genNext();
+        pump();
+        
+      } else if (item.status === "error") {
+        this.q.shift();
+        pump();
+      } else {
+        setTimeout(pump, 50);
+      }
+    };
+    
+    pump();
+  }
+};
+
+function speak(t,force){
+  if(!voiceOn&&!force)return;
+  Spk.reset();
+  bell();
+  Spk.add(t, force);
+}
+
 async function gapi(u,o={}){
   if(!gtok||gtok.exp<Date.now())throw new Error("Google कनेक्शन संपलं. ⚙️ मध्ये Google कनेक्ट करा दाबा.");
   const r=await fetch(u,{...o,headers:{Authorization:"Bearer "+gtok.t,"Content-Type":"application/json"}});
