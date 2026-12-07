@@ -1,6 +1,5 @@
 /* ============================================================
-   SATURDAY — Studio Pro v2.0
-   Full-feature editor. Offline-capable. GitHub-effects-driven.
+   SATURDAY — Studio Pro v3.0 (AI Auto Video + Image Support)
    ============================================================ */
 (function(){
 "use strict";
@@ -8,17 +7,10 @@ if(window.__SATURDAY_STUDIOPRO__)return;
 window.__SATURDAY_STUDIOPRO__=true;
 
 const RATIO={"9:16":[1080,1920],"1:1":[1080,1080],"16:9":[1920,1080]};
-const EFFECTS_BASE=(localStorage.getItem("fx_base")||"https://cdn.jsdelivr.net/gh/ark26kale-lang/Saturday@main/");
-/* ---------- STATE ---------- */
-const S={
-  v:[], t:[], a:[], vfx:[], trans:[],
-  cur:0, play:false, ratio:"9:16",
-  exporting:false, sel:-1, selType:"", selIdx:-1,
-  history:[], histIdx:-1,
-  autosaveTimer:null
-};
+const EFFECTS_BASE="https://cdn.jsdelivr.net/gh/ark26kale-lang/Saturday@main/";
 
-/* ---------- FILTERS fallback (net नसेल तर) ---------- */
+const S={ v:[], t:[], a:[], vfx:[], trans:[], cur:0, play:false, ratio:"9:16", exporting:false, sel:-1, selType:"", selIdx:-1, history:[], histIdx:-1, autosaveTimer:null };
+
 let FILTERS=[["","— काही नाही —",""]];
 let TANIMS=[["none","स्थिर"]];
 let VFX_LIB=[];
@@ -28,36 +20,18 @@ let AUDIO_FX=[];
 async function loadEffectPack(){
   try{
     const mf=await fetch(EFFECTS_BASE+"manifest.json").then(r=>r.json());
-    if(mf.files.filters){
-      const f=await fetch(EFFECTS_BASE+mf.files.filters).then(r=>r.json());
-      FILTERS=f.filters.map(x=>[x.id,x.name,x.css]);
-    }
-    if(mf.files.vfx){
-      const v=await fetch(EFFECTS_BASE+mf.files.vfx).then(r=>r.json());
-      VFX_LIB=v.vfx;
-    }
-    if(mf.files.transitions){
-      const t=await fetch(EFFECTS_BASE+mf.files.transitions).then(r=>r.json());
-      TRANS_LIB=t.transitions;
-    }
-    if(mf.files.textanim){
-      const a=await fetch(EFFECTS_BASE+mf.files.textanim).then(r=>r.json());
-      TANIMS=a.textanim.map(x=>[x.id,x.name]);
-    }
-    if(mf.files.audio){
-      const au=await fetch(EFFECTS_BASE+mf.files.audio).then(r=>r.json());
-      AUDIO_FX=au.audio.map(x=>({...x,file:EFFECTS_BASE+x.file}));
-    }
-    console.log("✅ Loaded:",{filters:FILTERS.length,vfx:VFX_LIB.length,trans:TRANS_LIB.length,text:TANIMS.length,audio:AUDIO_FX.length});
-    return true;
-  }catch(e){console.warn("Pack load:",e.message);return false;}
+    if(mf.files.filters){ const f=await fetch(EFFECTS_BASE+mf.files.filters).then(r=>r.json()); FILTERS=f.filters.map(x=>[x.id,x.name,x.css]); }
+    if(mf.files.vfx){ const v=await fetch(EFFECTS_BASE+mf.files.vfx).then(r=>r.json()); VFX_LIB=v.vfx; }
+    if(mf.files.transitions){ const t=await fetch(EFFECTS_BASE+mf.files.transitions).then(r=>r.json()); TRANS_LIB=t.transitions; }
+    if(mf.files.textanim){ const a=await fetch(EFFECTS_BASE+mf.files.textanim).then(r=>r.json()); TANIMS=a.textanim.map(x=>[x.id,x.name]); }
+    if(mf.files.audio){ const au=await fetch(EFFECTS_BASE+mf.files.audio).then(r=>r.json()); AUDIO_FX=au.audio.map(x=>({...x,file:EFFECTS_BASE+x.file})); }
+    console.log("✅ Pack loaded");
+  }catch(e){console.warn("Pack load:",e.message);}
 }
 
-/* ---------- Audio Context ---------- */
 let AC=null;
 const getAC=()=>{if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;};
 
-/* ---------- CSS ---------- */
 const CSS=`
 #spro{position:fixed;inset:0;background:linear-gradient(160deg,#0a0a14,#05050a);display:none;flex-direction:column;z-index:20;color:#e8e8f0;font-family:Mukta,system-ui,sans-serif}
 #spro.open{display:flex}
@@ -104,8 +78,8 @@ const CSS=`
 const HTML=`
 <div class="sp-top">
   <button id="spBack" class="dng">← बंद</button>
-  <button id="spAddV" class="pri">➕ व्हिडिओ</button>
-  <input type="file" id="spFileV" accept="video/*" multiple hidden>
+  <button id="spAddV" class="pri">➕ व्हिडिओ/फोटो</button>
+  <input type="file" id="spFileV" accept="video/*,image/*" multiple hidden>
   <button id="spAddT">🔤 टेक्स्ट</button>
   <button id="spAddA">🎵 ऑडिओ</button>
   <input type="file" id="spFileA" accept="audio/*" multiple hidden>
@@ -123,7 +97,6 @@ const HTML=`
   <button data-tab="text">🔤 टेक्स्ट</button>
   <button data-tab="transitions">🔀 ट्रान्झिशन</button>
   <button data-tab="audio">🔊 ऑडिओ</button>
-  <button data-tab="ai">🤖 AI</button>
 </div>
 <div class="sp-cv"><canvas id="spro-canvas"></canvas></div>
 <div class="sp-transport">
@@ -133,39 +106,19 @@ const HTML=`
 </div>
 <div class="sp-tl" id="spTL"></div>
 <div class="sp-props" id="spProps"></div>
-<div class="sp-tab-content" id="tab-filters">
-  <div class="fx-grid" id="fx-filters"></div>
-</div>
-<div class="sp-tab-content" id="tab-vfx">
-  <div class="fx-grid" id="fx-vfx"></div>
-</div>
+<div class="sp-tab-content" id="tab-filters"><div class="fx-grid" id="fx-filters"></div></div>
+<div class="sp-tab-content" id="tab-vfx"><div class="fx-grid" id="fx-vfx"></div></div>
 <div class="sp-tab-content" id="tab-text">
   <div style="display:flex;gap:6px;margin-bottom:6px"><button class="fx-btn" id="spAddTextFast" style="flex:1">➕ टेक्स्ट जोडा</button></div>
   <div class="fx-grid" id="fx-textanim"></div>
 </div>
-<div class="sp-tab-content" id="tab-transitions">
-  <div class="fx-grid" id="fx-trans"></div>
-</div>
+<div class="sp-tab-content" id="tab-transitions"><div class="fx-grid" id="fx-trans"></div></div>
 <div class="sp-tab-content" id="tab-audio">
   <div style="font-size:11px;color:#8888b8;margin-bottom:6px">ऑडिओ इफेक्ट्स — क्लिप निवडल्यावर लागू होतील</div>
   <div class="fx-grid" id="fx-audio"></div>
 </div>
-<div class="sp-tab-content" id="tab-ai">
-  <div class="fx-grid">
-    <button class="fx-btn" data-ai="caption">🎯 ऑटो कॅप्शन</button>
-    <button class="fx-btn" data-ai="script">📝 स्क्रिप्ट</button>
-    <button class="fx-btn" data-ai="hook">🎣 हुक</button>
-    <button class="fx-btn" data-ai="voice">🎙️ व्हॉइसओव्हर</button>
-    <button class="fx-btn" data-ai="beatsync">🥁 बीट सिंक</button>
-    <button class="fx-btn" data-ai="highlight">⭐ हायलाइट</button>
-    <button class="fx-btn" data-ai="enhance">🎨 एन्हान्स</button>
-    <button class="fx-btn" data-ai="translate">🌐 ट्रान्सलेट</button>
-  </div>
-  <div style="font-size:10.5px;color:#8888b8;margin-top:8px">AI सुविधा Gemini API वापरतात. ⚙️ मध्ये Key असणं आवश्यक.</div>
-</div>
 `;
 
-/* ---------- Mount ---------- */
 const st=document.createElement("style");st.textContent=CSS;document.head.appendChild(st);
 const wrap=document.createElement("div");wrap.id="spro";wrap.innerHTML=HTML;document.body.appendChild(wrap);
 
@@ -173,34 +126,23 @@ const $c=document.getElementById("spro-canvas"), $g=$c.getContext("2d");
 const $tl=document.getElementById("spTL"), $props=document.getElementById("spProps");
 
 let W=1080, H=1920;
-const R=RATIO[S.ratio];
-W=R[0];H=R[1];$c.width=W;$c.height=H;
+const R=RATIO[S.ratio]; W=R[0];H=R[1];$c.width=W;$c.height=H;
 
-/* ---------- History ---------- */
 function snap(){
   if(S.histIdx<S.history.length-1)S.history=S.history.slice(0,S.histIdx+1);
   S.history.push(JSON.stringify(serializeProject()));
   if(S.history.length>30)S.history.shift();
   S.histIdx=S.history.length-1;
 }
-function undo(){
-  if(S.histIdx<=0)return;
-  S.histIdx--;
-  try{const d=JSON.parse(S.history[S.histIdx]);restoreProject(d);}catch(e){}
-}
-function redo(){
-  if(S.histIdx>=S.history.length-1)return;
-  S.histIdx++;
-  try{const d=JSON.parse(S.history[S.histIdx]);restoreProject(d);}catch(e){}
-}
+function undo(){ if(S.histIdx<=0)return; S.histIdx--; try{const d=JSON.parse(S.history[S.histIdx]);restoreProject(d);}catch(e){} }
+function redo(){ if(S.histIdx>=S.history.length-1)return; S.histIdx++; try{const d=JSON.parse(S.history[S.histIdx]);restoreProject(d);}catch(e){} }
 document.getElementById("spUndo").onclick=undo;
 document.getElementById("spRedo").onclick=redo;
 
-/* ---------- Serialize (for undo/save) ---------- */
 function serializeProject(){
   return {
     ratio:S.ratio,
-    v:S.v.map(c=>({src:c.video.src,start:c.start,end:c.end,filter:c.filter,speed:c.speed,volume:c.volume,reverse:c.reverse})),
+    v:S.v.map(c=>({src:c.video.src,start:c.start,end:c.end,filter:c.filter,speed:c.speed,volume:c.volume,reverse:c.reverse,type:c.type})),
     t:S.t.map(c=>({...c})),
     a:S.a.map(c=>({src:c.audio.src,start:c.start,end:c.end,volume:c.volume,name:c.name})),
     vfx:S.vfx.map(c=>({...c})),
@@ -213,9 +155,12 @@ async function restoreProject(d){
   const R2=RATIO[S.ratio];W=R2[0];H=R2[1];$c.width=W;$c.height=H;
   S.v=[];S.a=[];S.t=d.t||[];S.vfx=d.vfx||[];S.trans=d.trans||[];
   for(const cv of d.v||[]){
-    const v=document.createElement("video");v.src=cv.src;v.playsInline=true;v.muted=true;v.preload="auto";
-    await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,3000);});
-    S.v.push({video:v,start:cv.start,end:cv.end,filter:cv.filter||"",speed:cv.speed||1,volume:cv.volume??1,reverse:cv.reverse||false});
+    const isImg = cv.src.startsWith("data:image") || cv.src.includes("pollinations.ai");
+    const v= isImg ? new Image() : document.createElement("video");
+    v.src=cv.src;
+    if(!isImg){v.playsInline=true;v.muted=true;v.preload="auto";}
+    await new Promise(r=>{v.onloadedmetadata=r;v.onload=r;setTimeout(r,3000);});
+    S.v.push({video:v,start:cv.start,end:cv.end,filter:cv.filter||"",speed:cv.speed||1,volume:cv.volume??1,reverse:cv.reverse||false,type:isImg?"image":"video"});
   }
   for(const ca of d.a||[]){
     const a=new Audio(ca.src);
@@ -225,7 +170,6 @@ async function restoreProject(d){
   renderTL();draw(0);
 }
 
-/* ---------- Total duration ---------- */
 function totalDur(){
   const vDur=S.v.reduce((s,c)=>s+(c.end-c.start)/c.speed,0);
   const aDur=S.a.reduce((s,c)=>s+(c.end-c.start),0);
@@ -233,7 +177,6 @@ function totalDur(){
   return Math.max(vDur,aDur,tDur,0.1);
 }
 
-/* ---------- Find clip at time ---------- */
 function findV(t){
   let acc=0;
   for(const c of S.v){
@@ -244,49 +187,31 @@ function findV(t){
   return null;
 }
 
-/* ---------- Draw video (fit) ---------- */
+// इमेज आणि व्हिडिओ दोन्हीसाठी सपोर्ट
 function drawVideoContain(v){
-  const vw=v.videoWidth||9,vh=v.videoHeight||16;
+  const isImg = v.tagName === "IMG";
+  const vw = isImg ? (v.naturalWidth || 1080) : (v.videoWidth || 9);
+  const vh = isImg ? (v.naturalHeight || 1920) : (v.videoHeight || 16);
   if(!vw||!vh)return;
   const sc=Math.min(W/vw,H/vh),dw=vw*sc,dh=vh*sc;
   $g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
 }
 
-/* ---------- Text rendering ---------- */
 function drawText(tx,t){
   const local=t-tx.start, dur=tx.end-tx.start;
   let alpha=1,ox=0,oy=0,sc=1,rot=0;
   const a=tx.anim||"none";
-  if(a==="fadeIn"||a==="fadeOut"){
-    alpha=a==="fadeIn"?Math.min(1,local*4):Math.min(1,(dur-local)*4);
-  }else if(a==="slideUp"){oy=(1-Math.min(1,local*3))*80;alpha=Math.min(1,local*4);}
+  if(a==="fadeIn"||a==="fadeOut"){ alpha=a==="fadeIn"?Math.min(1,local*4):Math.min(1,(dur-local)*4); }
+  else if(a==="slideUp"){oy=(1-Math.min(1,local*3))*80;alpha=Math.min(1,local*4);}
   else if(a==="slideDown"){oy=-(1-Math.min(1,local*3))*80;alpha=Math.min(1,local*4);}
   else if(a==="slideLeft"){ox=-(1-Math.min(1,local*3))*W;alpha=Math.min(1,local*4);}
   else if(a==="slideRight"){ox=(1-Math.min(1,local*3))*W;alpha=Math.min(1,local*4);}
   else if(a==="zoomIn"){sc=Math.min(1,local*3);alpha=Math.min(1,local*3);}
-  else if(a==="zoomOut"){sc=1+(1-Math.min(1,local*3))*0.5;alpha=Math.min(1,local*3);}
   else if(a==="bounce"){oy=Math.abs(Math.sin(local*8))*25;}
-  else if(a==="pop"){sc=Math.min(1,local*4)*(1+Math.sin(local*10)*0.05);}
-  else if(a==="spin"){rot=Math.min(1,local*2)*Math.PI*2;}
-  else if(a==="flip"){sc=Math.min(1,local*3);if(local*3<1)sc=Math.cos(Math.PI*(1-local*3));}
-  else if(a==="pulse"){sc=1+Math.sin(local*6)*0.08;}
-  else if(a==="shake"){ox=Math.sin(local*30)*6;oy=Math.cos(local*25)*6;}
-  else if(a==="swing"){rot=Math.sin(local*4)*0.15;}
-  else if(a==="wobble"){rot=Math.sin(local*8)*0.1;sc=1+Math.sin(local*5)*0.05;}
-  else if(a==="wave"){oy=Math.sin(local*6)*15;}
-  else if(a==="floating"){oy=Math.sin(local*2)*10;}
-  else if(a==="heartbeat"){const p=Math.sin(local*8);sc=1+(p>0.7?0.15:0);}
-  else if(a==="elastic"){sc=1+Math.sin(local*5)*Math.exp(-local)*0.4;}
-  else if(a==="glitch"){ox=Math.sin(local*40)*3;oy=Math.cos(local*35)*3;}
-  else if(a==="neon"){/* handled below */}
+  else if(a==="typewriter"){/* handled below */}
 
   let text=tx.text;
   if(a==="typewriter")text=text.slice(0,Math.floor(Math.min(1,local*3)*text.length));
-  if(a==="wordReveal"){
-    const words=text.split(" ");
-    const n=Math.floor(Math.min(1,local*2)*words.length);
-    text=words.slice(0,n).join(" ");
-  }
 
   $g.save();
   $g.globalAlpha=alpha;
@@ -296,48 +221,18 @@ function drawText(tx,t){
   $g.font=(tx.bold?"bold ":"")+tx.size+"px "+(tx.font||"Mukta,sans-serif");
   $g.textAlign="center";$g.textBaseline="middle";
 
-  // Effect: neon/glow
-  if(tx.effect==="neon"){
-    $g.shadowColor=tx.color;$g.shadowBlur=25;
-    $g.fillStyle=tx.color;$g.fillText(text,0,0);
-    $g.shadowBlur=0;$g.fillStyle="#fff";$g.fillText(text,0,0);
-  }
-  // Effect: gold
-  else if(tx.effect==="gold"){
-    const grd=$g.createLinearGradient(0,-tx.size/2,0,tx.size/2);
-    grd.addColorStop(0,"#fff5d6");grd.addColorStop(0.5,"#f5c842");grd.addColorStop(1,"#b8912a");
-    $g.fillStyle=grd;$g.fillText(text,0,0);
-    $g.strokeStyle="#8a6a1a";$g.lineWidth=2;$g.strokeText(text,0,0);
-  }
-  // Effect: fire
-  else if(tx.effect==="fire"){
-    $g.shadowColor="#ff4500";$g.shadowBlur=20;
-    const grd=$g.createLinearGradient(0,-tx.size/2,0,tx.size/2);
-    grd.addColorStop(0,"#ffd700");grd.addColorStop(0.5,"#ff8c00");grd.addColorStop(1,"#ff4500");
-    $g.fillStyle=grd;$g.fillText(text,0,0);
-  }
-  // Effect: 3D
-  else if(tx.effect==="3d"){
-    for(let i=6;i>0;i--){
-      $g.fillStyle="rgba(0,0,0,"+(0.15*i)+")";
-      $g.fillText(text,i,i);
-    }
-    $g.fillStyle=tx.color;$g.fillText(text,0,0);
-  }
-  // Default + outline + shadow
+  if(tx.effect==="neon"){ $g.shadowColor=tx.color;$g.shadowBlur=25;$g.fillStyle=tx.color;$g.fillText(text,0,0);$g.shadowBlur=0;$g.fillStyle="#fff";$g.fillText(text,0,0); }
+  else if(tx.effect==="gold"){ const grd=$g.createLinearGradient(0,-tx.size/2,0,tx.size/2);grd.addColorStop(0,"#fff5d6");grd.addColorStop(0.5,"#f5c842");grd.addColorStop(1,"#b8912a");$g.fillStyle=grd;$g.fillText(text,0,0);$g.strokeStyle="#8a6a1a";$g.lineWidth=2;$g.strokeText(text,0,0); }
+  else if(tx.effect==="fire"){ $g.shadowColor="#ff4500";$g.shadowBlur=20;const grd=$g.createLinearGradient(0,-tx.size/2,0,tx.size/2);grd.addColorStop(0,"#ffd700");grd.addColorStop(0.5,"#ff8c00");grd.addColorStop(1,"#ff4500");$g.fillStyle=grd;$g.fillText(text,0,0); }
+  else if(tx.effect==="3d"){ for(let i=6;i>0;i--){$g.fillStyle="rgba(0,0,0,"+(0.15*i)+")";$g.fillText(text,i,i);}$g.fillStyle=tx.color;$g.fillText(text,0,0); }
   else{
     if(tx.shadow){$g.shadowColor="#000";$g.shadowBlur=8;$g.shadowOffsetX=2;$g.shadowOffsetY=2;}
-    if(tx.outline&&tx.outline!=="#000000"){
-      $g.strokeStyle=tx.outline;$g.lineWidth=Math.max(2,tx.size/22);
-      $g.strokeText(text,0,0);
-    }
-    $g.fillStyle=tx.color;
-    $g.fillText(text,0,0);
+    if(tx.outline&&tx.outline!=="#000000"){$g.strokeStyle=tx.outline;$g.lineWidth=Math.max(2,tx.size/22);$g.strokeText(text,0,0);}
+    $g.fillStyle=tx.color;$g.fillText(text,0,0);
   }
   $g.restore();
 }
 
-/* ---------- VFX rendering ---------- */
 const _rnd={};
 function rnd(seed){if(!_rnd[seed])_rnd[seed]=Math.random();return _rnd[seed];}
 
@@ -359,124 +254,66 @@ function drawVFXItem(fx,t){
     $g.restore();
   }else if(type==="rain"){
     $g.save();$g.strokeStyle=fx.color;$g.lineWidth=2;$g.globalAlpha=0.65;
-    for(let i=0;i<(fx.count||80);i++){
-      const x=(i*137.5)%W;
-      const y=(t*(fx.speed||6)*60+i*50)%H;
-      $g.beginPath();$g.moveTo(x,y);$g.lineTo(x-3,y+22);$g.stroke();
-    }
+    for(let i=0;i<(fx.count||80);i++){ const x=(i*137.5)%W; const y=(t*(fx.speed||6)*60+i*50)%H; $g.beginPath();$g.moveTo(x,y);$g.lineTo(x-3,y+22);$g.stroke(); }
     $g.restore();
   }else if(type==="snow"){
     $g.save();$g.fillStyle=fx.color;$g.globalAlpha=0.9;
-    for(let i=0;i<(fx.count||60);i++){
-      let x=(rnd(i)*W+Math.sin(t+i)*30)%W;if(x<0)x+=W;
-      const y=(rnd(i+1)*H+t*(fx.speed||2)*20)%H;
-      $g.beginPath();$g.arc(x,y,2+Math.abs(Math.sin(t+i))*2,0,7);$g.fill();
-    }
+    for(let i=0;i<(fx.count||60);i++){ let x=(rnd(i)*W+Math.sin(t+i)*30)%W;if(x<0)x+=W; const y=(rnd(i+1)*H+t*(fx.speed||2)*20)%H; $g.beginPath();$g.arc(x,y,2+Math.abs(Math.sin(t+i))*2,0,7);$g.fill(); }
     $g.restore();
   }else if(type==="flash"){
-    const a=Math.max(0,1-local*3)*0.85;
-    $g.fillStyle=fx.color;$g.globalAlpha=a;$g.fillRect(0,0,W,H);$g.globalAlpha=1;
+    const a=Math.max(0,1-local*3)*0.85; $g.fillStyle=fx.color;$g.globalAlpha=a;$g.fillRect(0,0,W,H);$g.globalAlpha=1;
   }else if(type==="vignette"){
-    $g.save();
-    const grd=$g.createRadialGradient(W/2,H/2,H*0.2,W/2,H/2,H*0.8);
-    grd.addColorStop(0,"transparent");
-    grd.addColorStop(1,"rgba(0,0,0,"+(fx.strength||0.7)+")");
-    $g.fillStyle=grd;$g.fillRect(0,0,W,H);$g.restore();
+    $g.save(); const grd=$g.createRadialGradient(W/2,H/2,H*0.2,W/2,H/2,H*0.8); grd.addColorStop(0,"transparent"); grd.addColorStop(1,"rgba(0,0,0,"+(fx.strength||0.7)+")"); $g.fillStyle=grd;$g.fillRect(0,0,W,H);$g.restore();
   }else if(type==="grain"){
     $g.save();$g.globalAlpha=(fx.intensity||0.15);
-    for(let i=0;i<300;i++){
-      $g.fillStyle=Math.random()>0.5?"#fff":"#000";
-      $g.fillRect(Math.random()*W,Math.random()*H,1,1);
-    }
+    for(let i=0;i<300;i++){ $g.fillStyle=Math.random()>0.5?"#fff":"#000"; $g.fillRect(Math.random()*W,Math.random()*H,1,1); }
     $g.restore();
-  }else if(type==="lightning"){
-    if(Math.floor(t*10)%15!==0)return;
-    $g.save();$g.strokeStyle=fx.color;$g.lineWidth=3;
-    $g.shadowColor=fx.color;$g.shadowBlur=20;
-    $g.beginPath();let x=W*0.5,y=0;$g.moveTo(x,y);
-    for(let i=0;i<10;i++){x+=(Math.random()-0.5)*100;y+=H/10;$g.lineTo(x,y);}
-    $g.stroke();$g.restore();
   }else if(type==="glow"){
-    $g.save();
-    const grd=$g.createRadialGradient(W/2,H/2,0,W/2,H/2,W*0.7);
-    grd.addColorStop(0,"transparent");
-    grd.addColorStop(1,fx.color+"66");
-    $g.fillStyle=grd;$g.fillRect(0,0,W,H);$g.restore();
+    $g.save(); const grd=$g.createRadialGradient(W/2,H/2,0,W/2,H/2,W*0.7); grd.addColorStop(0,"transparent"); grd.addColorStop(1,fx.color+"66"); $g.fillStyle=grd;$g.fillRect(0,0,W,H);$g.restore();
   }else if(type==="shake"){
-    const dx=Math.sin(t*30)*(fx.intensity||8),dy=Math.cos(t*25)*(fx.intensity||8);
-    // applied in main draw
-    return{shake:{dx,dy}};
+    return{shake:{dx:Math.sin(t*30)*(fx.intensity||8),dy:Math.cos(t*25)*(fx.intensity||8)}};
   }
 }
 
-/* ---------- Main Draw ---------- */
 let currentShake={dx:0,dy:0};
 function draw(t){
   $g.fillStyle="#000";$g.fillRect(0,0,W,H);
   $g.save();
 
-  // apply shake
   currentShake={dx:0,dy:0};
-  for(const fx of S.vfx){
-    if(t>=fx.start&&t<=fx.end){
-      const r=drawVFXItem(fx,t);
-      if(r&&r.shake)currentShake=r.shake;
-    }
-  }
+  for(const fx of S.vfx){ if(t>=fx.start&&t<=fx.end){ const r=drawVFXItem(fx,t); if(r&&r.shake)currentShake=r.shake; } }
   if(currentShake.dx||currentShake.dy)$g.translate(currentShake.dx,currentShake.dy);
 
-  // video
   const f=findV(t);
   if(f){
     const v=f.c.video;
-    if(v.readyState>=2){
-      try{
-        $g.filter=f.c.filter||"none";
-        if(f.c.reverse){/* reverse handled in seek */}
-        drawVideoContain(v);
-        $g.filter="none";
-      }catch(e){}
+    if(v.tagName === "IMG" || v.readyState>=2){
+      try{ $g.filter=f.c.filter||"none"; drawVideoContain(v); $g.filter="none"; }catch(e){}
     }
   }
   $g.restore();
 
-  // overlay VFX (non-shake)
-  for(const fx of S.vfx){
-    if(t>=fx.start&&t<=fx.end&&fx.type!=="shake"){
-      // already drawn above, skip
-    }
-  }
-
-  // transitions between clips
   for(const tr of S.trans){
     if(t>=tr.time&&t<=tr.time+tr.dur){
       const p=(t-tr.time)/tr.dur;
       if(tr.type==="flash"||tr.type==="whiteFlash"||tr.type==="blackFlash"){
-        $g.save();
-        $g.fillStyle=tr.type==="whiteFlash"?"#fff":tr.type==="blackFlash"?"#000":"#fff";
-        $g.globalAlpha=Math.sin(p*Math.PI)*0.85;
-        $g.fillRect(0,0,W,H);$g.restore();
+        $g.save(); $g.fillStyle=tr.type==="whiteFlash"?"#fff":tr.type==="blackFlash"?"#000":"#fff"; $g.globalAlpha=Math.sin(p*Math.PI)*0.85; $g.fillRect(0,0,W,H);$g.restore();
       }else if(tr.type==="blur"){
         $g.save();$g.globalAlpha=Math.sin(p*Math.PI)*0.6;$g.fillStyle="#000";$g.fillRect(0,0,W,H);$g.restore();
       }
     }
   }
 
-  // text
-  for(const tx of S.t){
-    if(t>=tx.start&&t<=tx.end)drawText(tx,t);
-  }
+  for(const tx of S.t){ if(t>=tx.start&&t<=tx.end)drawText(tx,t); }
 
-  // timestamp
   const dur=totalDur();
   document.getElementById("spTime").textContent=t.toFixed(1)+" / "+dur.toFixed(1);
   document.getElementById("spScrub").value=dur?Math.min(1000,t/dur*1000):0;
 }
 
-/* ---------- Timeline UI ---------- */
 function renderTL(){
   $tl.innerHTML="";
-  const types=[["v","🎬 व्हिडिओ",""],["t","🔤 टेक्स्ट","t"],["a","🎵 ऑडिओ","a"],["vfx","✨ VFX","fx"]];
+  const types=[["v","🎬 व्हि./फोटो",""],["t","🔤 टेक्स्ट","t"],["a","🎵 ऑडिओ","a"],["vfx","✨ VFX","fx"]];
   types.forEach(([typ,label,cls])=>{
     const row=document.createElement("div");row.className="sp-trk";
     const lbl=document.createElement("div");lbl.className="sp-lbl";lbl.textContent=label;
@@ -500,19 +337,19 @@ function renderTL(){
   });
 }
 
-/* ---------- Properties ---------- */
 function showProps(){
   const {selType:typ,selIdx:i}=S;
   if(!typ||i<0||!S[typ]||!S[typ][i]){$props.innerHTML="क्लिप जोडा किंवा निवडा.";return;}
   const c=S[typ][i];
   if(typ==="v"){
-    const dur=c.video.duration||1;
+    const isImg = c.video.tagName === "IMG";
+    const dur = isImg ? 30 : (c.video.duration||1);
     $props.innerHTML=`
       <div class="gr">
         <div><label>सुरुवात (s)</label><input type="number" id="pS" step="0.1" min="0" max="${dur}" value="${c.start.toFixed(2)}"></div>
         <div><label>शेवट (s)</label><input type="number" id="pE" step="0.1" min="0" max="${dur}" value="${c.end.toFixed(2)}"></div>
-        <div><label>स्पीड</label><input type="number" id="pSp" step="0.25" min="0.25" max="4" value="${c.speed||1}"></div>
-        <div><label>आवाज</label><input type="number" id="pVol" step="0.1" min="0" max="1" value="${c.volume??1}"></div>
+        <div><label>स्पीड</label><input type="number" id="pSp" step="0.25" min="0.25" max="4" value="${c.speed||1}" ${isImg?'disabled':''}></div>
+        <div><label>आवाज</label><input type="number" id="pVol" step="0.1" min="0" max="1" value="${c.volume??1}" ${isImg?'disabled':''}></div>
       </div>
       <label>फिल्टर</label>
       <select id="pF">${FILTERS.map(([id,n,v])=>`<option value="${v}" data-id="${id}">${n}</option>`).join("")}</select>
@@ -526,19 +363,23 @@ function showProps(){
     document.getElementById("pF").onchange=e=>{c.filter=e.target.value;draw(S.cur);};
     document.getElementById("pS").oninput=e=>{c.start=Math.max(0,Math.min(+e.target.value,c.end-0.1));draw(S.cur);renderTL();};
     document.getElementById("pE").oninput=e=>{c.end=Math.min(dur,Math.max(+e.target.value,c.start+0.1));draw(S.cur);renderTL();};
-    document.getElementById("pSp").oninput=e=>{c.speed=Math.max(0.25,Math.min(4,+e.target.value||1));try{c.video.playbackRate=c.speed;}catch(x){}};
-    document.getElementById("pVol").oninput=e=>{c.volume=+e.target.value;try{c.video.volume=c.volume;}catch(x){}};
+    if(!isImg){
+      document.getElementById("pSp").oninput=e=>{c.speed=Math.max(0.25,Math.min(4,+e.target.value||1));try{c.video.playbackRate=c.speed;}catch(x){}};
+      document.getElementById("pVol").oninput=e=>{c.volume=+e.target.value;try{c.video.volume=c.volume;}catch(x){}};
+      document.getElementById("pRev").onclick=()=>{c.reverse=!c.reverse;if(c.reverse)c.filter=(c.filter||"")+" scaleX(-1)";draw(S.cur);snap();};
+    }else{
+      document.getElementById("pRev").style.display="none";
+    }
     document.getElementById("pSplit").onclick=()=>{
       if(S.cur<=c.start||S.cur>=c.end)return alert("प्लेहेड क्लिपच्या आत ठेवा");
       const clone={...c,video:c.video,start:S.cur,end:c.end};
       c.end=S.cur;S.v.splice(i+1,0,clone);renderTL();draw(S.cur);snap();
     };
     document.getElementById("pDup").onclick=()=>{
-      const clone={...c,video:document.createElement("video")};
-      clone.video.src=c.video.src;clone.video.load();
+      const clone={...c};
+      if(!isImg){clone.video=document.createElement("video");clone.video.src=c.video.src;clone.video.load();}
       S.v.splice(i+1,0,clone);renderTL();snap();
     };
-    document.getElementById("pRev").onclick=()=>{c.reverse=!c.reverse;if(c.reverse)c.filter=(c.filter||"")+" scaleX(-1)";draw(S.cur);snap();};
     document.getElementById("pFreeze").onclick=()=>{
       if(S.cur<c.start||S.cur>c.end)return alert("प्लेहेड क्लिपमध्ये ठेवा");
       const clone={...c,video:c.video,start:S.cur,end:S.cur+2,speed:0.01};
@@ -580,12 +421,10 @@ function showProps(){
         <div><label>सुरुवात</label><input type="number" id="pS" step="0.1" value="${c.start}"></div>
         <div><label>शेवट</label><input type="number" id="pE" step="0.1" value="${c.end}"></div>
       </div>
-      <label>आवाज</label><input type="number" id="pVol" step="0.1" min="0" max="1" value="${c.volume??0.8}">
-      <label>इफेक्ट</label><select id="pAfx"><option value="">—</option><option value="echo">Echo</option><option value="reverb">Reverb</option><option value="bass">Bass Boost</option><option value="pitch">Pitch+</option><option value="robot">Robot</option><option value="deep">Deep</option></select>`;
+      <label>आवाज</label><input type="number" id="pVol" step="0.1" min="0" max="1" value="${c.volume??0.8}">`;
     document.getElementById("pS").oninput=e=>{c.start=+e.target.value;};
     document.getElementById("pE").oninput=e=>{c.end=+e.target.value;};
     document.getElementById("pVol").oninput=e=>{c.volume=+e.target.value;try{c.audio.volume=c.volume;}catch(x){}};
-    document.getElementById("pAfx").onchange=e=>{c.audioFx=e.target.value;applyAudioFx(c);};
   }else if(typ==="vfx"){
     const lib=VFX_LIB.find(x=>x.id===c.id)||{};
     $props.innerHTML=`<div style="color:#b84aff;font-size:13px">✨ ${lib.name||c.id}</div>
@@ -598,52 +437,15 @@ function showProps(){
   }
 }
 
-/* ---------- Apply audio FX ---------- */
-function applyAudioFx(c){
-  try{
-    const ctx=getAC();if(!ctx)return;
-    if(!c._src){c._src=ctx.createMediaElementSource(c.audio);}
-    const src=c._src;
-    // disconnect old chain
-    if(c._chain){try{c._chain.disconnect();}catch(e){}}
-    let chain=src;
-    if(c.audioFx==="echo"){
-      const d=ctx.createDelay(1);d.delayTime.value=0.25;
-      const fb=ctx.createGain();fb.gain.value=0.4;
-      chain.connect(d);d.connect(fb);fb.connect(d);d.connect(ctx.destination);
-      c._chain=d;
-    }else if(c.audioFx==="reverb"){
-      const conv=ctx.createConvolver();
-      const len=ctx.sampleRate*1.5;
-      const impulse=ctx.createBuffer(2,len,ctx.sampleRate);
-      for(let ch=0;ch<2;ch++){const d=impulse.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2);}
-      conv.buffer=impulse;
-      chain.connect(conv);conv.connect(ctx.destination);c._chain=conv;
-    }else if(c.audioFx==="bass"){
-      const eq=ctx.createBiquadFilter();eq.type="lowshelf";eq.frequency.value=200;eq.gain.value=15;
-      chain.connect(eq);eq.connect(ctx.destination);c._chain=eq;
-    }else if(c.audioFx==="pitch"){
-      c.audio.playbackRate=1.3;c._chain=null;
-    }else if(c.audioFx==="deep"){
-      c.audio.playbackRate=0.8;c._chain=null;
-    }else if(c.audioFx==="robot"){
-      const osc=ctx.createOscillator();osc.frequency.value=50;
-      const gain=ctx.createGain();gain.gain.value=0.02;
-      osc.connect(gain);gain.connect(ctx.destination);osc.start();
-      c._chain=gain;
-    }else{
-      chain.connect(ctx.destination);c._chain=null;
-    }
-  }catch(e){}
-}
-
-/* ---------- Add media ---------- */
 document.getElementById("spAddV").onclick=()=>document.getElementById("spFileV").click();
 document.getElementById("spFileV").onchange=async e=>{
   for(const f of Array.from(e.target.files||[])){
-    const v=document.createElement("video");v.src=URL.createObjectURL(f);v.playsInline=true;v.muted=true;v.preload="auto";
-    await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,4000);});
-    S.v.push({video:v,start:0,end:v.duration||1,filter:"",speed:1,volume:1,reverse:false});
+    const isImg = f.type.startsWith("image/");
+    const v = isImg ? new Image() : document.createElement("video");
+    v.src=URL.createObjectURL(f);
+    if(!isImg){v.playsInline=true;v.muted=true;v.preload="auto";}
+    await new Promise(r=>{v.onloadedmetadata=r;v.onload=r;setTimeout(r,4000);});
+    S.v.push({video:v,start:0,end:isImg?3:(v.duration||1),filter:"",speed:1,volume:1,reverse:false,type:isImg?"image":"video"});
   }
   renderTL();draw(S.cur);e.target.value="";snap();
 };
@@ -671,113 +473,18 @@ document.getElementById("spRatio").onchange=e=>{
   S.ratio=e.target.value;const r=RATIO[S.ratio];W=r[0];H=r[1];$c.width=W;$c.height=H;draw(S.cur);
 };
 
-/* ---------- Effects grids ---------- */
-function renderFilters(){
-  document.getElementById("fx-filters").innerHTML=FILTERS.map(([id,n,v])=>`<button class="fx-btn" data-f="${v}">${n}</button>`).join("");
-}
-function renderVFX(){
-  document.getElementById("fx-vfx").innerHTML=VFX_LIB.map(x=>`<button class="fx-btn" data-vfx="${x.id}">${x.name}</button>`).join("");
-}
-function renderTextAnim(){
-  document.getElementById("fx-textanim").innerHTML=TANIMS.map(([id,n])=>`<button class="fx-btn" data-anim="${id}">${n}</button>`).join("");
-}
-function renderTrans(){
-  document.getElementById("fx-trans").innerHTML=TRANS_LIB.map(x=>`<button class="fx-btn" data-trans="${x.id}">${x.name}</button>`).join("");
-}
-function renderAudio(){
-  document.getElementById("fx-audio").innerHTML=AUDIO_FX.map(x=>`<button class="fx-btn" data-afx="${x.file}">${x.name}</button>`).join("")+
-    '<button class="fx-btn" data-afx-fx="echo">Echo</button><button class="fx-btn" data-afx-fx="reverb">Reverb</button><button class="fx-btn" data-afx-fx="bass">Bass Boost</button>';
-}
+function renderFilters(){ document.getElementById("fx-filters").innerHTML=FILTERS.map(([id,n,v])=>`<button class="fx-btn" data-f="${v}">${n}</button>`).join(""); }
+function renderVFX(){ document.getElementById("fx-vfx").innerHTML=VFX_LIB.map(x=>`<button class="fx-btn" data-vfx="${x.id}">${x.name}</button>`).join(""); }
+function renderTextAnim(){ document.getElementById("fx-textanim").innerHTML=TANIMS.map(([id,n])=>`<button class="fx-btn" data-anim="${id}">${n}</button>`).join(""); }
+function renderTrans(){ document.getElementById("fx-trans").innerHTML=TRANS_LIB.map(x=>`<button class="fx-btn" data-trans="${x.id}">${x.name}</button>`).join(""); }
+function renderAudio(){ document.getElementById("fx-audio").innerHTML=AUDIO_FX.map(x=>`<button class="fx-btn" data-afx="${x.file}">${x.name}</button>`).join(""); }
 
-/* ---------- Apply effects ---------- */
-document.getElementById("fx-filters").onclick=e=>{
-  const b=e.target.closest("[data-f]");if(!b)return;
-  if(S.selType!=="v"||S.selIdx<0)return alert("आधी व्हिडिओ क्लिप निवडा");
-  S.v[S.selIdx].filter=b.dataset.f;draw(S.cur);snap();
-};
-document.getElementById("fx-vfx").onclick=e=>{
-  const b=e.target.closest("[data-vfx]");if(!b)return;
-  const lib=VFX_LIB.find(x=>x.id===b.dataset.vfx);if(!lib)return;
-  S.vfx.push({...lib,start:S.cur,end:S.cur+3});
-  renderTL();draw(S.cur);snap();
-};
-document.getElementById("fx-textanim").onclick=e=>{
-  const b=e.target.closest("[data-anim]");if(!b)return;
-  if(S.selType!=="t"||S.selIdx<0)return alert("आधी टेक्स्ट निवडा");
-  S.t[S.selIdx].anim=b.dataset.anim;draw(S.cur);snap();
-};
-document.getElementById("fx-trans").onclick=e=>{
-  const b=e.target.closest("[data-trans]");if(!b)return;
-  S.trans.push({type:b.dataset.trans,time:S.cur,dur:0.5});
-  renderTL();draw(S.cur);snap();
-};
-document.getElementById("fx-audio").onclick=async e=>{
-  const b=e.target.closest("[data-afx]");
-  const bfx=e.target.closest("[data-afx-fx]");
-  if(bfx){
-    if(S.selType!=="a"||S.selIdx<0)return alert("आधी ऑडिओ क्लिप निवडा");
-    S.a[S.selIdx].audioFx=bfx.dataset.afxFx;applyAudioFx(S.a[S.selIdx]);snap();return;
-  }
-  if(b){
-    const url=b.dataset.afx;
-    try{
-      const a=new Audio(url);
-      await new Promise(r=>{a.onloadedmetadata=r;setTimeout(r,3000);});
-      S.a.push({audio:a,start:S.cur,end:S.cur+((a.duration||1)),volume:0.8,name:url.split("/").pop()});
-      renderTL();snap();
-    }catch(e){alert("SFX load अडलं");}
-  }
-};
+document.getElementById("fx-filters").onclick=e=>{ const b=e.target.closest("[data-f]");if(!b)return; if(S.selType!=="v"||S.selIdx<0)return alert("आधी व्हिडिओ क्लिप निवडा"); S.v[S.selIdx].filter=b.dataset.f;draw(S.cur);snap(); };
+document.getElementById("fx-vfx").onclick=e=>{ const b=e.target.closest("[data-vfx]");if(!b)return; const lib=VFX_LIB.find(x=>x.id===b.dataset.vfx);if(!lib)return; S.vfx.push({...lib,start:S.cur,end:S.cur+3}); renderTL();draw(S.cur);snap(); };
+document.getElementById("fx-textanim").onclick=e=>{ const b=e.target.closest("[data-anim]");if(!b)return; if(S.selType!=="t"||S.selIdx<0)return alert("आधी टेक्स्ट निवडा"); S.t[S.selIdx].anim=b.dataset.anim;draw(S.cur);snap(); };
+document.getElementById("fx-trans").onclick=e=>{ const b=e.target.closest("[data-trans]");if(!b)return; S.trans.push({type:b.dataset.trans,time:S.cur,dur:0.5}); renderTL();draw(S.cur);snap(); };
+document.getElementById("fx-audio").onclick=async e=>{ const b=e.target.closest("[data-afx]"); if(b){ const url=b.dataset.afx; try{ const a=new Audio(url); await new Promise(r=>{a.onloadedmetadata=r;setTimeout(r,3000);}); S.a.push({audio:a,start:S.cur,end:S.cur+((a.duration||1)),volume:0.8,name:url.split("/").pop()}); renderTL();snap(); }catch(e){alert("SFX load अडलं");} } };
 
-/* ---------- AI features (FIXED) ---------- */
-document.getElementById("tab-ai").onclick=async e=>{
-  const b=e.target.closest("[data-ai]");if(!b)return;
-  
-  // Key आणि Model मुख्य अ‍ॅपमधून घ्या
-  const savedKey = localStorage.getItem("key");
-  const key = savedKey ? JSON.parse(savedKey) : "";
-  let model = localStorage.getItem("model") ? JSON.parse(localStorage.getItem("model")) : "gemini-3.5-flash-lite";
-  if(!model || model==="undefined" || model==="null") model="gemini-3.5-flash-lite";
-  
-  if(!key) return alert("⚙️ सेटिंग्जमध्ये Gemini API Key टाका");
-
-  const ai=b.dataset.ai;
-  try{
-    let prompt="";
-    if(ai==="script")prompt="एका ३० सेकंदाच्या Instagram Reel साठी मराठी स्क्रिप्ट लिही: hook, body, CTA. थेट लिही, कोणतंही स्पष्टीकरण नको.";
-    else if(ai==="hook")prompt="१० आकर्षक मराठी Reel hooks दे — प्रत्येक १५ शब्दांच्या आत.";
-    else if(ai==="caption")prompt="Instagram Reel साठी १५ मराठी कॅप्शन्स दे, हॅशटॅगसह.";
-    else if(ai==="voice"){prompt="पुढील साठी २० सेकंदांचा आवाज पाठ: 'नमस्कार मित्रांनो, आज आपण शिकणार आहोत...'";}
-    else if(ai==="beatsync")prompt="Reel beat sync साठी ३ उदाहरणं दे.";
-    else if(ai==="highlight")prompt="व्हिडिओ highlight काढण्यासाठी ५ मापदंड सांग.";
-    else if(ai==="enhance")prompt="व्हिडिओ रंग सुधारण्यासाठी ५ TIPS मराठीत.";
-    else if(ai==="translate")prompt="हे मराठी वाक्य इंग्रजीत भाषांतर कर: 'आजचा दिवस छान जाऊ दे.'";
-
-    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{
-      method:"POST",
-      headers:{"Content-Type":"application/json","x-goog-api-key":key},
-      body:JSON.stringify({
-        contents:[{parts:[{text:prompt}]}],
-        system_instruction: {parts:[{text:"तू एक AI असिस्टंट आहेस. नेहमी मराठीत उत्तर दे."}]}
-      })
-    });
-    
-    const j=await r.json();
-    
-    // खरा एरर दाखवा
-    if(!r.ok){
-      throw new Error(j.error?.message || "API Error: " + r.status);
-    }
-    
-    const out=j.candidates?.[0]?.content?.parts?.[0]?.text || "AI ने उत्तर दिलं नाही.";
-    alert("🤖 AI:\n\n"+out);
-    
-  }catch(err){
-    alert("❌ AI अडलं:\n" + err.message + "\n\n(तपासा: Key बरोबर आहे का? फ्री लिमिट संपली आहे का?)");
-  }
-};
-
-/* ---------- Tabs ---------- */
 document.querySelectorAll(".sp-tabs button").forEach(b=>{
   b.onclick=()=>{
     document.querySelectorAll(".sp-tabs button").forEach(x=>x.classList.remove("on"));
@@ -787,16 +494,9 @@ document.querySelectorAll(".sp-tabs button").forEach(b=>{
   };
 });
 
-/* ---------- Playback ---------- */
 let rafId=null;
 document.getElementById("spPlay").onclick=async()=>{
-  if(S.play){
-    S.play=false;cancelAnimationFrame(rafId);
-    document.getElementById("spPlay").textContent="▶";
-    S.v.forEach(c=>{try{c.video.pause();}catch(e){}});
-    S.a.forEach(c=>{try{c.audio.pause();}catch(e){}});
-    return;
-  }
+  if(S.play){ S.play=false;cancelAnimationFrame(rafId); document.getElementById("spPlay").textContent="▶"; S.v.forEach(c=>{if(c.type!=="image")try{c.video.pause();}catch(e){}}); S.a.forEach(c=>{try{c.audio.pause();}catch(e){}}); return; }
   if(!S.v.length&&!S.t.length&&!S.vfx.length)return;
   S.play=true;document.getElementById("spPlay").textContent="⏸";
   const t0=performance.now()-(S.cur||0)*1000;
@@ -807,7 +507,7 @@ document.getElementById("spPlay").onclick=async()=>{
     S.cur=t;
     if(t>=totalDur()){
       S.play=false;document.getElementById("spPlay").textContent="▶";S.cur=0;draw(0);
-      S.v.forEach(c=>{try{c.video.pause();}catch(e){}});
+      S.v.forEach(c=>{if(c.type!=="image")try{c.video.pause();}catch(e){}});
       S.a.forEach(c=>{try{c.audio.pause();}catch(e){}});
       return;
     }
@@ -815,10 +515,12 @@ document.getElementById("spPlay").onclick=async()=>{
       try{
         const f=findV(t);
         if(f&&f.c===c){
-          const want=f.local;
-          if(Math.abs(c.video.currentTime-want)>0.2)c.video.currentTime=want;
-          if(c.video.paused)c.video.play().catch(()=>{});
-        }else if(!c.video.paused)c.video.pause();
+          if(c.type!=="image"){
+            const want=f.local;
+            if(Math.abs(c.video.currentTime-want)>0.2)c.video.currentTime=want;
+            if(c.video.paused)c.video.play().catch(()=>{});
+          }
+        }else if(c.type!=="image"&&!c.video.paused)c.video.pause();
       }catch(e){}
     }
     draw(t);rafId=requestAnimationFrame(step);
@@ -827,14 +529,13 @@ document.getElementById("spPlay").onclick=async()=>{
 };
 document.getElementById("spScrub").oninput=e=>{
   S.play=false;document.getElementById("spPlay").textContent="▶";
-  S.v.forEach(c=>{try{c.video.pause();}catch(x){}});
+  S.v.forEach(c=>{if(c.type!=="image")try{c.video.pause();}catch(x){}});
   S.a.forEach(c=>{try{c.audio.pause();}catch(x){}});
   S.cur=(e.target.value/1000)*totalDur();
-  const f=findV(S.cur);if(f){try{f.c.video.currentTime=f.local;}catch(e){}}
+  const f=findV(S.cur);if(f&&f.c.type!=="image"){try{f.c.video.currentTime=f.local;}catch(e){}}
   draw(S.cur);
 };
 
-/* ---------- Export ---------- */
 document.getElementById("spExp").onclick=async()=>{
   if(!S.v.length&&!S.t.length&&!S.vfx.length)return alert("काहीतरी जोडा");
   if(S.exporting)return;S.exporting=true;
@@ -843,7 +544,7 @@ document.getElementById("spExp").onclick=async()=>{
     const ctx=getAC();if(!ctx)throw new Error("AudioContext नाही");
     await ctx.resume();
     const dest=ctx.createMediaStreamDestination();
-    for(const c of S.v){try{c.video.muted=true;if(!c.video._an){const s=ctx.createMediaElementSource(c.video);s.connect(ctx.destination);c.video._an=s;}c.video._an.connect(dest);}catch(e){}}
+    for(const c of S.v){ if(c.type!=="image"){try{c.video.muted=true;if(!c.video._an){const s=ctx.createMediaElementSource(c.video);s.connect(ctx.destination);c.video._an=s;}c.video._an.connect(dest);}catch(e){}} }
     for(const c of S.a){try{if(!c.audio._an){const s=ctx.createMediaElementSource(c.audio);s.connect(ctx.destination);c.audio._an=s;}c.audio._an.connect(dest);}catch(e){}}
     const stream=new MediaStream([...$c.captureStream(30).getVideoTracks(),...dest.stream.getAudioTracks()]);
     let mime="video/mp4;codecs=avc1,mp4a";
@@ -860,13 +561,13 @@ document.getElementById("spExp").onclick=async()=>{
       const tick=()=>{
         const t=(performance.now()-t0)/1000;
         if(t>=dur)return resolve();
-        for(const c of S.v){try{const f=findV(t);if(f&&f.c===c){const want=f.local;if(Math.abs(c.video.currentTime-want)>0.2)c.video.currentTime=want;}}catch(e){}}
+        for(const c of S.v){ if(c.type!=="image"){ try{const f=findV(t);if(f&&f.c===c){const want=f.local;if(Math.abs(c.video.currentTime-want)>0.2)c.video.currentTime=want;}}catch(e){}}}
         draw(t);
         requestAnimationFrame(tick);
       };
       tick();
     });
-    S.v.forEach(c=>{try{c.video.pause();}catch(e){}});
+    S.v.forEach(c=>{if(c.type!=="image")try{c.video.pause();}catch(e){}});
     S.a.forEach(c=>{try{c.audio.pause();}catch(e){}});
     await new Promise(r=>setTimeout(r,300));
     rec.stop();await done;
@@ -875,30 +576,14 @@ document.getElementById("spExp").onclick=async()=>{
     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="saturday-pro-"+Date.now()+"."+ext;a.click();
     alert("✅ Export झाला ("+ext+")");
   }catch(e){alert("Export अडलं: "+e.message);}
-  finally{S.v.forEach(c=>{try{c.video.muted=false;}catch(e){}});S.exporting=false;}
+  finally{S.v.forEach(c=>{if(c.type!=="image")try{c.video.muted=false;}catch(e){}});S.exporting=false;}
 };
 
-/* ---------- Save/Load ---------- */
-document.getElementById("spSave").onclick=()=>{
-  try{localStorage.setItem("spro_proj",JSON.stringify(serializeProject()));alert("✅ सेव्ह झालं");}
-  catch(e){alert("सेव्ह अडलं: "+e.message);}
-};
-document.getElementById("spLoad").onclick=async()=>{
-  try{
-    const d=JSON.parse(localStorage.getItem("spro_proj")||"null");
-    if(!d)return alert("काही सेव्ह नाही");
-    await restoreProject(d);alert("✅ लोड झालं");
-  }catch(e){alert("लोड अडलं: "+e.message);}
-};
+document.getElementById("spSave").onclick=()=>{ try{localStorage.setItem("spro_proj",JSON.stringify(serializeProject()));alert("✅ सेव्ह झालं");} catch(e){alert("सेव्ह अडलं: "+e.message);} };
+document.getElementById("spLoad").onclick=async()=>{ try{ const d=JSON.parse(localStorage.getItem("spro_proj")||"null"); if(!d)return alert("काही सेव्ह नाही"); await restoreProject(d);alert("✅ लोड झालं"); }catch(e){alert("लोड अडलं: "+e.message);} };
 
-/* ---------- Autosave ---------- */
-setInterval(()=>{
-  if(wrap.classList.contains("open")&&S.v.length){
-    try{localStorage.setItem("spro_auto",JSON.stringify(serializeProject()));}catch(e){}
-  }
-},30000);
+setInterval(()=>{ if(wrap.classList.contains("open")&&S.v.length){ try{localStorage.setItem("spro_auto",JSON.stringify(serializeProject()));}catch(e){} } },30000);
 
-/* ---------- Open/Close ---------- */
 window.openStudioPro=async function(){
   wrap.classList.add("open");
   if(!FILTERS.length||FILTERS.length===1){await loadEffectPack();}
@@ -912,7 +597,45 @@ window.closeStudioPro=function(){wrap.classList.remove("open");};
 
 document.getElementById("spBack").onclick=()=>window.closeStudioPro();
 
-/* ---------- Nav button ---------- */
+/* ===== ✅ AI Auto Video Generator ===== */
+window.autoGenerateVideo = async function(data){
+  wrap.classList.add("open");
+  const oldHtml = $props.innerHTML;
+  $props.innerHTML = '<div style="color:#f5c842;text-align:center;padding:20px;">🎬 SATURDAY व्हिडिओ तयार करत आहे...<br><br>फोटो जनरेट होत आहेत, कृपया थांबा (३०-४० सेकंद)</div>';
+  
+  S.v=[]; S.t=[]; S.a=[]; S.vfx=[]; S.trans=[]; S.cur=0;
+  const r=RATIO[S.ratio]; W=r[0]; H=r[1]; $c.width=W;$c.height=H;
+
+  let currentTime = 0;
+  for (const scene of data.scenes) {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    const promptUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(scene.imagePrompt) + "?width=1080&height=1920&nologo=true&seed=" + Math.floor(Math.random()*9999);
+    img.src = promptUrl;
+    
+    await new Promise(resolve => {
+      img.onload = resolve;
+      img.onerror = resolve;
+    });
+
+    const dur = scene.duration || 3;
+    S.v.push({ video: img, start: 0, end: dur, type: 'image', filter: "none", speed: 1, volume: 0 });
+
+    if (scene.text) {
+      S.t.push({
+        text: scene.text, x: 0.5, y: 0.8, size: 75, color: "#ffffff",
+        font: "Mukta,sans-serif", bold: true, shadow: true, outline: "#000000",
+        start: currentTime, end: currentTime + dur, anim: "slideUp", effect: ""
+      });
+    }
+    currentTime += dur;
+  }
+  
+  renderTL(); draw(0); snap();
+  $props.innerHTML = oldHtml;
+  alert("✅ व्हिडिओ तयार झाला! खाली ▶ दाबून पहा किंवा ⬇️ Export करा.");
+};
+
 const nav=document.getElementById("tab");
 if(nav){
   const b=document.createElement("button");b.type="button";b.dataset.v="spro";
@@ -921,10 +644,7 @@ if(nav){
   nav.appendChild(b);
 }
 
-/* boot */
 renderFilters();renderVFX();renderTextAnim();renderTrans();renderAudio();
 renderTL();draw(0);
-
-/* प्रयत्न: background load */
 setTimeout(()=>loadEffectPack().then(ok=>{if(ok){renderFilters();renderVFX();renderTrans();renderTextAnim();renderAudio();}}),2000);
 })();
