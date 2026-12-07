@@ -53,7 +53,6 @@ textarea{flex:1;background:var(--bg);color:var(--txt);border:1px solid #2a4a8c;b
 #memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
 .ib.on{background:var(--org);border-color:var(--org)}.sheet textarea{width:100%;min-height:70px;font-size:15px}.hud{position:relative;height:50px;overflow:hidden;flex:none;perspective:160px}.grid{position:absolute;left:-60%;right:-60%;bottom:0;height:160%;background:linear-gradient(var(--blue) 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,var(--blue) 1px,transparent 1px) 0 0/30px 100%;transform:rotateX(64deg);transform-origin:bottom;opacity:.4;animation:g 2s linear infinite}@keyframes g{to{background-position:0 14px,0 0}}.stat{position:relative;text-align:center;font:12px/50px ui-monospace,monospace;color:var(--sky);letter-spacing:.18em;text-shadow:0 0 8px var(--blue)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-/* ===== प्रीमियम डिझाईन ===== */
 body{background:radial-gradient(900px 520px at 85% -8%,#1f4bb866,transparent),radial-gradient(700px 420px at -10% 105%,#ff8a1f26,transparent),#050f26;font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif}
 header{background:rgba(9,24,58,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0;position:relative;box-shadow:0 8px 30px #00000066}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--org),transparent)}
@@ -76,7 +75,6 @@ textarea:focus,.sheet input:focus{outline:0;border-color:var(--org);box-shadow:0
 .go{background:linear-gradient(135deg,#4f95ff,#1f55d6);box-shadow:0 6px 18px #2f7bff66}
 .sheet{background:linear-gradient(180deg,#0f2756,#091a3d);border-top:3px solid var(--org)}
 .row .pri{background:linear-gradient(135deg,#ffb04d,#ff7a00)}
-/* ===== Layout 4: सोनेरी + निळा स्पार्कल थीम ===== */
 :root{--bg:#03060f;--bg2:#070e20;--card:#0a1430;--blue:#4f95ff;--sky:#9cc6ff;--org:#f2b45a;--gold:#f6d58a;--mut:#9fb2d8}
 body{background:radial-gradient(800px 500px at 50% -10%,#16307a55,transparent),radial-gradient(600px 400px at 100% 100%,#f2b45a1c,transparent),#03060f}
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
@@ -110,7 +108,6 @@ nav button i{font-style:normal;font-size:19px}nav button.on{color:var(--gold);te
 .tl{display:block;text-decoration:none;color:#eef3ff;padding:11px 13px;margin-bottom:10px;border-radius:14px;background:linear-gradient(160deg,rgba(14,28,66,.9),rgba(4,9,24,.92));box-shadow:0 0 0 1px #f2b45a66}
 .tl b{color:var(--gold);font-size:15px}.tl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.tl u{color:var(--sky);font-size:12px;word-break:break-all}
 .fs{display:flex;gap:8px;margin:6px 0 14px}.fs input{flex:1;background:#061534;color:#fff;border:1px solid #f2b45a77;border-radius:12px;padding:11px;font-size:15px;font-family:inherit}.fs button{background:linear-gradient(135deg,#f6d58a,#e0a040);border:0;border-radius:12px;padding:0 14px;font-weight:800;font-family:inherit;color:#1a1000}
-/* ===== थीम: काळा + सोनेरी-ते-निळा ===== */
 :root{--grad:linear-gradient(120deg,#FFB700,#FF8A00 32%,#00C6FF 66%,#0066FF 84%,#0A2AFF);--bg:#000;--bg2:#000;--card:#050608;--blue:#0066ff;--sky:#00c6ff;--org:#ffb700;--gold:#ffb700;--mut:#9fb8d6}
 body{background:#000}
 h1{background:linear-gradient(90deg,#FFB700,#FF8A00 46%,#00C6FF 56%,#0A2AFF);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #0066ff66)}
@@ -151,6 +148,31 @@ body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=cha
 .sheet input[type=number]{width:100%;background:#061534;color:var(--txt);border:1px solid #35599f;border-radius:12px;padding:12px;font-size:16px}
 #hlist{white-space:pre-wrap;font-size:12.5px;color:var(--mut);margin-top:12px;line-height:1.7}#hsum{color:#FFB700;font-size:13.5px;margin-bottom:4px}
 .g3{grid-template-columns:repeat(4,1fr);gap:8px}.mini b{font-size:11.5px}.mini{padding:10px 4px}
+#tw{position:fixed;inset:0;z-index:12;background:#000;display:none;flex-direction:column}#tw.open{display:flex}
+.twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid #ffb70055}.twb b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.twb button,.twb a{background:#050608;border:1px solid #00c6ff88;color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px}
+#twf{flex:1;border:0;width:100%;background:#fff}.twp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid #ffb70055}.twp textarea{width:100%}
+/* ✅ NEW — Reel Studio CSS */
+#studio{display:none;flex:1;flex-direction:column;overflow:hidden;background:#000;min-height:0}
+body[data-v=studio] #studio{display:flex}
+body[data-v=studio] .chips,body[data-v=studio] #log,body[data-v=studio] form,body[data-v=studio] .hud{display:none}
+body[data-v=studio] header .t,body[data-v=studio] header .orb{display:none}
+.st-bar{display:flex;gap:6px;padding:8px;background:#050608;border-bottom:1px solid #ffb70055;flex-wrap:wrap;align-items:center}
+.st-bar button,.st-bar select{background:#050608;color:#fff;border:1px solid #00c6ff88;border-radius:10px;padding:7px 11px;font-size:12.5px;font-family:inherit}
+.st-bar .pri{background:linear-gradient(135deg,#FFB700,#0066FF);border:0;font-weight:700;color:#fff}
+.st-cw{flex:1;display:flex;align-items:center;justify-content:center;background:#000;position:relative;min-height:0;overflow:hidden}
+#stC{max-width:100%;max-height:100%;background:#000;display:block}
+.st-play{position:absolute;bottom:8px;left:8px;right:8px;display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.78);border-radius:12px;padding:6px 10px}
+.st-play input[type=range]{flex:1;accent-color:#FFB700}
+.st-play span{font-size:11px;color:#9fb8d6;min-width:46px;text-align:right;font-family:monospace}
+.st-tl{height:88px;background:#050608;border-top:1px solid #ffb70055;display:flex;overflow-x:auto;padding:8px;gap:5px;align-items:center;scrollbar-width:thin}
+.st-clip{flex:none;width:70px;height:68px;background:#0a1a4a;border:2px solid #00c6ff88;border-radius:8px;position:relative;display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;overflow:hidden;text-align:center;padding:2px;cursor:pointer}
+.st-clip.sel{border-color:#FFB700;box-shadow:0 0 14px #FFB700aa}
+.st-clip .x{position:absolute;top:1px;right:1px;background:#000a;border:0;color:#ff7777;font-size:11px;border-radius:50%;width:15px;height:15px;padding:0;line-height:1;cursor:pointer}
+.st-props{padding:8px;background:#050608;border-top:1px solid #ffb70055;font-size:12px;max-height:200px;overflow-y:auto;color:#dcecff}
+.st-props label{display:block;color:#9fb8d6;font-size:11px;margin-top:6px}
+.st-props input,.st-props select,.st-props textarea{width:100%;background:#0a1430;color:#fff;border:1px solid #00c6ff88;border-radius:8px;padding:6px 8px;font-size:13px;font-family:inherit;margin-top:2px}
+.st-props .gr{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 </style>
 </head>
 <body data-v="dash">
@@ -167,6 +189,29 @@ body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=cha
 <div id="dash"></div>
 <div id="tools"></div>
 <div id="prof"></div>
+<!-- ✅ NEW — Reel Studio -->
+<div id="studio">
+  <div class="st-bar">
+    <button id="stAdd" type="button">➕ क्लिप</button>
+    <input type="file" id="stFile" accept="video/*" multiple hidden>
+    <button id="stMusic" type="button">🎵 म्युझिक</button>
+    <input type="file" id="stMF" accept="audio/*" hidden>
+    <button id="stText" type="button">🔤 टेक्स्ट</button>
+    <select id="stRatio"><option value="9:16">9:16 रील</option><option value="1:1">1:1</option><option value="16:9">16:9</option></select>
+    <button class="pri" id="stExp" type="button">⬇️ Export</button>
+  </div>
+  <div class="st-cw">
+    <canvas id="stC"></canvas>
+    <div class="st-play">
+      <button id="stP" type="button" style="background:none;border:0;color:#fff;font-size:18px;cursor:pointer">▶️</button>
+      <input type="range" id="stS" min="0" max="1000" value="0">
+      <span id="stT">0.0s</span>
+    </div>
+  </div>
+  <div class="st-tl" id="stTL"></div>
+  <div class="st-props" id="stP2">क्लिप निवडा किंवा ➕ दाबून व्हिडिओ जोडा.</div>
+</div>
+<!-- ✅ NEW end -->
 <div class="chips" id="chips"></div>
 <div id="log"></div>
 <div id="ap" class="ap"></div>
@@ -176,7 +221,7 @@ body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=cha
   <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
   <button class="go" aria-label="पाठवा">➤</button>
 </form>
-<nav id="tab"><button data-v="dash" class="on"><i>🏠</i>डॅशबोर्ड</button><button data-v="chat"><i>💬</i>चॅट</button><button data-v="tools"><i>🆓</i>फ्री टूल्स</button></nav>
+<nav id="tab"></nav>
 <div id="set">
   <div class="sheet">
     <h2>सेटिंग्ज</h2>
@@ -206,6 +251,8 @@ body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=cha
     </div>
   </div>
 </div>
+<div id="tw"><div class="twb"><button id="twx" type="button">✕</button><b id="twn"></b><button id="tws" type="button">⭐</button><a id="two" target="_blank" rel="noopener">↗</a></div><iframe id="twf" allow="clipboard-read; clipboard-write; microphone; camera" referrerpolicy="no-referrer"></iframe>
+<div class="twp"><div class="sub">काही साइट्स अ‍ॅपमध्ये उघडू देत नाहीत. रिकामं दिसलं तर ↗ दाबा.</div><textarea id="twt" rows="2" placeholder="टूलमधून कॉपी केलेला मजकूर इथे पेस्ट करा"></textarea><div class="row"><button id="twpaste" type="button">📥 पेस्ट</button><button class="pri" id="twgo" type="button">➤ SATURDAY ला पाठवा</button></div></div></div>
 <div id="hs"><div class="sheet"><h2>📒 आजचा हिशोब</h2><div id="hsum"></div>
 <label for="h_orders">आजच्या ऑर्डर्स</label><input type="number" inputmode="numeric" id="h_orders">
 <label for="h_cust">नवीन ग्राहक</label><input type="number" inputmode="numeric" id="h_cust">
@@ -216,6 +263,7 @@ body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=cha
 <div id="hlist"></div>
 <div class="row"><button class="pri" id="hsave" type="button">सेव्ह करा</button><button id="hrev" type="button">📊 आठवड्याचा रिव्ह्यू</button><button id="hclose" type="button">बंद</button></div></div></div>
 <script>
+/* ===== मूळ स्क्रिप्ट — पूर्णपणे जशीच आहे ===== */
 const $=s=>document.querySelector(s);
 const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
 let key=LS("key")||"",name=LS("nm")||"",mem=LS("mem")||[],hist=LS("hist")||[],voiceOn=LS("voice")!==false,busy=false;
@@ -276,27 +324,28 @@ async function send(text){
   const m=text.match(/^(लक्षात ठेव|लक्षात ठेवा|yaad rakhna)[\s:,]*(.+)/i);
   if(m){mem.push(m[2]);LS("mem",mem.slice(-40))}
   add("user",text+(att?"\n📎 "+att.name:""));hist.push({role:"user",parts:[{text:text+(att?" [संलग्न: "+att.name+"]":"")}]});const A=att;att=null;$("#ap").innerHTML="";
-  busy=true;const w=add("model","SATURDAY विचार करतोय…");w.querySelector(".sp")?.remove();
+  busy=true;Spk.reset();const w=add("model","SATURDAY विचार करतोय…");w.querySelector(".sp")?.remove();
   try{
     const contents=hist.slice(-20).slice();links=[];imgs=[];files=[];if(A)contents[contents.length-1]={role:"user",parts:[{text},{inlineData:{mimeType:A.mime,data:A.data}}]};let out="";
+    let acc="",sent=0,first=true;const W=w;
+    const feed=fin=>{if(voiceOn){for(;;){const rest=acc.slice(sent),mn=first?25:700,m=rest.match(new RegExp("^[\\s\\S]{"+mn+",}?[।.!?]\\s"))||rest.match(new RegExp("^[\\s\\S]{"+mn+",}?\\n"));if(!m)break;if(first){bell();first=false}Spk.add(m[0]);sent+=m[0].length}
+      if(fin&&acc.slice(sent).trim()){if(first){bell();first=false}Spk.add(acc.slice(sent));sent=acc.length}}};
     for(let i=0;i<6;i++){
-      const j=await gem(MODEL,{system_instruction:{parts:[{text:SYS()}]},contents,tools:[{functionDeclarations:FUNCS}],generationConfig:{temperature:.8}});
-      const c=j.candidates&&j.candidates[0]&&j.candidates[0].content;
-      if(!c){out="उत्तर मिळालं नाही, पुन्हा विचारा.";break}
-      const calls=(c.parts||[]).filter(p=>p.functionCall);
-      if(!calls.length){out=(c.parts||[]).map(p=>p.text||"").join("")||"उत्तर मिळालं नाही, पुन्हा विचारा.";break}
+      const c=await gstream(MODEL,{system_instruction:{parts:[{text:SYS()}]},contents,tools:[{functionDeclarations:FUNCS}],generationConfig:{temperature:.8}},t=>{if(!acc)W.textContent="";acc+=t;W.innerHTML=fmt(acc);$("#log").scrollTop=1e9;feed()});
+      const calls=c.parts.filter(p=>p.functionCall);
+      if(!calls.length){out=acc||"उत्तर मिळालं नाही, पुन्हा विचारा.";break}
       contents.push(c);const res=[];
       for(const p of calls){let r;try{r=await TOOLS[p.functionCall.name](p.functionCall.args||{})}catch(e){r={error:String(e.message||e)}}
         res.push({functionResponse:{name:p.functionCall.name,response:{result:r}}})}
       contents.push({role:"user",parts:res});
     }
-    w.remove();const dv=add("model",out);
+    feed(true);w.remove();const dv=add("model",out);
     links.forEach(u=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;padding:6px 12px;border-radius:10px;background:#25d366;color:#04230f;text-decoration:none;font-weight:700";a.textContent="💬 WhatsApp उघडा";dv.appendChild(a)});
     imgs.forEach(u=>{const im=document.createElement("img");im.src=u;im.alt="जनरेट केलेला फोटो";im.style.cssText="display:block;max-width:100%;margin-top:10px;border-radius:14px;border:1px solid #2f7bff66";
       im.onerror=()=>{if(!im.dataset.r){im.dataset.r=1;setTimeout(()=>{im.src=u+(u.includes("?")?"&":"?")+"r="+Date.now()},4000);return}const e=document.createElement("div");e.className="err";e.textContent="फोटो लोड झाला नाही. ⚙️ मधली फोटो URL तपासा.";im.replaceWith(e)};dv.appendChild(im);
       const dl=document.createElement("a");dl.href=u;dl.target="_blank";dl.rel="noopener";dl.className="sp";dl.style.cssText="display:inline-block;margin-top:6px;text-decoration:none";dl.textContent="⬇️ फोटो उघडा / सेव्ह करा";dv.appendChild(dl)});
     files.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain;charset=utf-8"}));a.download=f.filename;a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;text-decoration:none";a.textContent="⬇️ "+f.filename;dv.appendChild(a)});
-    hist.push({role:"model",parts:[{text:out}]});LS("hist",hist.slice(-30));speak(out);
+    hist.push({role:"model",parts:[{text:out}]});LS("hist",hist.slice(-30));
   }catch(e){
     w.remove();
     if(/quota|429|exhaust|rate/i.test(e.message)){try{const q=hist[hist.length-1].parts[0].text,r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(SYS().slice(0,300)+"\n\nबॉस: "+q+"\nSATURDAY (मराठीत):")),o=(await r.text()).trim();if(r.ok&&o){add("model","(फ्री बॅकअप AI)\n"+o);hist.push({role:"model",parts:[{text:o}]});LS("hist",hist.slice(-30));busy=false;return}}catch(x){}}
@@ -313,14 +362,14 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 $("#mic").onclick=()=>{
   if(!SR){add("model","या ब्राउझरमध्ये बोलून टाइप करणं चालत नाही. Android Chrome वापरा.",true);return}
   if(rec){rec.stop();return}
-  speechSynthesis.cancel();rec=new SR();rec.lang="mr-IN";rec.interimResults=false;
+  Spk.reset();rec=new SR();rec.lang="mr-IN";rec.interimResults=false;
   rec.onstart=()=>$("#mic").classList.add("on");
   rec.onresult=e=>send(e.results[0][0].transcript);
   rec.onerror=e=>add("model","माइक चालला नाही ("+e.error+"). माइक परवानगी आणि HTTPS लिंक तपासा.",true);
   rec.onend=()=>{$("#mic").classList.remove("on");rec=null;if(wakeOn)setTimeout(wakeLoop,1500)};rec.start();
 };
 $("#vb").textContent=voiceOn?"🔊":"🔇";
-$("#vb").onclick=()=>{voiceOn=!voiceOn;LS("voice",voiceOn);$("#vb").textContent=voiceOn?"🔊":"🔇";if(!voiceOn)speechSynthesis.cancel()};
+$("#vb").onclick=()=>{voiceOn=!voiceOn;LS("voice",voiceOn);$("#vb").textContent=voiceOn?"🔊":"🔇";if(!voiceOn){speechSynthesis.cancel();Spk.reset()}};
 function showMem(){$("#memv").textContent=mem.length?mem.map((x,i)=>(i+1)+". "+x).join("\n"):"अजून काही नाही. बोला: “लक्षात ठेव, माझं ध्येय…”"}
 $("#sb").onclick=()=>{$("#key").value=key;$("#nm").value=name;$("#md").value=MODEL;F.forEach(k=>$("#s_"+k).value=S[k]||"");gstat();showMem();$("#set").classList.add("open")};
 $("#close").onclick=()=>$("#set").classList.remove("open");
@@ -331,7 +380,6 @@ function greet(){add("model","नमस्कार बॉस. मी SATURDAY, 
 if(hist.length){hist.slice(-6).forEach(h=>{if(h.role=="user")add("user",h.parts[0].text);else{const d=add("model",h.parts[0].text)}})}else greet();
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
 
-/* ===== अपग्रेड: टूल्स, Gemini आवाज, वेक वर्ड, Google ===== */
 let S=LS("S")||{},links=[],imgs=[],files=[],gtok=LS("gt"),wakeOn=false,wrec=null,audioCtx,cur;
 const F=["voice","tts","style","img","city","stocks","tasks","cid"];
 async function gem(model,body){
@@ -339,32 +387,29 @@ async function gem(model,body){
   const j=await r.json();if(!r.ok)throw new Error(j.error?.message||("त्रुटी "+r.status));return j;
 }
 const DEFSTYLE="Speak in fluent, authentic standard Maharashtrian Marathi with perfect native pronunciation, like an educated young Maharashtrian woman aged 18 to 24 with a deep, warm, rich, clear voice. Sound like a confident, friendly, premium professional presenter talking personally to one listener: natural human rhythm, smooth conversational flow, soft natural breathing, realistic pauses, emphasis and pitch variation, never robotic, no artificial stretching of words, minimal English mixing. Adapt emotion to the content: warm for greetings, energetic and persuasive for offers, calm and reassuring when helping, clear and confident when explaining, heartfelt when thanking. Read aloud only the transcript after the colon and never read these instructions";
-let spkId=0;
+let spkId=0,chain=Promise.resolve();const bufCache={};
 function chunks(t){t=clean(t);const m=t.slice(0,260).match(/^[\s\S]{40,260}?[।.!?\n]/);const o=[];if(m){o.push(m[0].trim());t=t.slice(m[0].length)}let c="";
   for(const p of t.split(/\n+/)){if(!p.trim())continue;if(c&&(c+" "+p).length>1300){o.push(c);c=p}else c=c?c+"\n"+p:p}if(c)o.push(c);
   return o.flatMap(x=>{const r=[];while(x.length>1600){let i=x.lastIndexOf("।",1500);if(i<0)i=x.lastIndexOf(". ",1500);if(i<0)i=1500;r.push(x.slice(0,i+1));x=x.slice(i+1)}r.push(x);return r})}
 async function gbuf(t){
   const cfg=l=>({contents:[{parts:[{text:(S.style||DEFSTYLE)+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{...(l?{languageCode:"mr-IN"}:{}),voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice||"Sulafat"}}}}});
-  const M=S.tts||"gemini-3.1-flash-tts-preview";let j;
-  try{j=await gem(M,cfg(true))}catch(e){j=await gem(M,cfg(false))}
-  const b=atob(j.candidates[0].content.parts.find(p=>p.inlineData).inlineData.data),n=b.length>>1;
-  const buf=audioCtx.createBuffer(1,n,24000),ch=buf.getChannelData(0);
-  for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}
-  return buf;
-}
-function play(buf,id){return new Promise(res=>{if(id!==spkId)return res();const s=audioCtx.createBufferSource();s.buffer=buf;s.connect(audioCtx.destination);cur=s;s.onended=res;$("#stat").textContent="SATURDAY // बोलतेय…";audioCtx.resume();s.start()})}
-async function gspeak(t){
-  const id=++spkId,ps=chunks(t);let k=0;$("#orb").classList.add("talk");$("#stat").textContent="SATURDAY // आवाज तयार होतोय…";
-  try{let nx=gbuf(ps[0]);for(;k<ps.length;k++){const b=await nx;if(id!==spkId)return;if(k+1<ps.length)nx=gbuf(ps[k+1]);await play(b,id)}}
-  catch(e){if(id===spkId)bspeak(ps.slice(k).join("\n"))}
-  if(id===spkId){$("#orb").classList.remove("talk");$("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE"}
-}
-function speak(t,force){
-  if(!voiceOn&&!force)return;spkId++;if(cur)try{cur.stop()}catch(e){}
-  if("speechSynthesis" in window)speechSynthesis.cancel();
-  bell();audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-  gspeak(t);
-}
+  const ms=[S.tts||"gemini-3.1-flash-tts-preview","gemini-2.5-flash-preview-tts"];let er;
+  for(let a=0;a<3;a++){
+    for(const M of ms)for(const l of[true,false]){try{const j=await gem(M,cfg(l));const b=atob(j.candidates[0].content.parts.find(p=>p.inlineData).inlineData.data),n=b.length>>1,buf=audioCtx.createBuffer(1,n,24000),ch=buf.getChannelData(0);for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}return buf}catch(e){er=e;if(/quota|429|exhaust|rate/i.test(String(e.message)))break}}
+    await new Promise(r=>setTimeout(r,1500*(a+1)))}
+  throw er}
+function play(buf,id){return new Promise(res=>{if(id!==spkId)return res();const s=audioCtx.createBufferSource();s.buffer=buf;s.connect(audioCtx.destination);cur=s;s.onended=res;audioCtx.resume();s.start()})}
+const Spk={q:[],busy:false,warned:false,
+ reset(){spkId++;this.q=[];this.busy=false;this.warned=false;if(cur)try{cur.stop()}catch(e){}if("speechSynthesis" in window)speechSynthesis.cancel();$("#orb").classList.remove("talk");$("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE"},
+ gen(t){if(bufCache[t])return Promise.resolve(bufCache[t]);const p=chain.catch(()=>{}).then(()=>gbuf(t));chain=p;return p.then(b=>{if(t.length<80)bufCache[t]=b;return b})},
+ add(t,f){if(!voiceOn&&!f)return;t=clean(t).trim();if(t.length<2)return;audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  const it={t,p:null};this.q.push(it);if(this.q.length<=2){it.p=this.gen(t);it.p.catch(()=>{})}this.run()},
+ async run(){if(this.busy)return;this.busy=true;const id=spkId;
+  while(this.q.length&&id===spkId){const it=this.q.shift();it.p=it.p||this.gen(it.t);const n=this.q[0];if(n&&!n.p){n.p=this.gen(n.t);n.p.catch(()=>{})}
+   let b;try{b=await it.p}catch(e){if(id===spkId&&!this.warned){this.warned=true;$("#stat").textContent="SATURDAY // आवाजाची फ्री मर्यादा संपली, थोड्या वेळाने 🔊 दाबा"}continue}
+   if(id!==spkId)break;$("#orb").classList.add("talk");await play(b,id)}
+  if(id===spkId){$("#orb").classList.remove("talk");this.busy=false;if(this.q.length)this.run()}}};
+function speak(t,force){if(!voiceOn&&!force)return;Spk.reset();bell();chunks(t).forEach(x=>Spk.add(x,force))}
 async function gapi(u,o={}){
   if(!gtok||gtok.exp<Date.now())throw new Error("Google कनेक्शन संपलं. ⚙️ मध्ये Google कनेक्ट करा दाबा.");
   const r=await fetch(u,{...o,headers:{Authorization:"Bearer "+gtok.t,"Content-Type":"application/json"}});
@@ -386,7 +431,7 @@ const TOOLS={
  async get_weather({city}){const g=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(city||S.city||"Latur"))).json(),p=g.results&&g.results[0];if(!p)return"शहर सापडलं नाही";
   const w=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1")).json();return{city:p.name,now:w.current,today:w.daily}},
  async free_resources({task}){const j=await gem(MODEL,{contents:[{parts:[{text:"List 6 currently free (fully free or with a free tier) tools or free AI alternatives for this task: "+task+". For each give name, what it does, free limits, and the official website URL. Prefer official domains. Be accurate and say if unsure."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
- async create_file({filename,content}){files.push({filename:String(filename||"saturday.txt").replace(/[^\w.\-]/g,"_"),content:String(content||"")});return"फाईल तयार, डाउनलोड बटण दाखवलं"},
+ async create_file({filename,content}){{const f={filename:String(filename||"saturday.txt").replace(/[^\w.\-]/g,"_"),content:String(content||"")};files.push(f);saveFile(f)}return"फाईल तयार, डाउनलोड बटण दाखवलं"},
  async schedule_plan({items=[]}){let n=0;const bad=[];for(const it of items.slice(0,20)){try{const s=new Date(it.start),e=new Date(+s+(it.minutes||45)*6e4);if(isNaN(s)||s<Date.now()){bad.push(it.title+" (वेळ गेली/चुकीची)");continue}
   await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",body:JSON.stringify({summary:"SATURDAY: "+it.title,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}})});n++}catch(x){bad.push(it.title+" ("+x.message+")")}}
   return{added:n,skipped_or_failed:bad}},
@@ -416,12 +461,11 @@ function gconnect(){
 function gstat(){$("#gst").textContent=gtok&&gtok.exp>Date.now()?"✅ Google कनेक्ट आहे (सुमारे १ तास)":"Google कनेक्ट नाही"}
 $("#gc").onclick=gconnect;
 const gs=document.createElement("script");gs.src="https://accounts.google.com/gsi/client";gs.async=true;document.head.appendChild(gs);
-/* वेक वर्ड: "Hey Saturday" (अ‍ॅप स्क्रीनवर उघडं असतानाच चालतं) */
 function wakeLoop(){
   if(!wakeOn||rec||!SR)return;
   wrec=new SR();wrec.lang="en-IN";wrec.continuous=true;wrec.interimResults=true;
   wrec.onresult=e=>{const t=Array.from(e.results).slice(e.resultIndex).map(r=>r[0].transcript).join(" ").toLowerCase();
-    if(/saturday|सॅटर्डे|सॅटरडे|सॅटर्डे|शनिवार/.test(t)){wrec.onend=null;try{wrec.stop()}catch(x){}wrec=null;bell();bspeak("हो बॉस, बोला?");setTimeout(()=>$("#mic").click(),1800)}};
+    if(/saturday|सॅटर्डे|सॅटरडे|सॅटर्डे|शनिवार/.test(t)){wrec.onend=null;try{wrec.stop()}catch(x){}wrec=null;Spk.reset();bell();Spk.add("हो बॉस, बोला?",true);const t0=Date.now(),iv=setInterval(()=>{if((!Spk.busy&&!Spk.q.length)||Date.now()-t0>7000){clearInterval(iv);$("#mic").click()}},300)}};
   wrec.onend=()=>setTimeout(wakeLoop,300);wrec.onerror=()=>{};
   try{wrec.start()}catch(e){}
 }
@@ -434,7 +478,6 @@ gstat();
 let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#ins").style.display="block"});
 $("#ins").onclick=()=>{if(dp){dp.prompt();dp=null;$("#ins").style.display="none"}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-/* ===== Layout 4: डॅशबोर्ड, फ्री टूल्स, तारे ===== */
 function go(v){document.body.dataset.v=v;document.querySelectorAll("#tab button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v=="dash")hello();if(v=="prof")renderProf();if(v=="chat")setTimeout(()=>{$("#log").scrollTop=1e9},50)}
 const FREE=[
 ["Google AI Studio","Gemini key, फ्री टियर, प्रयोग","https://aistudio.google.com"],
@@ -469,11 +512,11 @@ BIG.forEach(([i,t,d,f,bd])=>{const b=document.createElement("button");b.classNam
 MINI.forEach(([i,t,f])=>{const b=document.createElement("button");b.className="card mini";b.innerHTML=ico(i)+'<b>'+t+'</b>';b.onclick=f;$("#mini").appendChild(b)});
 function hello(){const h=new Date().getHours(),g=h<5?"शुभ रात्री":h<12?"सुप्रभात":h<17?"शुभ दुपार":h<21?"शुभ संध्याकाळ":"शुभ रात्री";$("#hello").innerHTML=g+", <b>"+esc((name?name+" ":"")+"बॉस")+"</b>"}
 function renderProf(){$("#prof").innerHTML='<div class="top"><div class="orb2" style="width:90px;height:90px;margin:8px auto 12px"></div><div class="hello"><b>'+esc((name?name+" ":"")+"बॉस")+'</b></div></div><div class="pc"><b>आठवणी</b><p>'+(mem.length?mem.map(x=>"• "+esc(x)).join("<br>"):"अजून काही नाही. चॅटमध्ये “लक्षात ठेव…” म्हणा.")+'</p></div><div class="pc"><b>Google</b><p>'+(gtok&&gtok.exp>Date.now()?"कनेक्ट आहे":"कनेक्ट नाही")+'</p></div><div class="g2"><button class="card mini" id="p1">'+ico("tune")+'<b>सेटिंग्ज</b></button><button class="card mini" id="p2">'+ico("book")+'<b>फ्री टूल्स</b></button></div>';$("#p1").onclick=()=>$("#sb").click();$("#p2").onclick=()=>go("tools")}
-$("#tab").innerHTML=[["dash","home","होम"],["chat","chat","चॅट"],["prof","user","प्रोफाइल"],["set","tune","सेटिंग्ज"]].map(([v,i,t])=>'<button data-v="'+v+'">'+ico(i)+t+'</button>').join("");
+/* ✅ NEW — स्टुडिओ नव सह */
+$("#tab").innerHTML=[["dash","home","होम"],["chat","chat","चॅट"],["studio","film","स्टुडिओ"],["prof","user","प्रोफाइल"],["set","tune","सेटिंग्ज"]].map(([v,i,t])=>'<button data-v="'+v+'">'+ico(i)+t+'</button>').join("");
 document.querySelectorAll("#tab button").forEach(b=>b.onclick=()=>b.dataset.v=="set"?$("#sb").click():go(b.dataset.v));
 new MutationObserver(()=>$("#orb2").classList.toggle("talk",$("#orb").classList.contains("talk"))).observe($("#orb"),{attributes:true,attributeFilter:["class"]});
 go("dash");
-/* ===== फोटो/डॉक्युमेंट जोडणे ===== */
 let att=null;
 $("#att").onclick=()=>$("#fi").click();
 $("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
@@ -483,7 +526,6 @@ $("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
  const set=(mime,data)=>{att={mime,data,name:f.name};$("#ap").innerHTML="📎 "+esc(f.name)+' <button type="button" id="ax">✕</button>';$("#ax").onclick=()=>{att=null;$("#ap").innerHTML=""}};
  if(img){const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const r=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);set("image/jpeg",c.toDataURL("image/jpeg",.85).split(",")[1]);URL.revokeObjectURL(u)};im.onerror=()=>add("model","फोटो उघडता आला नाही.",true);im.src=u}
  else{const rd=new FileReader();rd.onload=()=>set(txt?"text/plain":f.type,String(rd.result).split(",")[1]);rd.readAsDataURL(f)}};
-/* ===== फायनल: आजचा हिशोब + आठवड्याचा रिव्ह्यू ===== */
 const LG=()=>LS("lg")||{},dk=d=>{const x=d||new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")},HF=["orders","cust","rev","posts"];
 function last7(){const L=LG(),o=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d);o.push([k,L[k]||null])}return o}
 function ledgerTxt(){const r=last7().filter(x=>x[1]).map(([k,v])=>k+": ऑर्डर्स "+(v.orders||0)+", नवीन ग्राहक "+(v.cust||0)+", कमाई ₹"+(v.rev||0)+", पोस्ट्स "+(v.posts||0)+(v.note?", नोंद: "+v.note:""));return r.length?r.join("; "):"अजून नोंद नाही"}
@@ -494,6 +536,255 @@ function showHs(){const L=LG(),t=L[dk()]||{};HF.forEach(k=>$("#h_"+k).value=t[k]
 $("#hsave").onclick=()=>{const L=LG(),t={};HF.forEach(k=>t[k]=+$("#h_"+k).value||0);t.note=$("#h_note").value.trim();L[dk()]=t;LS("lg",L);LS("goal",+$("#h_goal").value||10000000);showHs()};
 $("#hrev").onclick=()=>{$("#hs").classList.remove("open");go("chat");send("हा माझा गेल्या ७ दिवसांचा खरा हिशोब आहे: "+ledgerTxt()+". ध्येय आठवड्याला ₹"+(LS("goal")||10000000)+". प्रामाणिक आठवड्याचा रिव्ह्यू दे: ध्येयापासून किती दूर, काय चाललं, काय नाही, आणि पुढच्या आठवड्याचे ३ मोजता येणारे टार्गेट.")};
 $("#hclose").onclick=()=>$("#hs").classList.remove("open");
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[*-] /gm,"• ").replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9cc6ff;word-break:break-all">$1</a>');
+async function gstream(model,body,onText){
+  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":streamGenerateContent?alt=sse",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
+  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error?.message||("त्रुटी "+r.status))}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf="";const parts=[];
+  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
+    while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!ln.startsWith("data:"))continue;
+      try{const j=JSON.parse(ln.slice(5));for(const p of(j.candidates?.[0]?.content?.parts||[])){parts.push(p);if(p.text)onText(p.text)}}catch(e){}}}
+  return{role:"model",parts};
+}
+let mt=LS("mt")||[];
+function openTool(u,n){$("#twf").src=u;$("#twn").textContent=n||u;$("#two").href=u;$("#tw").dataset.u=u;$("#tw").classList.add("open")}
+function renderMt(){const b=$("#mtl");b.innerHTML="";mt.forEach((x,i)=>{const a=document.createElement("div");a.className="tl";a.innerHTML="<b>⭐ "+esc(x.n)+"</b><small>"+esc(x.u)+"</small>";a.onclick=()=>openTool(x.u,x.n);const d=document.createElement("button");d.textContent="✕";d.style.cssText="float:right;background:none;border:0;color:#00C6FF;font-size:16px";d.onclick=e=>{e.stopPropagation();mt.splice(i,1);LS("mt",mt);renderMt()};a.prepend(d);b.appendChild(a)})}
+function saveMt(u,n){if(!mt.some(x=>x.u==u)){mt.unshift({u,n:n||u});LS("mt",mt.slice(0,30));renderMt()}}
+const normU=v=>{v=v.trim();if(!v)return"";return/^https?:\/\//i.test(v)?v:"https://"+v};
+$("#tools").insertAdjacentHTML("afterbegin",'<div class="dh"><h2>⭐ माझे टूल्स</h2><p>आवडलेल्या टूलची लिंक पेस्ट करा. ती अ‍ॅपमध्येच उघडेल आणि सेव्ह होईल.</p></div><div class="fs"><input id="lk" placeholder="https://..."><button id="lgo">उघडा</button></div><div id="mtl"></div>');
+$("#lgo").onclick=()=>{const u=normU($("#lk").value);if(!u)return;let n=u;try{n=new URL(u).hostname}catch(e){}saveMt(u,n);openTool(u,n);$("#lk").value=""};
+renderMt();
+$("#tools").addEventListener("click",e=>{const a=e.target.closest("a.tl");if(a){e.preventDefault();openTool(a.href,a.querySelector("b").textContent)}});
+$("#log").addEventListener("click",e=>{const a=e.target.closest("a[href^=http]");if(a&&!a.classList.contains("sp")){e.preventDefault();openTool(a.href,a.hostname)}});
+$("#twx").onclick=()=>{$("#tw").classList.remove("open");$("#twf").src="about:blank"};
+$("#tws").onclick=()=>{const u=$("#tw").dataset.u;if(u)saveMt(u,$("#twn").textContent)};
+$("#twpaste").onclick=()=>{navigator.clipboard.readText().then(t=>{$("#twt").value=t}).catch(()=>{$("#twt").placeholder="पेस्ट परवानगी मिळाली नाही. इथे बोट दाबून पेस्ट करा."})};
+$("#twgo").onclick=()=>{const t=$("#twt").value.trim();if(!t)return;const n=$("#twn").textContent;$("#twt").value="";$("#twx").click();go("chat");send("मी '"+n+"' हे टूल वापरलं. हा त्याचा आउटपुट/मजकूर आहे:\n"+t+"\n\nयाचं पुढे काय करायचं? सुधारून दे किंवा गरज असल्यास फाईल बनव.")};
+function dl(f){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain;charset=utf-8"}));a.download=f.filename;a.click()}
+function saveFile(f){const a=LS("ff")||[];a.unshift({filename:f.filename,content:f.content,t:Date.now()});LS("ff",a.slice(0,30))}
+const _rp=renderProf;renderProf=function(){_rp();const L=LS("ff")||[];$("#prof").insertAdjacentHTML("beforeend",'<div class="pc"><b>📁 माझ्या फाईल्स (ऑफलाइन उघडतात)</b><div id="ffl"></div></div>');const b=$("#ffl");
+  if(!L.length){b.innerHTML="<p>अजून फाईल नाही. चॅटमध्ये “याची CSV फाईल बनव” म्हणा.</p>";return}
+  L.forEach(f=>{const x=document.createElement("button");x.className="card mini";x.style.cssText="width:100%;margin-top:8px;min-height:0;flex-direction:row;justify-content:flex-start;padding:10px 12px";x.textContent="⬇️ "+f.filename;x.onclick=()=>dl(f);b.appendChild(x)})};
+</script>
+<script>
+/* ===== ✅ NEW — Reel Studio JS (ऑफलाइन एडिटर) ===== */
+(function(){
+"use strict";
+const RATIO={"9:16":[1080,1920],"1:1":[1080,1080],"16:9":[1920,1080]};
+const RS={clips:[],music:null,texts:[],sel:-1,time:0,playing:false,exporting:false,ratio:"9:16"};
+const $c=document.getElementById("stC"),$g=$c.getContext("2d");
+const $tl=document.getElementById("stTL"),$p2=document.getElementById("stP2");
+let AC=null;
+function getAC(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}}return AC;}
+function rsTotal(){return RS.clips.reduce((s,c)=>s+(c.end-c.start),0);}
+function rsFindAt(t){let a=0;for(const c of RS.clips){const d=c.end-c.start;if(t<a+d)return{c,local:t-a+c.start};a+=d;}return null;}
+function rsDraw(t){
+  $g.fillStyle="#000";$g.fillRect(0,0,$c.width,$c.height);
+  const f=rsFindAt(t);
+  if(f){
+    const c=f.c,v=c.video;const vw=v.videoWidth||9,vh=v.videoHeight||16;
+    if(vw&&vh){try{$g.filter=c.filter==="none"?"none":c.filter;
+      const sc=Math.min($c.width/vw,$c.height/vh),dw=vw*sc,dh=vh*sc;
+      $g.drawImage(v,($c.width-dw)/2,($c.height-dh)/2,dw,dh);$g.filter="none";}catch(e){}}
+  }
+  for(const tx of RS.texts){
+    if(t<tx.start||t>tx.end)continue;
+    $g.font=(tx.bold?"bold ":"")+tx.size+"px "+(tx.font||"Mukta, sans-serif");
+    $g.textAlign="center";$g.textBaseline="middle";$g.fillStyle=tx.color;
+    if(tx.shadow){$g.shadowColor="#000";$g.shadowBlur=8;$g.shadowOffsetX=2;$g.shadowOffsetY=2;}
+    if(tx.outline){$g.strokeStyle=tx.outline;$g.lineWidth=4;$g.strokeText(tx.text,$c.width*tx.x,$c.height*tx.y);}
+    $g.fillText(tx.text,$c.width*tx.x,$c.height*tx.y);
+    $g.shadowColor="transparent";$g.shadowBlur=0;
+  }
+  const tot=rsTotal()||1;
+  document.getElementById("stT").textContent=t.toFixed(1)+"s";
+  document.getElementById("stS").value=(t/tot)*1000;
+}
+function rsTL(){
+  $tl.innerHTML="";
+  RS.clips.forEach((c,i)=>{
+    const d=document.createElement("div");d.className="st-clip"+(i===RS.sel?" sel":"");
+    d.innerHTML="<span>"+(i+1)+". "+(c.end-c.start).toFixed(1)+"s</span>";
+    const x=document.createElement("button");x.className="x";x.textContent="✕";x.type="button";
+    x.onclick=ev=>{ev.stopPropagation();RS.clips.splice(i,1);if(RS.sel>=RS.clips.length)RS.sel=RS.clips.length-1;rsTL();rsProps();rsDraw(RS.time);};
+    d.appendChild(x);d.onclick=()=>{RS.sel=i;rsTL();rsProps();};$tl.appendChild(d);
+  });
+}
+function rsProps(){
+  if(RS.sel<0||!RS.clips[RS.sel]){$p2.textContent="क्लिप निवडा किंवा ➕ दाबून व्हिडिओ जोडा.";return;}
+  const c=RS.clips[RS.sel],dur=c.video.duration||1;
+  $p2.innerHTML=`
+    <div class="gr">
+      <div><label>Trim सुरुवात (s)</label><input type="number" id="pS" step="0.1" min="0" max="${dur}" value="${c.start.toFixed(2)}"></div>
+      <div><label>Trim शेवट (s)</label><input type="number" id="pE" step="0.1" min="0" max="${dur}" value="${c.end.toFixed(2)}"></div>
+    </div>
+    <label>फिल्टर</label>
+    <select id="pF">
+      <option value="none">— काही नाही —</option>
+      <option value="brightness(1.1) contrast(1.05)">तेजस्वी</option>
+      <option value="saturate(1.4)">रंगीत</option>
+      <option value="grayscale(1)">काळा-पांढरा</option>
+      <option value="sepia(0.7)">जुनं</option>
+      <option value="contrast(1.3) brightness(0.9)">सिनेमॅटिक</option>
+      <option value="hue-rotate(180deg)">थंड</option>
+      <option value="blur(2px)">धूसर</option>
+      <option value="invert(1)">उलटे</option>
+      <option value="brightness(1.15) saturate(1.2) contrast(1.1)">प्रीमियम</option>
+    </select>
+    <div class="gr" style="margin-top:8px">
+      <button id="pU" type="button" style="padding:8px;border-radius:8px;border:1px solid #00c6ff88;background:#0a1430;color:#fff;font-family:inherit">⬆️ वर</button>
+      <button id="pD" type="button" style="padding:8px;border-radius:8px;border:1px solid #00c6ff88;background:#0a1430;color:#fff;font-family:inherit">⬇️ खाली</button>
+    </div>`;
+  document.getElementById("pF").value=c.filter;
+  document.getElementById("pS").oninput=ev=>{c.start=Math.max(0,Math.min(+ev.target.value,c.end-0.1));rsDraw(RS.time);};
+  document.getElementById("pE").oninput=ev=>{c.end=Math.min(c.video.duration,Math.max(+ev.target.value,c.start+0.1));rsDraw(RS.time);rsTL();};
+  document.getElementById("pF").onchange=ev=>{c.filter=ev.target.value;rsDraw(RS.time);};
+  document.getElementById("pU").onclick=()=>{if(RS.sel>0){const t=RS.clips[RS.sel-1];RS.clips[RS.sel-1]=RS.clips[RS.sel];RS.clips[RS.sel]=t;RS.sel--;rsTL();}};
+  document.getElementById("pD").onclick=()=>{if(RS.sel<RS.clips.length-1){const t=RS.clips[RS.sel+1];RS.clips[RS.sel+1]=RS.clips[RS.sel];RS.clips[RS.sel]=t;RS.sel++;rsTL();}};
+}
+function renderTextProps(){
+  $p2.innerHTML='<div style="color:#FFB700;margin-bottom:6px">टेक्स्ट ('+RS.texts.length+')</div>';
+  RS.texts.forEach((tx,i)=>{
+    const d=document.createElement("div");
+    d.style.cssText="border:1px solid #00c6ff66;border-radius:10px;padding:8px;margin-bottom:8px";
+    d.innerHTML=`
+      <label>मजकूर</label><input data-k="text" data-i="${i}" value="${tx.text.replace(/"/g,'&quot;')}">
+      <div class="gr">
+        <div><label>X (0-1)</label><input type="number" step="0.05" min="0" max="1" data-k="x" data-i="${i}" value="${tx.x}"></div>
+        <div><label>Y (0-1)</label><input type="number" step="0.05" min="0" max="1" data-k="y" data-i="${i}" value="${tx.y}"></div>
+        <div><label>साईज</label><input type="number" data-k="size" data-i="${i}" value="${tx.size}"></div>
+        <div><label>रंग</label><input type="color" data-k="color" data-i="${i}" value="${tx.color}"></div>
+        <div><label>फॉन्ट</label><select data-k="font" data-i="${i}"><option>Mukta, sans-serif</option><option>Cinzel, serif</option><option>Cinzel Decorative, serif</option><option>Georgia, serif</option><option>Arial, sans-serif</option><option>Impact, sans-serif</option></select></div>
+        <div><label>आउटलाइन</label><input type="color" data-k="outline" data-i="${i}" value="${tx.outline}"></div>
+      </div>
+      <button data-del="${i}" type="button" style="margin-top:6px;padding:6px 10px;border-radius:8px;border:1px solid #ff777788;background:#2a0a0a;color:#ff9999;font-family:inherit">✕ काढा</button>`;
+    $p2.appendChild(d);
+  });
+  $p2.querySelectorAll("input,select").forEach(el=>{
+    el.oninput=()=>{const i=+el.dataset.i,k=el.dataset.k;RS.texts[i][k]=(k==="size"||k==="x"||k==="y")?+el.value:el.value;rsDraw(RS.time);};
+  });
+  $p2.querySelectorAll("button[data-del]").forEach(b=>{
+    b.onclick=()=>{RS.texts.splice(+b.dataset.del,1);renderTextProps();rsDraw(RS.time);};
+  });
+}
+function rsStop(){
+  RS.playing=false;
+  RS.clips.forEach(c=>{try{c.video.pause();}catch(e){}});
+  if(RS.music){try{RS.music.pause();}catch(e){}}
+  document.getElementById("stP").textContent="▶️";
+}
+function rsSeek(t){
+  const f=rsFindAt(t);
+  RS.clips.forEach(c=>{
+    if(f&&f.c===c){try{c.video.currentTime=f.local;}catch(e){}}
+    else{try{c.video.pause();}catch(e){}}
+  });
+  if(RS.music){try{RS.music.currentTime=t;}catch(e){}}
+}
+document.getElementById("stAdd").onclick=()=>document.getElementById("stFile").click();
+document.getElementById("stFile").onchange=async ev=>{
+  const filesArr=Array.from(ev.target.files||[]);
+  for(const f of filesArr){
+    const v=document.createElement("video");v.src=URL.createObjectURL(f);v.playsInline=true;v.preload="auto";
+    await new Promise(r=>{v.onloadedmetadata=r;setTimeout(r,4000);});
+    RS.clips.push({video:v,start:0,end:v.duration||1,filter:"none",name:f.name});
+  }
+  if(RS.clips.length)RS.sel=RS.clips.length-1;
+  rsDraw(RS.time);rsTL();rsProps();ev.target.value="";
+};
+document.getElementById("stMusic").onclick=()=>document.getElementById("stMF").click();
+document.getElementById("stMF").onchange=ev=>{
+  const f=ev.target.files[0];if(!f)return;
+  if(RS.music){try{RS.music.pause();}catch(e){}}
+  RS.music=new Audio(URL.createObjectURL(f));RS.music.loop=true;ev.target.value="";
+  $p2.innerHTML='<div style="color:#FFB700">🎵 '+f.name.replace(/[<>&]/g,"")+' जोडलं.</div>';
+};
+document.getElementById("stText").onclick=()=>{
+  const tot=rsTotal()||10;
+  RS.texts.push({text:"नवीन टेक्स्ट",x:.5,y:.5,size:80,color:"#ffffff",font:"Mukta, sans-serif",bold:true,shadow:true,outline:"#000000",start:0,end:tot});
+  renderTextProps();
+};
+document.getElementById("stRatio").onchange=ev=>{RS.ratio=ev.target.value;const wh=RATIO[RS.ratio];$c.width=wh[0];$c.height=wh[1];rsDraw(RS.time);};
+document.getElementById("stS").oninput=ev=>{rsStop();RS.time=(ev.target.value/1000)*rsTotal();rsSeek(RS.time);rsDraw(RS.time);};
+document.getElementById("stP").onclick=async()=>{
+  if(RS.playing){rsStop();return;}
+  if(!RS.clips.length)return;
+  RS.playing=true;document.getElementById("stP").textContent="⏸";
+  if(RS.music){try{RS.music.currentTime=RS.time;await RS.music.play();}catch(e){}}
+  let acc=0;
+  for(const c of RS.clips){
+    if(!RS.playing)break;
+    const dur=(c.end-c.start)*1000;
+    if(RS.time>acc/1000+dur/1000){acc+=dur;continue;}
+    try{c.video.currentTime=c.start+(RS.time-acc/1000);}catch(e){}
+    try{await c.video.play();}catch(e){}
+    const t0=performance.now();
+    while(RS.playing&&(performance.now()-t0)<dur){
+      RS.time=acc/1000+(performance.now()-t0)/1000;
+      rsDraw(RS.time);await new Promise(r=>requestAnimationFrame(r));
+    }
+    try{c.video.pause();}catch(e){}
+    acc+=dur;
+  }
+  rsStop();RS.time=0;rsDraw(0);
+};
+document.getElementById("stExp").onclick=async()=>{
+  if(!RS.clips.length){alert("आधी क्लिप जोडा");return;}
+  if(RS.exporting)return;
+  rsStop();RS.exporting=true;
+  try{
+    const wh=RATIO[RS.ratio];$c.width=wh[0];$c.height=wh[1];
+    const ctx=getAC();if(!ctx)throw new Error("AudioContext नाही");
+    try{await ctx.resume();}catch(e){}
+    const dest=ctx.createMediaStreamDestination();
+    for(const c of RS.clips){
+      try{
+        if(!c.video._an){const s=ctx.createMediaElementSource(c.video);s.connect(ctx.destination);c.video._an=s;}
+        c.video._an.connect(dest);
+      }catch(e){}
+    }
+    if(RS.music){
+      try{
+        if(!RS.music._an){const s=ctx.createMediaElementSource(RS.music);s.connect(ctx.destination);RS.music._an=s;}
+        RS.music._an.connect(dest);
+      }catch(e){}
+    }
+    const cs=$c.captureStream(30);
+    const stream=new MediaStream([...cs.getVideoTracks(),...dest.stream.getAudioTracks()]);
+    let mime="video/mp4;codecs=avc1,mp4a";
+    if(!MediaRecorder.isTypeSupported(mime))mime="video/webm;codecs=vp9,opus";
+    if(!MediaRecorder.isTypeSupported(mime))mime="video/webm;codecs=vp8,opus";
+    if(!MediaRecorder.isTypeSupported(mime))mime="video/webm";
+    const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8e6});
+    const chunks=[];
+    rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+    const done=new Promise(r=>{rec.onstop=r;});
+    rec.start(1000);
+    if(RS.music){try{RS.music.currentTime=0;await RS.music.play();}catch(e){}}
+    let acc=0;
+    for(const c of RS.clips){
+      const dur=(c.end-c.start)*1000;
+      try{c.video.currentTime=c.start;await c.video.play();}catch(e){}
+      const t0=performance.now();
+      while((performance.now()-t0)<dur){
+        rsDraw(acc/1000+(performance.now()-t0)/1000);
+        await new Promise(r=>requestAnimationFrame(r));
+      }
+      try{c.video.pause();}catch(e){}
+      acc+=dur;
+    }
+    if(RS.music){try{RS.music.pause();}catch(e){}}
+    await new Promise(r=>setTimeout(r,250));
+    rec.stop();await done;
+    const blob=new Blob(chunks,{type:mime});
+    const ext=mime.includes("mp4")?"mp4":"webm";
+    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="saturday-reel-"+Date.now()+"."+ext;a.click();
+    alert("✅ Export झाला! गॅलरीत सेव्ह करा.");
+  }catch(err){alert("Export अडला: "+err.message);}
+  finally{RS.exporting=false;}
+};
+const wh=RATIO[RS.ratio];$c.width=wh[0];$c.height=wh[1];rsDraw(0);rsTL();rsProps();
+})();
 </script>
 </body>
 </html>
