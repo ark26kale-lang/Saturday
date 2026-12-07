@@ -184,7 +184,7 @@ body[data-v=dash] header{justify-content:flex-end;background:transparent;box-sha
     <input type="text" id="nm" placeholder="उदा. राहुल">
     <label for="md">AI मॉडेल (जुनं बंद झालं तर इथे बदला)</label>
     <input type="text" id="md" autocomplete="off">
-    <label for="s_voice">Gemini आवाजाचं नाव (Sulafat, Leda, Aoede, Kore…)</label><input type="text" id="s_voice" placeholder="Sulafat">
+    <label for="s_voice">आवाजाचं नाव (Edge TTS साठी)</label><input type="text" id="s_voice" placeholder="mr-IN-AarohiNeural">
     <label for="s_tts">आवाजाचं मॉडेल (TTS)</label><input type="text" id="s_tts" placeholder="gemini-3.1-flash-tts-preview">
     <label for="s_style">आवाजाची शैली (रिकामं ठेवलं तर प्रीमियम मराठी मुलीचा आवाज)</label><textarea id="s_style" rows="3"></textarea>
     <label for="s_img">फोटो जनरेशन URL (फ्री; {p}=वर्णन, {s}=seed)</label><input type="text" id="s_img" placeholder="https://image.pollinations.ai/prompt/{p}?width=1024&amp;height=1024&amp;nologo=true&amp;seed={s}">
@@ -278,26 +278,19 @@ async function send(text){
         for(;;){
           const rest=acc.slice(sent);
           if(!rest.trim()) break;
-          
           let m;
           const isFirst = (sent === 0);
-          
           if (isFirst && !/[।.!?\n]/.test(rest)) {
-            // पहिला आवाज १२-१५ अक्षरांनंतर लगेच येण्यासाठी
             m = rest.match(/^[\s\S]{12,}?(?=\s)/);
             if(m) m[0] = m[0] + " "; 
           } else {
-            // पूर्ण वाक्य झाल्यावर (। . ! ? \n)
             m = rest.match(/^[\s\S]+?[।.!?\n]/);
           }
-          
           if(!m) break;
-          
           let chunk = m[0].trim();
           if(chunk) Spk.add(chunk);
           sent += m[0].length;
         }
-        
         if(fin && acc.slice(sent).trim()){
           Spk.add(acc.slice(sent).trim());
           sent = acc.length;
@@ -360,8 +353,23 @@ async function gem(model,body){
   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
   const j=await r.json();if(!r.ok)throw new Error(j.error?.message||("त्रुटी "+r.status));return j;
 }
-const DEFSTYLE="Speak in fluent, authentic standard Maharashtrian Marathi with perfect native pronunciation, like an educated young Maharashtrian woman aged 18 to 24 with a deep, warm, rich, clear voice. Sound like a confident, friendly, premium professional presenter talking personally to one listener: natural human rhythm, smooth conversational flow, soft natural breathing, realistic pauses, emphasis and pitch variation, never robotic, no artificial stretching of words, minimal English mixing. Adapt emotion to the content: warm for greetings, energetic and persuasive for offers, calm and reassuring when helping, clear and confident when explaining, heartfelt when thanking. Read aloud only the transcript after the colon and never read these instructions";
-let spkId=0,chain=Promise.resolve();const bufCache={};
+let spkId=0;
+
+// ✅ Edge TTS फंक्शन (कोणतीही लिमिट नाही)
+async function gbuf(t){
+  try{
+    const voice=S.voice||"mr-IN-AarohiNeural";
+    const url=`https://api.edge-tts.com/tts?text=${encodeURIComponent(t)}&voice=${voice}`;
+    const r=await fetch(url);
+    if(!r.ok)throw new Error("Edge TTS API Error");
+    const arrayBuffer=await r.arrayBuffer();
+    const audioBuffer=await audioCtx.decodeAudioData(arrayBuffer);
+    return audioBuffer;
+  }catch(e){
+    console.warn("Edge TTS failed, using Browser TTS fallback", e);
+    throw e; // फॉलबॅकसाठी एरर पुढे पाठवा
+  }
+}
 
 function splitChunks(t) {
   const arr = [];
@@ -381,16 +389,6 @@ function splitChunks(t) {
   }
   return arr;
 }
-
-async function gbuf(t){
-  const cfg=l=>({contents:[{parts:[{text:(S.style||DEFSTYLE)+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{...(l?{languageCode:"mr-IN"}:{}),voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice||"Sulafat"}}}}});
-  const ms=[S.tts||"gemini-3.1-flash-tts-preview","gemini-2.5-flash-preview-tts"];let er;
-  for(let a=0;a<2;a++){
-    for(const M of ms)for(const l of[true,false]){try{const j=await gem(M,cfg(l));const b=atob(j.candidates[0].content.parts.find(p=>p.inlineData).inlineData.data),n=b.length>>1,buf=audioCtx.createBuffer(1,n,24000),ch=buf.getChannelData(0);for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}return buf}catch(e){er=e;if(/quota|429|exhaust|rate/i.test(String(e.message)))break}}
-    await new Promise(r=>setTimeout(r,1000*(a+1)))}
-  throw er}
-
-function play(buf,id){return new Promise(res=>{if(id!==spkId)return res();const s=audioCtx.createBufferSource();s.buffer=buf;s.connect(audioCtx.destination);cur=s;s.onended=res;audioCtx.resume();s.start()})}
 
 const Spk = {
   q: [], 
@@ -417,7 +415,7 @@ const Spk = {
     const id = spkId;
     
     const activeCount = this.q.filter(x => x.status === "ready" || x.status === "loading").length;
-    if (activeCount >= 2) return; // API लिमिट वाचवण्यासाठी फक्त २ चंक्स
+    if (activeCount >= 2) return;
     
     const item = this.q.find(x => x.status === "pending");
     if (!item) return;
@@ -432,11 +430,7 @@ const Spk = {
       this.run(); 
     } catch (e) {
       if (id !== spkId) return;
-      item.status = "error";
-      if (!this.warned && /quota|429|exhaust|rate/i.test(String(e.message))) {
-        this.warned = true;
-        $("#stat").textContent = "SATURDAY // आवाजाची फ्री मर्यादा संपली";
-      }
+      item.status = "browser"; // Edge TTS फेल झालं तर ब्राउझर आवाज
       this.run();
     }
     if (id === spkId) {
@@ -481,14 +475,12 @@ const Spk = {
       
       if (item.status === "ready") {
         this.q.shift();
-        
         const src = audioCtx.createBufferSource();
         src.buffer = item.buf;
-        src.playbackRate.value = 1.15; // नैसर्गिक वेग
+        src.playbackRate.value = 1.15;
         src.connect(audioCtx.destination);
         
         const now = audioCtx.currentTime;
-        // Gapless Playback (जिरोंड न पडता सलग वाजणे)
         const startAt = Math.max(now + 0.05, this.nextPlayTime);
         src.start(startAt);
         this.nextPlayTime = startAt + (item.buf.duration / 1.15);
@@ -498,16 +490,32 @@ const Spk = {
         
         src.onended = () => {
           if (id === spkId) {
-            if (this.q.length === 0 && !this.generating) {
-              $("#orb").classList.remove("talk");
-            }
+            if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk");
             pump();
           }
         };
-        
         this.genNext();
         pump();
+      } else if (item.status === "browser") {
+        // ब्राउझरचा आवाज (फॉलबॅक)
+        this.q.shift();
+        const utterance = new SpeechSynthesisUtterance(item.t);
+        utterance.lang = 'mr-IN';
+        utterance.rate = 1.15;
+        const voices = speechSynthesis.getVoices();
+        const marathiVoice = voices.find(v => v.lang.includes('mr') || v.lang.includes('hi'));
+        if (marathiVoice) utterance.voice = marathiVoice;
         
+        utterance.onstart = () => { $("#orb").classList.add("talk"); };
+        utterance.onended = () => {
+          if (id === spkId) {
+            if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk");
+            pump();
+          }
+        };
+        utterance.onerror = () => { pump(); };
+        speechSynthesis.speak(utterance);
+        this.genNext();
       } else if (item.status === "error") {
         this.q.shift();
         pump();
