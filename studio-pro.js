@@ -8,8 +8,7 @@ if(window.__SATURDAY_STUDIOPRO__)return;
 window.__SATURDAY_STUDIOPRO__=true;
 
 const RATIO={"9:16":[1080,1920],"1:1":[1080,1080],"16:9":[1920,1080]};
-const EFFECTS_BASE=(localStorage.getItem("fx_base")||"https://cdn.jsdelivr.net/gh/USERNAME/saturday-effects@main/");
-
+const EFFECTS_BASE=(localStorage.getItem("fx_base")||"https://cdn.jsdelivr.net/gh/ark26kale-lang/Saturday@main/");
 /* ---------- STATE ---------- */
 const S={
   v:[], t:[], a:[], vfx:[], trans:[],
@@ -730,12 +729,18 @@ document.getElementById("fx-audio").onclick=async e=>{
   }
 };
 
-/* ---------- AI features ---------- */
+/* ---------- AI features (FIXED) ---------- */
 document.getElementById("tab-ai").onclick=async e=>{
   const b=e.target.closest("[data-ai]");if(!b)return;
-  const key=localStorage.getItem("key")?JSON.parse(localStorage.getItem("key")):"";
-  if(!key)return alert("⚙️ सेटिंग्जमध्ये Gemini API Key टाका");
-  const model="gemini-2.0-flash";
+  
+  // Key आणि Model मुख्य अ‍ॅपमधून घ्या
+  const savedKey = localStorage.getItem("key");
+  const key = savedKey ? JSON.parse(savedKey) : "";
+  let model = localStorage.getItem("model") ? JSON.parse(localStorage.getItem("model")) : "gemini-3.5-flash-lite";
+  if(!model || model==="undefined" || model==="null") model="gemini-3.5-flash-lite";
+  
+  if(!key) return alert("⚙️ सेटिंग्जमध्ये Gemini API Key टाका");
+
   const ai=b.dataset.ai;
   try{
     let prompt="";
@@ -747,14 +752,29 @@ document.getElementById("tab-ai").onclick=async e=>{
     else if(ai==="highlight")prompt="व्हिडिओ highlight काढण्यासाठी ५ मापदंड सांग.";
     else if(ai==="enhance")prompt="व्हिडिओ रंग सुधारण्यासाठी ५ TIPS मराठीत.";
     else if(ai==="translate")prompt="हे मराठी वाक्य इंग्रजीत भाषांतर कर: 'आजचा दिवस छान जाऊ दे.'";
-    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent?key="+key,{
-      method:"POST",headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({contents:[{parts:[{text:prompt}]}]})
+
+    const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","x-goog-api-key":key},
+      body:JSON.stringify({
+        contents:[{parts:[{text:prompt}]}],
+        system_instruction: {parts:[{text:"तू एक AI असिस्टंट आहेस. नेहमी मराठीत उत्तर दे."}]}
+      })
     });
+    
     const j=await r.json();
-    const out=j.candidates?.[0]?.content?.parts?.[0]?.text||"उत्तर मिळालं नाही";
+    
+    // खरा एरर दाखवा
+    if(!r.ok){
+      throw new Error(j.error?.message || "API Error: " + r.status);
+    }
+    
+    const out=j.candidates?.[0]?.content?.parts?.[0]?.text || "AI ने उत्तर दिलं नाही.";
     alert("🤖 AI:\n\n"+out);
-  }catch(err){alert("AI अडलं: "+err.message);}
+    
+  }catch(err){
+    alert("❌ AI अडलं:\n" + err.message + "\n\n(तपासा: Key बरोबर आहे का? फ्री लिमिट संपली आहे का?)");
+  }
 };
 
 /* ---------- Tabs ---------- */
