@@ -277,20 +277,13 @@ async function send(text){
       if(voiceOn){
         for(;;){
           const rest=acc.slice(sent);
-          const m=rest.match(/^[\s\S]{20,}?[।.!?\n]/);
+          const m=rest.match(/^[\s\S]{10,}?[।.!?\n]/);
           if(!m)break;
           let chunk=m[0];
-          if(first){
-            const after=rest.slice(chunk.length);
-            const m2=after.match(/^[\s\S]{20,}?[।.!?\n]/);
-            if(m2) chunk+=m2[0];
-            bell();first=false;
-          }
           Spk.add(chunk);
           sent+=chunk.length;
         }
         if(fin&&acc.slice(sent).trim()){
-          if(first){bell();first=false}
           Spk.add(acc.slice(sent));
           sent=acc.length;
         }
@@ -354,9 +347,27 @@ async function gem(model,body){
 }
 const DEFSTYLE="Speak in fluent, authentic standard Maharashtrian Marathi with perfect native pronunciation, like an educated young Maharashtrian woman aged 18 to 24 with a deep, warm, rich, clear voice. Sound like a confident, friendly, premium professional presenter talking personally to one listener: natural human rhythm, smooth conversational flow, soft natural breathing, realistic pauses, emphasis and pitch variation, never robotic, no artificial stretching of words, minimal English mixing. Adapt emotion to the content: warm for greetings, energetic and persuasive for offers, calm and reassuring when helping, clear and confident when explaining, heartfelt when thanking. Read aloud only the transcript after the colon and never read these instructions";
 let spkId=0,chain=Promise.resolve();const bufCache={};
-function chunks(t){t=clean(t);const m=t.slice(0,260).match(/^[\s\S]{40,260}?[।.!?\n]/);const o=[];if(m){o.push(m[0].trim());t=t.slice(m[0].length)}let c="";
-  for(const p of t.split(/\n+/)){if(!p.trim())continue;if(c&&(c+" "+p).length>1300){o.push(c);c=p}else c=c?c+"\n"+p:p}if(c)o.push(c);
-  return o.flatMap(x=>{const r=[];while(x.length>1600){let i=x.lastIndexOf("।",1500);if(i<0)i=x.lastIndexOf(". ",1500);if(i<0)i=1500;r.push(x.slice(0,i+1));x=x.slice(i+1)}r.push(x);return r})}
+function chunks(t){
+  t=clean(t);
+  const o=[];
+  const sentences = t.split(/(?<=[।.!?\n])\s+/);
+  let currentChunk = "";
+  for(let s of sentences){
+    if(!s.trim()) continue;
+    if(s.length > 150) {
+      const parts = s.split(/(?<=[,])\s+/);
+      for(let p of parts) {
+        if((currentChunk + p).length > 150 && currentChunk) { o.push(currentChunk.trim()); currentChunk = p; }
+        else { currentChunk += (currentChunk ? " " : "") + p; }
+      }
+    } else {
+      if((currentChunk + s).length > 150 && currentChunk) { o.push(currentChunk.trim()); currentChunk = s; }
+      else { currentChunk += (currentChunk ? " " : "") + s; }
+    }
+  }
+  if(currentChunk.trim()) o.push(currentChunk.trim());
+  return o;
+}
 async function gbuf(t){
   const cfg=l=>({contents:[{parts:[{text:(S.style||DEFSTYLE)+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{...(l?{languageCode:"mr-IN"}:{}),voiceConfig:{prebuiltVoiceConfig:{voiceName:S.voice||"Sulafat"}}}}});
   const ms=[S.tts||"gemini-3.1-flash-tts-preview","gemini-2.5-flash-preview-tts"];let er;
@@ -365,16 +376,79 @@ async function gbuf(t){
     await new Promise(r=>setTimeout(r,1500*(a+1)))}
   throw er}
 function play(buf,id){return new Promise(res=>{if(id!==spkId)return res();const s=audioCtx.createBufferSource();s.buffer=buf;s.connect(audioCtx.destination);cur=s;s.onended=res;audioCtx.resume();s.start()})}
-const Spk={q:[],busy:false,warned:false,
- reset(){spkId++;this.q=[];this.busy=false;this.warned=false;if(cur)try{cur.stop()}catch(e){}if("speechSynthesis" in window)speechSynthesis.cancel();$("#orb").classList.remove("talk");$("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE"},
- gen(t){if(bufCache[t])return Promise.resolve(bufCache[t]);const p=chain.catch(()=>{}).then(()=>gbuf(t));chain=p;return p.then(b=>{if(t.length<80)bufCache[t]=b;return b})},
- add(t,f){if(!voiceOn&&!f)return;t=clean(t).trim();if(t.length<2)return;audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
-  const it={t,p:null};this.q.push(it);if(this.q.length<=2){it.p=this.gen(t);it.p.catch(()=>{})}this.run()},
- async run(){if(this.busy)return;this.busy=true;const id=spkId;
-  while(this.q.length&&id===spkId){const it=this.q.shift();it.p=it.p||this.gen(it.t);const n=this.q[0];if(n&&!n.p){n.p=this.gen(n.t);n.p.catch(()=>{})}
-   let b;try{b=await it.p}catch(e){if(id===spkId&&!this.warned){this.warned=true;$("#stat").textContent="SATURDAY // आवाजाची फ्री मर्यादा संपली, थोड्या वेळाने 🔊 दाबा"}continue}
-   if(id!==spkId)break;$("#orb").classList.add("talk");await play(b,id)}
-  if(id===spkId){$("#orb").classList.remove("talk");this.busy=false;if(this.q.length)this.run()}}};
+const Spk={q:[],busy:false,warned:false,playTime:0,currentSource:null,
+ reset(){
+   spkId++;this.q=[];this.busy=false;this.warned=false;this.playTime=0;
+   if(this.currentSource)try{this.currentSource.stop()}catch(e){}
+   if(cur)try{cur.stop()}catch(e){}
+   if("speechSynthesis" in window)speechSynthesis.cancel();
+   $("#orb").classList.remove("talk");
+   $("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE";
+ },
+ async gen(item){
+   if(item.status==="loading"||item.status==="ready")return;
+   item.status="loading";
+   try{
+     const buf=await gbuf(item.t);
+     item.buf=buf;item.status="ready";
+     this.run();
+   }catch(e){
+     item.status="error";
+     if(!this.warned && /quota|429|exhaust|rate/i.test(String(e.message))){
+       this.warned=true;$("#stat").textContent="SATURDAY // आवाजाची फ्री मर्यादा संपली";
+     }
+     this.run();
+   }
+ },
+ add(t,f){
+   if(!voiceOn&&!f)return;
+   t=clean(t).trim();if(t.length<2)return;
+   audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+   const chunksArr=chunks(t);
+   for(let c of chunksArr){
+     const item={t:c,status:"pending",buf:null};
+     this.q.push(item);
+     this.gen(item);
+   }
+   this.run();
+ },
+ run(){
+   if(this.busy||!this.q.length||!audioCtx)return;
+   this.busy=true;
+   const id=spkId;
+   
+   const pump=()=>{
+     if(id!==spkId||!this.q.length){this.busy=false;return;}
+     const item=this.q[0];
+     
+     if(item.status==="ready"){
+       this.q.shift();
+       const src=audioCtx.createBufferSource();
+       src.buffer=item.buf;
+       src.playbackRate.value=1.15;
+       src.connect(audioCtx.destination);
+       
+       const now=audioCtx.currentTime;
+       const startAt=Math.max(now+0.05, this.playTime);
+       src.start(startAt);
+       this.playTime=startAt+(item.buf.duration/1.15);
+       
+       this.currentSource=src;
+       $("#orb").classList.add("talk");
+       
+       src.onended=()=>{
+         if(id===spkId) pump();
+         if(this.q.length===0 && id===spkId) $("#orb").classList.remove("talk");
+       };
+     } else if(item.status==="error"){
+       this.q.shift();
+       pump();
+     } else {
+       setTimeout(pump,50);
+     }
+   };
+   pump();
+ }};
 function speak(t,force){if(!voiceOn&&!force)return;Spk.reset();bell();chunks(t).forEach(x=>Spk.add(x,force))}
 async function gapi(u,o={}){
   if(!gtok||gtok.exp<Date.now())throw new Error("Google कनेक्शन संपलं. ⚙️ मध्ये Google कनेक्ट करा दाबा.");
