@@ -187,11 +187,10 @@ function findV(t){
   return null;
 }
 
-// इमेज आणि व्हिडिओ दोन्हीसाठी सपोर्ट
 function drawVideoContain(v){
-  const isImg = v.tagName === "IMG";
-  const vw = isImg ? (v.naturalWidth || 1080) : (v.videoWidth || 9);
-  const vh = isImg ? (v.naturalHeight || 1920) : (v.videoHeight || 16);
+  const isImg = v.tagName === "IMG" || v.tagName === "CANVAS";
+  const vw = isImg ? (v.naturalWidth || v.width || 1080) : (v.videoWidth || 9);
+  const vh = isImg ? (v.naturalHeight || v.height || 1920) : (v.videoHeight || 16);
   if(!vw||!vh)return;
   const sc=Math.min(W/vw,H/vh),dw=vw*sc,dh=vh*sc;
   $g.drawImage(v,(W-dw)/2,(H-dh)/2,dw,dh);
@@ -287,7 +286,7 @@ function draw(t){
   const f=findV(t);
   if(f){
     const v=f.c.video;
-    if(v.tagName === "IMG" || v.readyState>=2){
+    if(v.tagName === "IMG" || v.tagName === "CANVAS" || v.readyState>=2){
       try{ $g.filter=f.c.filter||"none"; drawVideoContain(v); $g.filter="none"; }catch(e){}
     }
   }
@@ -342,7 +341,7 @@ function showProps(){
   if(!typ||i<0||!S[typ]||!S[typ][i]){$props.innerHTML="क्लिप जोडा किंवा निवडा.";return;}
   const c=S[typ][i];
   if(typ==="v"){
-    const isImg = c.video.tagName === "IMG";
+    const isImg = c.video.tagName === "IMG" || c.video.tagName === "CANVAS";
     const dur = isImg ? 30 : (c.video.duration||1);
     $props.innerHTML=`
       <div class="gr">
@@ -597,29 +596,57 @@ window.closeStudioPro=function(){wrap.classList.remove("open");};
 
 document.getElementById("spBack").onclick=()=>window.closeStudioPro();
 
-/* ===== ✅ AI Auto Video Generator ===== */
+/* ===== ✅ AI Auto Video Generator (Fast & Reliable) ===== */
 window.autoGenerateVideo = async function(data){
   wrap.classList.add("open");
   const oldHtml = $props.innerHTML;
-  $props.innerHTML = '<div style="color:#f5c842;text-align:center;padding:20px;">🎬 SATURDAY व्हिडिओ तयार करत आहे...<br><br>फोटो जनरेट होत आहेत, कृपया थांबा (३०-४० सेकंद)</div>';
   
   S.v=[]; S.t=[]; S.a=[]; S.vfx=[]; S.trans=[]; S.cur=0;
   const r=RATIO[S.ratio]; W=r[0]; H=r[1]; $c.width=W;$c.height=H;
 
   let currentTime = 0;
-  for (const scene of data.scenes) {
+  const totalScenes = data.scenes.length;
+  
+  for (let i = 0; i < totalScenes; i++) {
+    const scene = data.scenes[i];
+    $props.innerHTML = `<div style="color:#f5c842;text-align:center;padding:20px;">
+      🎬 SATURDAY व्हिडिओ तयार करत आहे...<br><br>
+      <b>Scene ${i+1} / ${totalScenes}</b> चा फोटो बनतोय, कृपया थांबा...
+    </div>`;
+
     const img = new Image();
     img.crossOrigin = "anonymous";
-    const promptUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(scene.imagePrompt) + "?width=1080&height=1920&nologo=true&seed=" + Math.floor(Math.random()*9999);
+    const promptUrl = "https://image.pollinations.ai/prompt/" + encodeURIComponent(scene.imagePrompt) + "?width=768&height=1366&nologo=true&seed=" + Math.floor(Math.random()*9999);
     img.src = promptUrl;
     
+    let imgLoaded = false;
     await new Promise(resolve => {
-      img.onload = resolve;
-      img.onerror = resolve;
+      const timeout = setTimeout(() => { if(!imgLoaded) resolve(); }, 18000);
+      img.onload = () => { imgLoaded = true; clearTimeout(timeout); resolve(); };
+      img.onerror = () => { imgLoaded = false; clearTimeout(timeout); resolve(); };
     });
 
+    let finalMedia = img;
+    if (!imgLoaded) {
+      const cv = document.createElement("canvas");
+      cv.width = 768; cv.height = 1366;
+      const cx = cv.getContext("2d");
+      const grd = cx.createLinearGradient(0,0,768,1366);
+      grd.addColorStop(0, "#0a0a14"); grd.addColorStop(1, "#1a3a6b");
+      cx.fillStyle = grd; cx.fillRect(0,0,768,1366);
+      finalMedia = cv;
+    }
+
     const dur = scene.duration || 3;
-    S.v.push({ video: img, start: 0, end: dur, type: 'image', filter: "none", speed: 1, volume: 0 });
+    S.v.push({ 
+      video: finalMedia, 
+      start: 0, 
+      end: dur, 
+      type: 'image', 
+      filter: "none", 
+      speed: 1, 
+      volume: 0 
+    });
 
     if (scene.text) {
       S.t.push({
