@@ -1,4 +1,4 @@
-const C="saturday-v15"; // जुनं बदललं
+const C="saturday-v16"; // जुनं बदललं
 const SHELL=["/","/index.html","/manifest.json","/logo.png","/icon-192.png","/icon-512.png","/theme.js","/studio-pro.js","/linkreader.js","/voice-fix.js"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
