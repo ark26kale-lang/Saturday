@@ -8,7 +8,7 @@
     gbuf=async function(t){
       const vn=(typeof S!=="undefined"&&S.voice&&/^[A-Za-z]+$/.test(S.voice))?S.voice:"Sulafat";
       const cfg=l=>({contents:[{parts:[{text:((S&&S.style)||DEF)+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{...(l?{languageCode:"mr-IN"}:{}),voiceConfig:{prebuiltVoiceConfig:{voiceName:vn}}}}});
-      const ms=[(S&&S.tts)||"gemini-3.1-flash-tts-preview","gemini-2.5-flash-preview-tts"];let er;
+      const ms=[(S&&S.tts)||"gemini-2.5-flash-preview-tts"];let er;
       for(let a=0;a<3;a++){
         for(const M of ms)for(const l of[true,false]){
           try{const j=await gem(M,cfg(l));const b=atob(j.candidates[0].content.parts.find(p=>p.inlineData).inlineData.data),n=b.length>>1,buf=audioCtx.createBuffer(1,n,24000),ch=buf.getChannelData(0);
@@ -34,8 +34,5 @@
       if(f||pend.length>=(firstDone?500:25))flush();else tm=setTimeout(flush,1800);
     };
     Spk.reset=function(){pend="";clearTimeout(tm);firstDone=false;frc=false;origReset()};
-    /* ३) रोबो आवाज बंद: Gemini आवाज जमला नाही तर शांत राहा */
-    if("speechSynthesis" in window){
-      speechSynthesis.speak=function(u){const st=document.querySelector("#stat");if(st)st.textContent="SATURDAY // आवाज तयार झाला नाही, 🔊 पुन्हा दाबा";
-        setTimeout(()=>{try{u.onend&&u.onend({});u.onended&&u.onended({})}catch(e){}},0)};
-    }
+  }catch(e){console.warn("voice-fix",e)}
+})();
