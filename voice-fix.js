@@ -82,3 +82,33 @@
     
   }catch(e){console.warn("voice-fix",e)}
 })();
+/* SATURDAY Voice System - Free & Reliable */
+(function(){
+  try{
+    if(typeof Spk==="undefined"||typeof gem==="undefined"){console.warn("voice-fix: Spk/gem सापडलं नाही");return}
+    
+    // जर युजरने ElevenLabs ची key दिली असेल तर तो आवाज वापरा
+    const useEleven = typeof S !== "undefined" && S.elevenKey && S.elevenVoice;
+    
+    gbuf = async function(t){
+      if (useEleven) {
+        try {
+          const url = `https://api.elevenlabs.io/v1/text-to-speech/${S.elevenVoice}`;
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Accept": "audio/mpeg", "Content-Type": "application/json", "xi-api-key": S.elevenKey },
+            body: JSON.stringify({ text: t, model_id: "eleven_multilingual_v2", voice_settings: { stability: 0.5, similarity_boost: 0.75 } })
+          });
+          if(!res.ok) throw new Error("ElevenLabs Error");
+          const arrayBuffer = await res.arrayBuffer();
+          if(!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          return await window.audioCtx.decodeAudioData(arrayBuffer);
+        } catch(e) { console.warn("ElevenLabs fail, falling back to browser TTS"); }
+      }
+
+      // ब्राउझरचा मूळ आवाज (Free & Unlimited) वापरण्यासाठी एरर टाका
+      throw new Error("Use Browser TTS");
+    };
+    
+  }catch(e){console.warn("voice-fix",e)}
+})();
