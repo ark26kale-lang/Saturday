@@ -185,7 +185,7 @@ body[data-v=dash] header{justify-content:flex-end;background:transparent;box-sha
     <label for="md">AI मॉडेल (जुनं बंद झालं तर इथे बदला)</label>
     <input type="text" id="md" autocomplete="off">
     <label for="s_voice">आवाजाचं नाव (Edge TTS साठी)</label><input type="text" id="s_voice" placeholder="mr-IN-AarohiNeural">
-    <label for="s_tts">आवाजाचं मॉडेल (TTS)</label><input type="text" id="s_tts" placeholder="gemini-3.1-flash-tts-preview">
+    <label for="s_tts">आवाजाचं मॉडेल (TTS)</label><input type="text" id="s_tts" placeholder="gemini-2.5-flash-preview-tts">
     <label for="s_style">आवाजाची शैली (रिकामं ठेवलं तर प्रीमियम मराठी मुलीचा आवाज)</label><textarea id="s_style" rows="3"></textarea>
     <label for="s_img">फोटो जनरेशन URL (फ्री; {p}=वर्णन, {s}=seed)</label><input type="text" id="s_img" placeholder="https://image.pollinations.ai/prompt/{p}?width=1024&amp;height=1024&amp;nologo=true&amp;seed={s}">
     <label for="s_city">शहर (हवामानासाठी)</label><input type="text" id="s_city" placeholder="Latur">
@@ -354,8 +354,6 @@ async function gem(model,body){
   const j=await r.json();if(!r.ok)throw new Error(j.error?.message||("त्रुटी "+r.status));return j;
 }
 let spkId=0;
-
-// ✅ Edge TTS फंक्शन (कोणतीही लिमिट नाही)
 async function gbuf(t){
   try{
     const voice=S.voice||"mr-IN-AarohiNeural";
@@ -367,10 +365,9 @@ async function gbuf(t){
     return audioBuffer;
   }catch(e){
     console.warn("Edge TTS failed, using Browser TTS fallback", e);
-    throw e; // फॉलबॅकसाठी एरर पुढे पाठवा
+    throw e; 
   }
 }
-
 function splitChunks(t) {
   const arr = [];
   const sentences = t.match(/[^।.!?\n]+[।.!?\n]?/g) || [t];
@@ -389,123 +386,76 @@ function splitChunks(t) {
   }
   return arr;
 }
-
 const Spk = {
-  q: [], 
-  generating: false,
-  currentSource: null,
-  nextPlayTime: 0,
-  warned: false,
-  
+  q: [], generating: false, currentSource: null, nextPlayTime: 0, warned: false,
   reset() {
-    spkId++;
-    this.q = [];
-    this.generating = false;
-    this.nextPlayTime = 0;
-    this.warned = false;
+    spkId++; this.q = []; this.generating = false; this.nextPlayTime = 0; this.warned = false;
     if (this.currentSource) try { this.currentSource.stop(); } catch(e){}
     if (cur) try { cur.stop(); } catch(e){}
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     $("#orb").classList.remove("talk");
     $("#stat").textContent = wakeOn ? "SATURDAY // HEY SATURDAY म्हणा" : "SATURDAY // ONLINE";
   },
-
   async genNext() {
     if (this.generating) return;
     const id = spkId;
-    
     const activeCount = this.q.filter(x => x.status === "ready" || x.status === "loading").length;
     if (activeCount >= 2) return;
-    
     const item = this.q.find(x => x.status === "pending");
     if (!item) return;
-    
     this.generating = true;
     item.status = "loading";
     try {
       const buf = await gbuf(item.t);
       if (id !== spkId) return;
-      item.buf = buf;
-      item.status = "ready";
-      this.run(); 
+      item.buf = buf; item.status = "ready"; this.run(); 
     } catch (e) {
       if (id !== spkId) return;
-      item.status = "browser"; // Edge TTS फेल झालं तर ब्राउझर आवाज
+      item.status = "browser"; 
       this.run();
     }
-    if (id === spkId) {
-      this.generating = false;
-      this.genNext();
-    }
+    if (id === spkId) { this.generating = false; this.genNext(); }
   },
-
   add(t, force) {
     if (!voiceOn && !force) return;
     t = clean(t).trim();
     if (t.length < 2) return;
-    
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
-
+    if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+    if (audioCtx.state === "suspended") { audioCtx.resume(); }
     const parts = splitChunks(t);
-    for (let p of parts) {
-      this.q.push({ t: p, status: "pending", buf: null });
-    }
-    this.run();
-    this.genNext();
+    for (let p of parts) { this.q.push({ t: p, status: "pending", buf: null }); }
+    this.run(); this.genNext();
   },
-
   run() {
     if (!audioCtx) return;
     const id = spkId;
-    
     const pump = () => {
       if (id !== spkId) return;
-      
-      if (this.q.length === 0) {
-        $("#orb").classList.remove("talk");
-        return;
-      }
-      
+      if (this.q.length === 0) { $("#orb").classList.remove("talk"); return; }
       const item = this.q[0];
-      
       if (item.status === "ready") {
         this.q.shift();
         const src = audioCtx.createBufferSource();
-        src.buffer = item.buf;
-        src.playbackRate.value = 1.15;
-        src.connect(audioCtx.destination);
-        
+        src.buffer = item.buf; src.playbackRate.value = 1.15; src.connect(audioCtx.destination);
         const now = audioCtx.currentTime;
         const startAt = Math.max(now + 0.05, this.nextPlayTime);
         src.start(startAt);
         this.nextPlayTime = startAt + (item.buf.duration / 1.15);
-        
-        this.currentSource = src;
-        $("#orb").classList.add("talk");
-        
+        this.currentSource = src; $("#orb").classList.add("talk");
         src.onended = () => {
           if (id === spkId) {
             if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk");
             pump();
           }
         };
-        this.genNext();
-        pump();
+        this.genNext(); pump();
       } else if (item.status === "browser") {
-        // ब्राउझरचा आवाज (फॉलबॅक)
         this.q.shift();
         const utterance = new SpeechSynthesisUtterance(item.t);
-        utterance.lang = 'mr-IN';
-        utterance.rate = 1.15;
+        utterance.lang = 'mr-IN'; utterance.rate = 1.15;
         const voices = speechSynthesis.getVoices();
         const marathiVoice = voices.find(v => v.lang.includes('mr') || v.lang.includes('hi'));
         if (marathiVoice) utterance.voice = marathiVoice;
-        
         utterance.onstart = () => { $("#orb").classList.add("talk"); };
         utterance.onended = () => {
           if (id === spkId) {
@@ -514,25 +464,17 @@ const Spk = {
           }
         };
         utterance.onerror = () => { pump(); };
-        speechSynthesis.speak(utterance);
-        this.genNext();
+        speechSynthesis.speak(utterance); this.genNext();
       } else if (item.status === "error") {
-        this.q.shift();
-        pump();
-      } else {
-        setTimeout(pump, 50);
-      }
+        this.q.shift(); pump();
+      } else { setTimeout(pump, 50); }
     };
-    
     pump();
   }
 };
-
 function speak(t,force){
   if(!voiceOn&&!force)return;
-  Spk.reset();
-  bell();
-  Spk.add(t, force);
+  Spk.reset(); bell(); Spk.add(t, force);
 }
 
 async function gapi(u,o={}){
@@ -685,7 +627,7 @@ $("#tools").insertAdjacentHTML("afterbegin",'<div class="dh"><h2>⭐ माझ�
 $("#lgo").onclick=()=>{const u=normU($("#lk").value);if(!u)return;let n=u;try{n=new URL(u).hostname}catch(e){}saveMt(u,n);openTool(u,n);$("#lk").value=""};
 renderMt();
 $("#tools").addEventListener("click",e=>{const a=e.target.closest("a.tl");if(a){e.preventDefault();openTool(a.href,a.querySelector("b").textContent)}});
-$("#log").addEventListener("click",e=>{const a=e.target.closest("a[href^=http]");if(a&&!a.classList.contains("sp")){e.preventDefault();openTool(a.href,a.hostname)}});
+$("#log").addEventListener("click",e=>{const a=e.target.closest("a[href^=http]");if(a&&!a.classList.contains("sp")){e.preventDefault();window.open(a.href,"_blank")}});
 $("#twx").onclick=()=>{$("#tw").classList.remove("open");$("#twf").src="about:blank"};
 $("#tws").onclick=()=>{const u=$("#tw").dataset.u;if(u)saveMt(u,$("#twn").textContent)};
 $("#twpaste").onclick=()=>{navigator.clipboard.readText().then(t=>{$("#twt").value=t}).catch(()=>{$("#twt").placeholder="पेस्ट परवानगी मिळाली नाही. इथे बोट दाबून पेस्ट करा."})};
