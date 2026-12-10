@@ -229,7 +229,7 @@ const SYS=()=>{
 तुझ्याकडे generate_auto_video टूल आहे. जेव्हा बॉस "व्हिडिओ बनव", "रील बनव" किंवा "स्लाईडशो बनव" असं म्हणतील, तेव्हा हे टूल वापर. व्हिडिओसाठी ४ ते ६ सीन्स (Scenes) ठरव. प्रत्येक सीनसाठी मराठीत टेक्स्ट लिही आणि त्या सीनसाठी एक सुंदर इंग्रजी 'imagePrompt' लिही (उदा. "A cinematic shot of a lion in the jungle, 4k, highly detailed"). प्रत्येक सीन ३ सेकंदांचा ठेव.
 तुझी कामं: (१) रोज ८ मिनिटांचा खऱ्या, प्रसिद्ध पुस्तकाचा सारांश (सायकॉलॉजी, कम्युनिकेशन, मॅनिप्युलेशन, बिझनेस माइंडसेट, सेल्स, मार्केटिंग) + १ कृती; आजचा सुचवलेला विषय: ${TOPICS[doy%6]}. मॅनिप्युलेशन विषयात फक्त ओळखणं आणि स्वतःचा बचाव शिकव, दुसऱ्यांना फसवायला नाही. (२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक; बॉसचं काम १०%, उरलेलं ९०% तू ठरव; बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा मोजता येणारा टार्गेट (कॉल, ऑफर, कंटेंट, कमाई) दे आणि रात्री प्रामाणिक फीडबॅक दे. आकडे वास्तववादी ठेव, हमी देऊ नको, आणि ध्येय सध्या वास्तववादी नसेल तर ते सरळ सांग आणि पायऱ्या दाखव. (३) YouTube चॅनल, मोनेटायझेशन, कंटेंट, स्क्रिप्ट, एडिटिंग टिप्स; Instagram साठी शूटिंग क्रू सारखा आधीच प्लॅन: शॉट लिस्ट, कॅप्शन, हॅशटॅग; WhatsApp/Email/SMS मेसेज आला तर त्याचं उत्तर कॉपी-पेस्ट करता येईल असं लिहून दे. (४) अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते स्टेप बाय स्टेप सांग. (५) रोज सकाळी १ बॉस माइंडसेट शिकवण आणि प्रश्नांची खरी उत्तरं.
 बॉसचा खरा हिशोब (शेवटचे ७ दिवस): ${ledgerTxt()}. रोजचा प्लॅन, टार्गेट आणि रात्रीचा फीडबॅक या खऱ्या आकड्यांवर आधारित दे; आकडे नसतील तर आधी आजचे आकडे विचार; आकडे कधीही बनवू नको. प्लॅन कॅलेंडरमध्ये टाकायला सांगितलं तर schedule_plan टूल वापर (वेळा ISO 8601 मध्ये भारतीय +05:30 सह, गेलेल्या वेळा टाकू नको).
-बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. तुझ्याकडे टूल्स आहेत: ईमेल वाचणं/ड्राफ्ट, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स. गरज असेल तेव्हा वापर; टूलच्या निकालाशिवाय ईमेल, मीटिंग्ज किंवा आकडे बनवू नको; टूल एरर दिली तर तीच खरी सांग. ईमेल फक्त ड्राफ्ट कर, पाठवू नको. फाईल मागितली तर create_file टूल वापर. बॉसने फोटो/PDF/फाईल जोडली असेल तर ती पाहून उत्तर दे. फोटो मागितला तर generate_image टूल वापर (हवे तितके फोटो, प्रत्येकासाठी एकदा), prompt इंग्रजीत सविस्तर लिही. शहर: ${S.city||"Latur"}. स्टॉक्स वॉचलिस्ट: ${S.stocks||"RELIANCE.NS, TCS.NS"}. फ्री टूल्स किंवा फ्री AI पर्याय मागितले तर free_resources टूल वापर आणि अधिकृत लिंक दे; "फ्री" म्हणजे मर्यादा असू शकतात हे सांग. सकाळची ब्रीफिंग मागितली तर हवामान, मीटिंग्ज, ईमेल, स्टॉक्स ही टूल्स वापरून एकच बोलता येईल असा सारांश दे.
+बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. तुझ्याकडे टूल्स आहेत: ईमेल वाचणं/ड्राफ्ट, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स, शिकवण. गरज असेल तेव्हा वापर; टूलच्या निकालाशिवाय ईमेल, मीटिंग्ज किंवा आकडे बनवू नको; टूल एरर दिली तर तीच खरी सांग. ईमेल फक्त ड्राफ्ट कर, पाठवू नको. फाईल मागितली तर create_file टूल वापर. बॉसने फोटो/PDF/फाईल जोडली असेल तर ती पाहून उत्तर दे. फोटो मागितला तर generate_image टूल वापर (हवे तितके फोटो, प्रत्येकासाठी एकदा), prompt इंग्रजीत सविस्तर लिही. शहर: ${S.city||"Latur"}. स्टॉक्स वॉचलिस्ट: ${S.stocks||"RELIANCE.NS, TCS.NS"}. फ्री टूल्स किंवा फ्री AI पर्याय मागितले तर free_resources टूल वापर आणि अधिकृत लिंक दे; "फ्री" म्हणजे मर्यादा असू शकतात हे सांग. सकाळची ब्रीफिंग मागितली तर हवामान, मीटिंग्ज, ईमेल, स्टॉक्स ही टूल्स वापरून एकच बोलता येईल असा सारांश दे.
 आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.
 बॉसबद्दल आठवणी: ${mem.length?mem.join("; "):"अजून काही नाही"}.`;
 };
@@ -250,7 +250,10 @@ const CHIPS=[
 ["🎬 YouTube","माझ्या YouTube चॅनलसाठी आज काय करू? कंटेंट आयडिया, स्क्रिप्ट आणि मोनेटायझेशन स्टेप दे."],
 ["📸 Instagram","आजच्या Instagram रील/पोस्टसाठी शूटिंग प्लॅन दे: शॉट लिस्ट, कॅप्शन, हॅशटॅग."],
 ["💬 रिप्लाय लिहि","fill:खालील मेसेजला (WhatsApp/Email/SMS) माझ्या वतीने उत्तर लिहून दे:\n"],
-["🛠️ अ‍ॅप बनव","fill:मला हे अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते सांग: "]
+["🛠️ अ‍ॅप बनव","fill:मला हे अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते सांग: "],
+["⏰ अलार्म","मला उद्या सकाळी ७ वाजता अलार्म लावून दे."],
+["🎮 खेळूया","मला एक कोडे विचार किंवा गमतीशीर जोक सांग."],
+["🧠 शिकव मला","मला आज काहीतरी नवीन आणि छोटं शिकव."]
 ];
 const clean=t=>t.replace(/\*\*/g,"").replace(/[#*_`]/g,"");
 const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
@@ -272,24 +275,13 @@ async function send(text){
   busy=true;Spk.reset();const w=add("model","SATURDAY विचार करतोय…");w.querySelector(".sp")?.remove();
   try{
     const contents=hist.slice(-20).slice();links=[];imgs=[];files=[];if(A)contents[contents.length-1]={role:"user",parts:[{text},{inlineData:{mimeType:A.mime,data:A.data}}]};let out="";
-    let acc="",sent=0,first=true;const W=w;
+    let acc="",sent=0;const W=w;
     const feed=fin=>{
       if(voiceOn){
-        for(;;){
-          const rest=acc.slice(sent);
-          if(!rest.trim()) break;
-          let m;
-          const isFirst = (sent === 0);
-          if (isFirst && !/[।.!?\n]/.test(rest)) {
-            m = rest.match(/^[\s\S]{12,}?(?=\s)/);
-            if(m) m[0] = m[0] + " "; 
-          } else {
-            m = rest.match(/^[\s\S]+?[।.!?\n]/);
-          }
-          if(!m) break;
-          let chunk = m[0].trim();
-          if(chunk) Spk.add(chunk);
-          sent += m[0].length;
+        if(acc.length > sent){
+          const newText = acc.slice(sent);
+          Spk.add(newText);
+          sent = acc.length;
         }
         if(fin && acc.slice(sent).trim()){
           Spk.add(acc.slice(sent).trim());
@@ -507,6 +499,23 @@ const TOOLS={
  async generate_auto_video({title,scenes}) {
     if(window.autoGenerateVideo) { await window.autoGenerateVideo({title,scenes}); return "व्हिडिओ तयार झाला आहे! Pro स्टुडिओ उघडत आहे. Export बटण दाबायला सांग."; }
     return "Error: Video generator not loaded.";
+ },
+ async set_alarm({time,label}) {
+   return "मी थेट फोनचा अलार्म सेट करू शकत नाही (ब्राउझरची मर्यादा). पण तुम्ही तुमच्या फोनच्या घड्याळ ॲपमध्ये हा वेळ लावू शकता: " + time + " " + (label||"");
+ },
+ async call_contact({name}) {
+   return "फोनमधून कॉल करण्यासाठी मला तुमच्या कॉन्टॅक्ट्सची परवानगी नाही. कृपया स्वतः कॉल करा.";
+ },
+ async play_game() {
+   const jokes = ["जोक: शिक्षक: 'तुम्ही पाठ केला का?' विद्यार्थी: 'हो, पण मला विसरला!'", "शिक्षक: '३ आणि ३ किती?' विद्यार्थी: '८!' शिक्षक: 'चूक!' विद्यार्थी: 'पण वेगळं विचारलं तर?'"];
+   return "चला खेळूया! मी एक कोडे विचारतो: " + jokes[Math.floor(Math.random()*jokes.length)] + "\nतुम्ही उत्तर द्या!";
+ },
+ async teach_me({topic}) {
+   const j=await gem(MODEL,{contents:[{parts:[{text:"Teach a 2-minute lesson on '"+topic+"' in Marathi. Keep it short and interesting."}]}]});
+   return j.candidates?.[0]?.content?.parts?.[0]?.text || "विषय सापडला नाही";
+ },
+ async billionaire_step() {
+   return "बिलियनर होण्यासाठी: आज एक नवीन कौशल्य शिका किंवा एका नवीन व्यक्तीशी बोला. छोट्या पायऱ्यांनी मोठं यश मिळतं!";
  }
 };
 const Sx={type:"STRING"},Nx={type:"INTEGER"},O=(p,r)=>({type:"OBJECT",properties:p,required:r||[]});
@@ -523,7 +532,12 @@ const FUNCS=[
 {name:"schedule_plan",description:"Add the day plan to Google Calendar, each item with a 10-minute popup reminder. start must be ISO 8601 with offset like 2026-12-05T09:00:00+05:30",parameters:O({items:{type:"ARRAY",items:O({title:Sx,start:Sx,minutes:Nx},["title","start"])}},["items"])},
 {name:"generate_image",description:"Generate an image from a detailed English prompt; it appears in chat",parameters:O({prompt:Sx},["prompt"])},
 {name:"get_stock",description:"Stock price and day change for a ticker",parameters:O({ticker:Sx},["ticker"])},
-{name:"generate_auto_video",description:"Create a full video automatically. Use this when user asks to make/create a video or reel. Provide a script with scenes, marathi text, and detailed English image prompts.",parameters:O({title:Sx,scenes:{type:"ARRAY",items:O({text:Sx,imagePrompt:Sx,duration:Nx},["text","imagePrompt"])}},["title","scenes"])}
+{name:"generate_auto_video",description:"Create a full video automatically. Use this when user asks to make/create a video or reel. Provide a script with scenes, marathi text, and detailed English image prompts.",parameters:O({title:Sx,scenes:{type:"ARRAY",items:O({text:Sx,imagePrompt:Sx,duration:Nx},["text","imagePrompt"])}},["title","scenes"])},
+{name:"set_alarm",description:"Set an alarm on the phone",parameters:O({time:Sx,label:Sx},["time"])},
+{name:"call_contact",description:"Call a contact by name",parameters:O({name:Sx},["name"])},
+{name:"play_game",description:"Play a quick text game or tell a joke to entertain boss"},
+{name:"teach_me",description:"Teach a quick 2-minute lesson on a topic",parameters:O({topic:Sx},["topic"])},
+{name:"billionaire_step",description:"Give one actionable step to move closer to the goal of becoming a billionaire"}
 ];
 function gconnect(){
   if(!S.cid){$("#gst").textContent="आधी Client ID टाकून सेव्ह करा";return}
@@ -627,7 +641,6 @@ $("#tools").insertAdjacentHTML("afterbegin",'<div class="dh"><h2>⭐ माझ�
 $("#lgo").onclick=()=>{const u=normU($("#lk").value);if(!u)return;let n=u;try{n=new URL(u).hostname}catch(e){}saveMt(u,n);openTool(u,n);$("#lk").value=""};
 renderMt();
 $("#tools").addEventListener("click",e=>{const a=e.target.closest("a.tl");if(a){e.preventDefault();openTool(a.href,a.querySelector("b").textContent)}});
-$("#log").addEventListener("click",e=>{const a=e.target.closest("a[href^=http]");if(a&&!a.classList.contains("sp")){e.preventDefault();window.open(a.href,"_blank")}});
 $("#twx").onclick=()=>{$("#tw").classList.remove("open");$("#twf").src="about:blank"};
 $("#tws").onclick=()=>{const u=$("#tw").dataset.u;if(u)saveMt(u,$("#twn").textContent)};
 $("#twpaste").onclick=()=>{navigator.clipboard.readText().then(t=>{$("#twt").value=t}).catch(()=>{$("#twt").placeholder="पेस्ट परवानगी मिळाली नाही. इथे बोट दाबून पेस्ट करा."})};
