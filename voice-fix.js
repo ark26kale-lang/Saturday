@@ -4,7 +4,7 @@
     if(typeof Spk==="undefined"||typeof gem==="undefined"){console.warn("voice-fix: Spk/gem सापडलं नाही");return}
     
     // ⚠️ इथे तुमची Vercel ची लिंक टाका (शेवटी /api/tts असू देऊ नका, फक्त मूळ लिंक)
-    const VERCEL_URL = "https://YOUR_VERCEL_LINK.vercel.app"; 
+    const VERCEL_URL = "https://aivora-ai-swart.vercel.app"; 
 
     gbuf = async function(t){
       try {
