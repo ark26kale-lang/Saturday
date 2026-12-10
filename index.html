@@ -348,15 +348,23 @@ async function gem(model,body){
 let spkId=0;
 async function gbuf(t){
   try{
-    const voice=S.voice||"mr-IN-AarohiNeural";
-    const url=`https://api.edge-tts.com/tts?text=${encodeURIComponent(t)}&voice=${voice}`;
-    const r=await fetch(url);
-    if(!r.ok)throw new Error("Edge TTS API Error");
-    const arrayBuffer=await r.arrayBuffer();
-    const audioBuffer=await audioCtx.decodeAudioData(arrayBuffer);
-    return audioBuffer;
+    if(!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if(window.audioCtx.state === "suspended") await window.audioCtx.resume();
+
+    const voice=S.voice||"Sulafat";
+    let ttsModel = (S.tts && S.tts.includes("tts")) ? S.tts : "gemini-2.5-flash-preview-tts";
+
+    const cfg={contents:[{parts:[{text:(S.style||"Speak in clear Marathi")+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{languageCode:"mr-IN",voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}};
+    
+    const j=await gem(ttsModel,cfg);
+    const inlineData = j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
+    if(!inlineData) throw new Error("Audio data not found");
+
+    const b=atob(inlineData.inlineData.data), n=b.length>>1, buf=window.audioCtx.createBuffer(1,n,24000), ch=buf.getChannelData(0);
+    for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}
+    return buf;
   }catch(e){
-    console.warn("Edge TTS failed, using Browser TTS fallback", e);
+    console.warn("Gemini TTS failed, using browser fallback", e);
     throw e; 
   }
 }
@@ -641,6 +649,28 @@ $("#tools").insertAdjacentHTML("afterbegin",'<div class="dh"><h2>⭐ माझ�
 $("#lgo").onclick=()=>{const u=normU($("#lk").value);if(!u)return;let n=u;try{n=new URL(u).hostname}catch(e){}saveMt(u,n);openTool(u,n);$("#lk").value=""};
 renderMt();
 $("#tools").addEventListener("click",e=>{const a=e.target.closest("a.tl");if(a){e.preventDefault();openTool(a.href,a.querySelector("b").textContent)}});
+
+/* =========================================================
+   ✅ इन्स्टाग्राम आणि इतर लिंक्स थेट ॲपमध्ये उघडण्यासाठी हा नवीन कोड
+   ========================================================= */
+$("#log").addEventListener("click", e => {
+  const a = e.target.closest("a[href^=http]");
+  if (a && !a.classList.contains("sp")) {
+    e.preventDefault();
+    const url = a.href;
+    
+    // इन्स्टाग्राम रील्स किंवा पोस्टसाठी खास कोड (थेट ॲपमध्ये उघडेल)
+    if (url.includes("instagram.com/reel") || url.includes("instagram.com/p/")) {
+      const instaUrl = url.replace("https://", "instagram://").replace("http://", "instagram://");
+      window.location.href = instaUrl;
+      // जर इन्स्टाग्राम ॲप इन्स्टॉल नसेल तर १ सेकंदानंतर ब्राउझरमध्ये उघडा
+      setTimeout(() => { window.open(url, "_blank"); }, 1000); 
+    } else {
+      window.open(url, "_blank");
+    }
+  }
+});
+
 $("#twx").onclick=()=>{$("#tw").classList.remove("open");$("#twf").src="about:blank"};
 $("#tws").onclick=()=>{const u=$("#tw").dataset.u;if(u)saveMt(u,$("#twn").textContent)};
 $("#twpaste").onclick=()=>{navigator.clipboard.readText().then(t=>{$("#twt").value=t}).catch(()=>{$("#twt").placeholder="पेस्ट परवानगी मिळाली नाही. इथे बोट दाबून पेस्ट करा."})};
