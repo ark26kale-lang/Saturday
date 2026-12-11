@@ -1,36 +1,78 @@
-/* SATURDAY Voice System - Edge TTS (No Google Fallback) */
+/* SATURDAY Voice System - Puter.js (Premium) with Browser Fallback */
 (function(){
   try{
     if(typeof Spk==="undefined"||typeof gem==="undefined"){console.warn("voice-fix: Spk/gem सापडलं नाही");return}
     
-    // तुमची Vercel लिंक
-    const VERCEL_URL = "https://aivora-ai-smart.vercel.app"; 
-
+    // १. Puter.js द्वारे प्रीमियम आवाज (ElevenLabs)
     gbuf = async function(t){
       try {
-        const voice = "mr-IN-AarohiNeural"; // मराठी महिला आवाज
-        const url = `${VERCEL_URL}/api/tts?text=${encodeURIComponent(t)}&voice=${voice}`;
+        if(typeof puter === "undefined") throw new Error("Puter.js लोड झालं नाही. index.html मध्ये स्क्रिप्ट टाका.");
         
-        const response = await fetch(url);
-        if (!response.ok) throw new Error("TTS Server Error: " + response.status);
+        // प्रीमियम महिला आवाज
+        const voice = "21m00Tcm4TlvDq8ikWAM"; 
         
+        // Puter AI TTS कॉल करा
+        const audio = await puter.ai.txt2speech(t, {
+            provider: 'elevenlabs',
+            language: 'mr-IN',
+            voice: voice
+        });
+        
+        if(!audio || !audio.src) throw new Error("आवाज तयार झाला नाही");
+        
+        // ऑडिओ डिकोड करून Spk इंजिनला द्या
+        const response = await fetch(audio.src);
         const arrayBuffer = await response.arrayBuffer();
-        if (arrayBuffer.byteLength === 0) throw new Error("Empty audio response");
-        
         if (!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         return await window.audioCtx.decodeAudioData(arrayBuffer);
         
-      } catch (e) {
-        console.error("Edge TTS failed:", e);
-        throw e; // ब्राउझरचा आवाज वाजवणार नाही, फक्त एरर देईल
+      } catch(e) {
+        console.warn("Puter TTS फेल झालं, ब्राउझर आवाज वापरतोय", e);
+        throw e; // फेल झालं तर खालील ब्राउझर आवाज वापरेल
       }
     };
 
-    // ब्राउझरचा Google Assistant आवाज ब्लॉक करा
-    if("speechSynthesis" in window){
-      speechSynthesis.cancel();
-      speechSynthesis.speak = function(){ /* ब्लॉक */ };
-    }
+    // २. जर Puter फेल झालं तर ब्राउझरचा आवाज
+    const origRun = Spk.run;
+    Spk.run = function() {
+      const id = spkId;
+      if (!audioCtx) return;
+      const pump = () => {
+        if (id !== spkId) return;
+        if (this.q.length === 0) { document.querySelector("#orb").classList.remove("talk"); return; }
+
+        const item = this.q[0];
+        if (item.status === "browser") {
+          this.q.shift();
+          const utterance = new SpeechSynthesisUtterance(item.t);
+          utterance.lang = 'mr-IN';
+          
+          utterance.rate = 0.95; 
+          utterance.pitch = 1.1; 
+
+          const voices = speechSynthesis.getVoices();
+          const marathiVoice = voices.find(v => v.lang.includes('mr'));
+          const hindiVoice = voices.find(v => v.lang.includes('hi'));
+          
+          if (marathiVoice) utterance.voice = marathiVoice;
+          else if (hindiVoice) utterance.voice = hindiVoice;
+
+          utterance.onstart = () => document.querySelector("#orb").classList.add("talk");
+          utterance.onended = () => {
+            if (id === spkId) {
+              if (this.q.length === 0 && !this.generating) document.querySelector("#orb").classList.remove("talk");
+              pump();
+            }
+          };
+          utterance.onerror = () => { pump(); };
+          speechSynthesis.speak(utterance);
+          this.genNext();
+        } else {
+          origRun.call(this); // Puter ने दिलेला आवाज वाजवा
+        }
+      };
+      pump();
+    };
     
   }catch(e){console.warn("voice-fix",e)}
 })();
