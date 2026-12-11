@@ -1,14 +1,13 @@
-/* SATURDAY Voice System - Edge TTS (Free & Unlimited) */
+/* SATURDAY Voice System - Edge TTS (No Google Fallback) */
 (function(){
   try{
     if(typeof Spk==="undefined"||typeof gem==="undefined"){console.warn("voice-fix: Spk/gem सापडलं नाही");return}
     
-    // तुमची Vercel लिंक (खाली दिलेल्या स्टेपनुसार अपडेट करा)
+    // तुमची Vercel लिंक (जर डिप्लॉय केली असेल तर)
     const VERCEL_URL = "https://aivora-ai-smart.vercel.app"; 
 
     gbuf = async function(t){
       try {
-        // S.voice मधून आवाजाचे नाव घ्या (उदा. mr-IN-AarohiNeural)
         const voice = (typeof S !== "undefined" && S.voice) ? S.voice : "mr-IN-AarohiNeural";
         const url = `${VERCEL_URL}/api/tts?text=${encodeURIComponent(t)}&voice=${voice}`;
         
@@ -23,7 +22,7 @@
         
       } catch (e) {
         console.error("Edge TTS failed:", e);
-        throw e; // ब्राउझरचा आवाज वाजवणार नाही, फक्त एरर देईल
+        throw e; // ब्राउझरचा आवाज वाजवणार नाही
       }
     };
 
