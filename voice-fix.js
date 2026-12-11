@@ -1,4 +1,4 @@
-/* SATURDAY Voice System - Puter.js (Premium) with Browser Fallback */
+/* SATURDAY Voice System - Puter.js (Premium ElevenLabs Voice) with Browser Fallback */
 (function(){
   try{
     if(typeof Spk==="undefined"||typeof gem==="undefined"){console.warn("voice-fix: Spk/gem सापडलं नाही");return}
@@ -8,8 +8,8 @@
       try {
         if(typeof puter === "undefined") throw new Error("Puter.js लोड झालं नाही. index.html मध्ये स्क्रिप्ट टाका.");
         
-        // प्रीमियम महिला आवाज
-        const voice = "21m00Tcm4TlvDq8ikWAM"; 
+        // निवडलेला आवाज वापरा (डिफॉल्ट Dipali)
+        const voice = (typeof S !== "undefined" && S.voice) ? S.voice : "21m00Tcm4TlvDq8ikWAM";
         
         // Puter AI TTS कॉल करा
         const audio = await puter.ai.txt2speech(t, {
@@ -47,7 +47,8 @@
           const utterance = new SpeechSynthesisUtterance(item.t);
           utterance.lang = 'mr-IN';
           
-          utterance.rate = 0.95; 
+          // ब्राउझर आवाजाचा वेगही १.२
+          utterance.rate = 1.2; 
           utterance.pitch = 1.1; 
 
           const voices = speechSynthesis.getVoices();
