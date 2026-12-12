@@ -1,9 +1,9 @@
-/* SATURDAY Voice System - Edge TTS with Smart Fallback */
+/* SATURDAY Voice System - Smart Fallback with 4 Styles */
 (function(){
   try{
     if(typeof Spk==="undefined"||typeof gem==="undefined"){console.warn("voice-fix: Spk/gem सापडलं नाही");return}
     
-    // ⚠️ तुमची Vercel लिंक इथे टाका (शेवटी /api/tts नको)
+    // Edge TTS साठी (जर तुमचा Vercel सर्व्हर चालू असेल तर)
     const VERCEL_URL = "https://aivora-ai-smart.vercel.app"; 
 
     gbuf = async function(t){
@@ -11,30 +11,24 @@
         const voice = (typeof S !== "undefined" && S.voice) ? S.voice : "mr-IN-AarohiNeural";
         const url = `${VERCEL_URL}/api/tts?text=${encodeURIComponent(t)}&voice=${voice}`;
         
-        // ४ सेकंदात सर्व्हरने उत्तर दिलं नाही तर फेल करा (जेणेकरून ब्राउझर आवाज लवकर येईल)
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 4000);
+        const timeoutId = setTimeout(() => controller.abort(), 2000); // २ सेकंदात सर्व्हर फेल झाला तर ब्राउझर आवाज
         
         const response = await fetch(url, { signal: controller.signal });
         clearTimeout(timeoutId);
         
-        if (!response.ok) throw new Error("TTS Server Error: " + response.status);
-        
+        if (!response.ok) throw new Error("TTS Server Error");
         const arrayBuffer = await response.arrayBuffer();
-        if (arrayBuffer.byteLength === 0) throw new Error("Empty audio response");
+        if (arrayBuffer.byteLength === 0) throw new Error("Empty audio");
         
         if (!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         return await window.audioCtx.decodeAudioData(arrayBuffer);
-        
       } catch (e) {
-        console.warn("Edge TTS failed, switching to Browser Voice:", e);
-        throw e; // फेल झालं तर index.html मधील ब्राउझर आवाज वापरला जाईल
+        throw e; 
       }
     };
 
-    // 🔓 ब्राउझरचा आवाज ब्लॉक करण्याचा कोड काढून टाकला आहे.
-    // जर Edge TTS फेल झालं, तर ब्राउझरचा आवाज (जो आता आपण थोडा बदलला आहे) वाजेल.
-    
+    // ब्राउझर आवाज (फॉलबॅक) - ४ प्रोफेशनल स्टाईल्ससह
     const origRun = Spk.run;
     Spk.run = function() {
       const id = spkId;
@@ -49,16 +43,15 @@
           const utterance = new SpeechSynthesisUtterance(item.t);
           utterance.lang = 'mr-IN';
           
-          // Google Assistant सारखा न वाटावा म्हणून वेग आणि पिच बदलली
-          utterance.rate = 1.1; 
-          utterance.pitch = 1.2; 
+          const style = (typeof S !== "undefined" && S.voiceStyle) ? S.voiceStyle : "dipali";
+          if (style === "dipali") { utterance.rate = 0.95; utterance.pitch = 1.1; } // प्रीमियम स्त्री
+          else if (style === "swathi") { utterance.rate = 1.05; utterance.pitch = 1.3; } // तरुण स्त्री
+          else if (style === "karan") { utterance.rate = 0.9; utterance.pitch = 0.9; } // प्रीमियम पुरुष
+          else if (style === "chhava") { utterance.rate = 0.85; utterance.pitch = 0.7; } // खोल पुरुष
 
           const voices = speechSynthesis.getVoices();
-          const marathiVoice = voices.find(v => v.lang.includes('mr'));
-          const hindiVoice = voices.find(v => v.lang.includes('hi'));
-          
+          const marathiVoice = voices.find(v => v.lang.includes('mr') || v.lang.includes('hi'));
           if (marathiVoice) utterance.voice = marathiVoice;
-          else if (hindiVoice) utterance.voice = hindiVoice;
 
           utterance.onstart = () => document.querySelector("#orb").classList.add("talk");
           utterance.onended = () => {
@@ -71,11 +64,10 @@
           speechSynthesis.speak(utterance);
           this.genNext();
         } else {
-          origRun.call(this); // Edge TTS चा आवाज वाजवा
+          origRun.call(this);
         }
       };
       pump();
     };
-    
   }catch(e){console.warn("voice-fix",e)}
 })();
