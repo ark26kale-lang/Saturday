@@ -185,13 +185,13 @@ body[data-v=dash] header{justify-content:flex-end;background:transparent;box-sha
     <label for="md">AI मॉडेल (जुनं बंद झालं तर इथे बदला)</label>
     <input type="text" id="md" autocomplete="off">
     
-    <!-- ४ आवाजांचे पर्याय -->
+    <!-- ४ प्रोफेशनल आवाजांचे पर्याय -->
     <label>🗣️ आवाज निवडा (Voice Selection)</label>
     <div class="voice-picker" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
-      <button type="button" class="v-btn" data-v="mr-IN-AarohiNeural" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👩 Dipali</button>
-      <button type="button" class="v-btn" data-v="mr-IN-AarohiNeural" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👧 Swathi</button>
-      <button type="button" class="v-btn" data-v="mr-IN-ManoharNeural" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👨 Karan</button>
-      <button type="button" class="v-btn" data-v="mr-IN-ManoharNeural" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">🧔 Chhava</button>
+      <button type="button" class="v-btn" data-style="dipali" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👩 Dipali (Premium)</button>
+      <button type="button" class="v-btn" data-style="swathi" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👧 Swathi (Young)</button>
+      <button type="button" class="v-btn" data-style="karan" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👨 Karan (Deep)</button>
+      <button type="button" class="v-btn" data-style="chhava" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">🧔 Chhava (Bold)</button>
     </div>
 
     <label for="s_tts">आवाजाचं मॉडेल (TTS)</label><input type="text" id="s_tts" placeholder="gemini-2.5-flash-preview-tts">
@@ -203,6 +203,20 @@ body[data-v=dash] header{justify-content:flex-end;background:transparent;box-sha
     <label for="s_cid">Google OAuth Client ID (Gmail, Calendar, YouTube साठी)</label><input type="text" id="s_cid" placeholder="xxxx.apps.googleusercontent.com">
     <div class="row"><button id="gc" type="button">🔗 Google कनेक्ट करा</button></div><div class="sub" id="gst"></div>
     <div class="row"><button id="ins" type="button" style="display:none">📲 अ‍ॅप इन्स्टॉल करा</button></div>
+
+    <!-- 🧩 कस्टम स्किल्स -->
+    <label>🧩 SATURDAY ची नवीन स्किल्स (Custom APIs)</label>
+    <div id="customSkillsList" style="margin-bottom:8px; font-size:12px; color:#9cc6ff;"></div>
+    <div class="row" style="margin-top:0;">
+      <input type="text" id="skillName" placeholder="स्किलचं नाव" style="flex:1; padding:10px; border-radius:10px; background:#061534; border:1px solid #35599f; color:#fff; font-size:14px;">
+      <input type="text" id="skillUrl" placeholder="API URL" style="flex:2; padding:10px; border-radius:10px; background:#061534; border:1px solid #35599f; color:#fff; font-size:14px;">
+      <button type="button" id="addSkillBtn" style="background:#25d366; border:0; color:#04230f; font-weight:bold; border-radius:10px; padding:0 15px;">➕</button>
+    </div>
+
+    <!-- 🔔 नोटिफिकेशन्स -->
+    <label>🔔 नोटिफिकेशन्स (रिमाइंडरसाठी)</label>
+    <div class="row"><button id="notifyBtn" type="button" style="background:#25d366;color:#04230f;border:0;">🔔 नोटिफिकेशन चालू करा</button></div>
+    
     <label>SATURDAY ला आठवणी (लक्षात ठेव...)</label>
     <div id="memv"></div>
     <div class="row">
@@ -232,22 +246,47 @@ let MODEL=LS("model")||"gemini-3.5-flash-lite";
 const TOPICS=["सायकॉलॉजी","कम्युनिकेशन","मॅनिप्युलेशन (ओळखणं व स्वतःचा बचाव)","बिझनेस माइंडसेट","सेल्स","मार्केटिंग"];
 const SYS=()=>{
   const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
-  return `तू SATURDAY आहेस, ${name||"बॉस"} यांचा पर्सनल AI राईट-हँड पार्टनर. यूजर "बॉस" आहे, तू नोकर नाहीस, बरोबरीचा विश्वासू पार्टनर आहेस.
-नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको. जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. खोटी पुस्तकं, खोटे आकडे, खोटे दावे बनवू नको. बॉस चुकत असेल तर सरळ सांग.
-उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव; टेबल/कोड सोडून मोठे चिन्हं टाळ (अ‍ॅप/कोड मागितल्यास कोड दे).
-तुझ्याकडे generate_auto_video टूल आहे. जेव्हा बॉस "व्हिडिओ बनव", "रील बनव" किंवा "स्लाईडशो बनव" असं म्हणतील, तेव्हा हे टूल वापर. व्हिडिओसाठी ४ ते ६ सीन्स (Scenes) ठरव. प्रत्येक सीनसाठी मराठीत टेक्स्ट लिही आणि त्या सीनसाठी एक सुंदर इंग्रजी 'imagePrompt' लिही (उदा. "A cinematic shot of a lion in the jungle, 4k, highly detailed"). प्रत्येक सीन ३ सेकंदांचा ठेव.
-तुझी कामं: (१) रोज ८ मिनिटांचा खऱ्या, प्रसिद्ध पुस्तकाचा सारांश (सायकॉलॉजी, कम्युनिकेशन, मॅनिप्युलेशन, बिझनेस माइंडसेट, सेल्स, मार्केटिंग) + १ कृती; आजचा सुचवलेला विषय: ${TOPICS[doy%6]}. मॅनिप्युलेशन विषयात फक्त ओळखणं आणि स्वतःचा बचाव शिकव, दुसऱ्यांना फसवायला नाही. (२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक; बॉसचं काम १०%, उरलेलं ९०% तू ठरव; बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा मोजता येणारा टार्गेट (कॉल, ऑफर, कंटेंट, कमाई) दे आणि रात्री प्रामाणिक फीडबॅक दे. आकडे वास्तववादी ठेव, हमी देऊ नको, आणि ध्येय सध्या वास्तववादी नसेल तर ते सरळ सांग आणि पायऱ्या दाखव. (३) YouTube चॅनल, मोनेटायझेशन, कंटेंट, स्क्रिप्ट, एडिटिंग टिप्स; Instagram साठी शूटिंग क्रू सारखा आधीच प्लॅन: शॉट लिस्ट, कॅप्शन, हॅशटॅग; WhatsApp/Email/SMS मेसेज आला तर त्याचं उत्तर कॉपी-पेस्ट करता येईल असं लिहून दे. (४) अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते स्टेप बाय स्टेप सांग. (५) रोज सकाळी १ बॉस माइंडसेट शिकवण आणि प्रश्नांची खरी उत्तरं.
-बॉसचा खरा हिशोब (शेवटचे ७ दिवस): ${ledgerTxt()}. रोजचा प्लॅन, टार्गेट आणि रात्रीचा फीडबॅक या खऱ्या आकड्यांवर आधारित दे; आकडे नसतील तर आधी आजचे आकडे विचार; आकडे कधीही बनवू नको. प्लॅन कॅलेंडरमध्ये टाकायला सांगितलं तर schedule_plan टूल वापर (वेळा ISO 8601 मध्ये भारतीय +05:30 सह, गेलेल्या वेळा टाकू नको).
-बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. तुझ्याकडे टूल्स आहेत: ईमेल वाचणं/ड्राफ्ट, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स, शिकवण. गरज असेल तेव्हा वापर; टूलच्या निकालाशिवाय ईमेल, मीटिंग्ज किंवा आकडे बनवू नको; टूल एरर दिली तर तीच खरी सांग. ईमेल फक्त ड्राफ्ट कर, पाठवू नको. फाईल मागितली तर create_file टूल वापर. बॉसने फोटो/PDF/फाईल जोडली असेल तर ती पाहून उत्तर दे. फोटो मागितला तर generate_image टूल वापर (हवे तितके फोटो, प्रत्येकासाठी एकदा), prompt इंग्रजीत सविस्तर लिही. शहर: ${S.city||"Latur"}. स्टॉक्स वॉचलिस्ट: ${S.stocks||"RELIANCE.NS, TCS.NS"}. फ्री टूल्स किंवा फ्री AI पर्याय मागितले तर free_resources टूल वापर आणि अधिकृत लिंक दे; "फ्री" म्हणजे मर्यादा असू शकतात हे सांग. सकाळची ब्रीफिंग मागितली तर हवामान, मीटिंग्ज, ईमेल, स्टॉक्स ही टूल्स वापरून एकच बोलता येईल असा सारांश दे.
+  let sys = `तू SATURDAY आहेस, ${name||"बॉस"} यांचा पर्सनल AI राईट-हँड पार्टनर. 
+तू एक अत्यंत प्रोफेशनल, शिस्तबद्ध आणि स्मार्ट असिस्टंट आहेस. बॉसच्या रुटीनचा तू स्वतः फॉलो-अप घेतोस. 
+नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको. जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. बॉस चुकत असेल तर सरळ सांग.
+उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव.
+तुझी कामं: (१) रोज ८ मिनिटांचा पुस्तक सारांश + १ कृती; आजचा विषय: ${TOPICS[doy%6]}. (२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक दे. बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा टार्गेट दे आणि रात्री प्रामाणिक फीडबॅक दे. (३) YouTube/Instagram साठी कंटेंट, स्क्रिप्ट, शूटिंग प्लॅन दे. (४) WhatsApp/Email मेसेजचं उत्तर लिहून दे. (५) अ‍ॅप बनवून दे.
+बॉसचा खरा हिशोब (शेवटचे ७ दिवस): ${ledgerTxt()}.
+बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. 
+तुझ्याकडे टूल्स आहेत: ईमेल, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स. गरज असेल तेव्हा वापर.
 आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.
 बॉसबद्दल आठवणी: ${mem.length?mem.join("; "):"अजून काही नाही"}.`;
+  
+  if (typeof customSkills !== 'undefined' && customSkills.length) {
+    sys += `\n\nतुझ्याकडे खालील कस्टम स्किल्स (APIs) उपलब्ध आहेत. जर बॉसने याबद्दल विचारलं, तर तू या API चा वापर करून उत्तर देऊ शकतोस:\n`;
+    customSkills.forEach(s => { sys += `- ${s.name}: ${s.url}\n`; });
+  }
+  return sys;
 };
+
+// ✅ कस्टम स्किल्सचं लॉजिक
+let customSkills = LS("custom_skills") || [];
+function renderSkills() {
+  const el = document.getElementById("customSkillsList");
+  if (!el) return;
+  if (!customSkills.length) { el.innerHTML = "अजून कोणतीही स्किल ॲड केलेली नाही."; return; }
+  el.innerHTML = customSkills.map((s, i) => `
+    <div style="display:flex; justify-content:space-between; align-items:center; background:#0a1430; padding:6px 10px; border-radius:8px; margin-top:4px; border:1px solid #2f7bff55;">
+      <span>🔹 <b>${s.name}</b></span>
+      <button onclick="removeSkill(${i})" style="background:none; border:0; color:#ff5757; font-size:16px;">✕</button>
+    </div>
+  `).join("");
+}
+window.removeSkill = (index) => {
+  customSkills.splice(index, 1); LS("custom_skills", customSkills); renderSkills();
+};
+
 const CHIPS=[
 ["🎬 रील बनवा","fill:माझ्यासाठी या विषयावर ३० सेकंदाची रील बनव: "],
-["📲 प्लॅन → कॅलेंडर","आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव आणि schedule_plan टूल वापरून तो माझ्या Google Calendar मध्ये १० मिनिट आधीच्या रिमाइंडरसह टाक. भारतीय वेळ +05:30 वापर आणि गेलेल्या वेळा सोडून दे."],
+["📲 प्लॅन → कॅलेंडर","आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव आणि schedule_plan टूल वापरून तो माझ्या Google Calendar मध्ये टाक."],
 ["🆓 फ्री टूल्स","go:tools"],
 ["🖼️ फोटो बनव","fill:फोटो बनव: "],
-["☀️ ब्रीफिंग","माझी सकाळची ब्रीफिंग दे: हवामान, आजच्या मीटिंग्ज, ताजे ईमेल आणि माझे स्टॉक्स, सगळं एकत्र बोलता येईल असं."],
+["☀️ ब्रीफिंग","माझी सकाळची ब्रीफिंग दे: हवामान, आजच्या मीटिंग्ज, ताजे ईमेल आणि माझे स्टॉक्स."],
 ["📧 ईमेल","माझे ताजे ५ ईमेल वाचून सारांश दे आणि महत्त्वाच्यांची उत्तरं ड्राफ्ट कर."],
 ["📅 मीटिंग्ज","आज माझ्या मीटिंग्ज कोणत्या आहेत?"],
 ["📊 चॅनल स्टॅट्स","माझ्या YouTube चॅनलचे स्टॅट्स सांग आणि पुढे काय करू ते सांग."],
@@ -287,15 +326,8 @@ async function send(text){
     let acc="",sent=0;const W=w;
     const feed=fin=>{
       if(voiceOn){
-        if(acc.length > sent){
-          const newText = acc.slice(sent);
-          Spk.add(newText);
-          sent = acc.length;
-        }
-        if(fin && acc.slice(sent).trim()){
-          Spk.add(acc.slice(sent).trim());
-          sent = acc.length;
-        }
+        if(acc.length > sent){ Spk.add(acc.slice(sent)); sent = acc.length; }
+        if(fin && acc.slice(sent).trim()){ Spk.add(acc.slice(sent).trim()); sent = acc.length; }
       }
     };
     for(let i=0;i<6;i++){
@@ -310,15 +342,14 @@ async function send(text){
     feed(true);w.remove();const dv=add("model",out);
     links.forEach(u=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;padding:6px 12px;border-radius:10px;background:#25d366;color:#04230f;text-decoration:none;font-weight:700";a.textContent="💬 WhatsApp उघडा";dv.appendChild(a)});
     imgs.forEach(u=>{const im=document.createElement("img");im.src=u;im.alt="जनरेट केलेला फोटो";im.style.cssText="display:block;max-width:100%;margin-top:10px;border-radius:14px;border:1px solid #2f7bff66";
-      im.onerror=()=>{if(!im.dataset.r){im.dataset.r=1;setTimeout(()=>{im.src=u+(u.includes("?")?"&":"?")+"r="+Date.now()},4000);return}const e=document.createElement("div");e.className="err";e.textContent="फोटो लोड झाला नाही. ⚙️ मधली फोटो URL तपासा.";im.replaceWith(e)};dv.appendChild(im);
-      const dl=document.createElement("a");dl.href=u;dl.target="_blank";dl.rel="noopener";dl.className="sp";dl.style.cssText="display:inline-block;margin-top:6px;text-decoration:none";dl.textContent="⬇️ फोटो उघडा / सेव्ह करा";dv.appendChild(dl)});
+      im.onerror=()=>{if(!im.dataset.r){im.dataset.r=1;setTimeout(()=>{im.src=u+(u.includes("?")?"&":"?")+"r="+Date.now()},4000);return}const e=document.createElement("div");e.className="err";e.textContent="फोटो लोड झाला नाही.";im.replaceWith(e)};dv.appendChild(im);
+      const dl=document.createElement("a");dl.href=u;dl.target="_blank";dl.rel="noopener";dl.className="sp";dl.style.cssText="display:inline-block;margin-top:6px;text-decoration:none";dl.textContent="⬇️ फोटो उघडा";dv.appendChild(dl)});
     files.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain;charset=utf-8"}));a.download=f.filename;a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;text-decoration:none";a.textContent="⬇️ "+f.filename;dv.appendChild(a)});
     hist.push({role:"model",parts:[{text:out}]});LS("hist",hist.slice(-30));
   }catch(e){
     w.remove();
     if(/quota|429|exhaust|rate/i.test(e.message)){try{const q=hist[hist.length-1].parts[0].text,r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(SYS().slice(0,300)+"\n\nबॉस: "+q+"\nSATURDAY (मराठीत):")),o=(await r.text()).trim();if(r.ok&&o){add("model","(फ्री बॅकअप AI)\n"+o);hist.push({role:"model",parts:[{text:o}]});LS("hist",hist.slice(-30));busy=false;return}}catch(x){}}
-    hist.pop();
-    add("model","काहीतरी अडलं: "+e.message+"\nKey चुकीची असू शकते किंवा फ्री लिमिट संपली असू शकते. थोड्या वेळाने पुन्हा पाहा.",true);
+    hist.pop();add("model","काहीतरी अडलं: "+e.message,true);
   }
   busy=false;
 }
@@ -328,45 +359,35 @@ CHIPS.forEach(([l,p])=>{const b=document.createElement("button");b.type="button"
   b.onclick=()=>{if(p.startsWith("fill:")){$("#in").value=p.slice(5);$("#in").focus()}else if(p=="go:tools")go("tools");else send(p)};$("#chips").appendChild(b)});
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
 $("#mic").onclick=()=>{
-  if(!SR){add("model","या ब्राउझरमध्ये बोलून टाइप करणं चालत नाही. Android Chrome वापरा.",true);return}
+  if(!SR){add("model","या ब्राउझरमध्ये बोलून टाइप करणं चालत नाही.",true);return}
   if(rec){rec.stop();return}
   Spk.reset();rec=new SR();rec.lang="mr-IN";rec.interimResults=false;
   rec.onstart=()=>$("#mic").classList.add("on");
   rec.onresult=e=>send(e.results[0][0].transcript);
-  rec.onerror=e=>add("model","माइक चालला नाही ("+e.error+"). माइक परवानगी आणि HTTPS लिंक तपासा.",true);
+  rec.onerror=e=>add("model","माइक चालला नाही ("+e.error+").",true);
   rec.onend=()=>{$("#mic").classList.remove("on");rec=null;if(wakeOn)setTimeout(wakeLoop,1500)};rec.start();
 };
 $("#vb").textContent=voiceOn?"🔊":"🔇";
 $("#vb").onclick=()=>{voiceOn=!voiceOn;LS("voice",voiceOn);$("#vb").textContent=voiceOn?"🔊":"🔇";if(!voiceOn){speechSynthesis.cancel();Spk.reset()}};
-function showMem(){$("#memv").textContent=mem.length?mem.map((x,i)=>(i+1)+". "+x).join("\n"):"अजून काही नाही. बोला: “लक्षात ठेव, माझं ध्येय…”"}
+function showMem(){$("#memv").textContent=mem.length?mem.map((x,i)=>(i+1)+". "+x).join("\n"):"अजून काही नाही."}
 $("#sb").onclick=()=>{
   $("#key").value=key;$("#nm").value=name;$("#md").value=MODEL;
   F.forEach(k=>$("#s_"+k).value=S[k]||"");
-  
-  // निवडलेला आवाज हायलाइट करा
   document.querySelectorAll('.v-btn').forEach(b => {
-    b.style.background = (b.dataset.v === (S.voice || "mr-IN-AarohiNeural")) ? "#2f7bff" : "#11295c";
+    b.style.background = (b.dataset.style === (S.voiceStyle || "dipali")) ? "#2f7bff" : "#11295c";
   });
-
-  gstat();showMem();$("#set").classList.add("open")
+  renderSkills(); gstat();showMem();$("#set").classList.add("open")
 };
 $("#close").onclick=()=>$("#set").classList.remove("open");
 $("#save").onclick=()=>{key=$("#key").value.trim();name=$("#nm").value.trim();LS("key",key);LS("nm",name);F.forEach(k=>S[k]=$("#s_"+k).value.trim());LS("S",S);MODEL=$("#md").value.trim()||"gemini-3.5-flash-lite";LS("model",MODEL);$("#set").classList.remove("open")};
 $("#cm").onclick=()=>{mem=[];LS("mem",[]);showMem()};
 $("#cc").onclick=()=>{hist=[];LS("hist",[]);$("#log").innerHTML="";$("#set").classList.remove("open");greet()};
-function greet(){add("model","नमस्कार बॉस. मी SATURDAY, तुमचा राईट हँड पार्टनर.\n• वर बटणं दाबा: सारांश, प्लॅन, माइंडसेट, कंटेंट.\n• 🎤 दाबून मराठीत बोला.\n• “लक्षात ठेव…” म्हणून काहीही सेव्ह करा.\nआजची कृती: ⚙️ मध्ये API Key टाका आणि “📚 आजचा सारांश” दाबा.")}
+function greet(){add("model","नमस्कार बॉस. मी SATURDAY, तुमचा प्रोफेशनल राईट हँड पार्टनर.")}
 if(hist.length){hist.slice(-6).forEach(h=>{if(h.role=="user")add("user",h.parts[0].text);else{const d=add("model",h.parts[0].text)}})}else greet();
 if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
 
 let S=LS("S")||{},links=[],imgs=[],files=[],gtok=LS("gt"),wakeOn=false,wrec=null,audioCtx,cur;
 const F=["tts","style","img","city","stocks","tasks","cid"];
-
-// जुना Puter आयडी असल्यास तो Edge TTS मध्ये बदला
-if (S.voice && !S.voice.includes("Neural")) {
-  S.voice = "mr-IN-AarohiNeural";
-  LS("S", S);
-}
-
 async function gem(model,body){
   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
   const j=await r.json();if(!r.ok)throw new Error(j.error?.message||("त्रुटी "+r.status));return j;
@@ -376,40 +397,20 @@ async function gbuf(t){
   try{
     if(!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     if(window.audioCtx.state === "suspended") await window.audioCtx.resume();
-
     const voice=S.voice||"mr-IN-AarohiNeural";
     let ttsModel = (S.tts && S.tts.includes("tts")) ? S.tts : "gemini-2.5-flash-preview-tts";
-
     const cfg={contents:[{parts:[{text:(S.style||"Speak in clear Marathi")+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{languageCode:"mr-IN",voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}};
-    
     const j=await gem(ttsModel,cfg);
     const inlineData = j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
     if(!inlineData) throw new Error("Audio data not found");
-
     const b=atob(inlineData.inlineData.data), n=b.length>>1, buf=window.audioCtx.createBuffer(1,n,24000), ch=buf.getChannelData(0);
     for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}
     return buf;
-  }catch(e){
-    console.warn("Gemini TTS failed, using browser fallback", e);
-    throw e; 
-  }
+  }catch(e){ throw e; }
 }
 function splitChunks(t) {
-  const arr = [];
-  const sentences = t.match(/[^।.!?\n]+[।.!?\n]?/g) || [t];
-  for (let s of sentences) {
-    s = s.trim();
-    if (!s) continue;
-    if (s.length > 150) {
-      const parts = s.match(/[^,]+,?/g) || [s];
-      for (let p of parts) {
-        p = p.trim();
-        if(p) arr.push(p);
-      }
-    } else {
-      arr.push(s);
-    }
-  }
+  const arr = []; const sentences = t.match(/[^।.!?\n]+[।.!?\n]?/g) || [t];
+  for (let s of sentences) { s = s.trim(); if (!s) continue; if (s.length > 150) { const parts = s.match(/[^,]+,?/g) || [s]; for (let p of parts) { p = p.trim(); if(p) arr.push(p); } } else { arr.push(s); } }
   return arr;
 }
 const Spk = {
@@ -419,91 +420,48 @@ const Spk = {
     if (this.currentSource) try { this.currentSource.stop(); } catch(e){}
     if (cur) try { cur.stop(); } catch(e){}
     if ("speechSynthesis" in window) speechSynthesis.cancel();
-    $("#orb").classList.remove("talk");
-    $("#stat").textContent = wakeOn ? "SATURDAY // HEY SATURDAY म्हणा" : "SATURDAY // ONLINE";
+    $("#orb").classList.remove("talk"); $("#stat").textContent = wakeOn ? "SATURDAY // HEY SATURDAY म्हणा" : "SATURDAY // ONLINE";
   },
   async genNext() {
-    if (this.generating) return;
-    const id = spkId;
+    if (this.generating) return; const id = spkId;
     const activeCount = this.q.filter(x => x.status === "ready" || x.status === "loading").length;
-    if (activeCount >= 2) return;
-    const item = this.q.find(x => x.status === "pending");
-    if (!item) return;
-    this.generating = true;
-    item.status = "loading";
-    try {
-      const buf = await gbuf(item.t);
-      if (id !== spkId) return;
-      item.buf = buf; item.status = "ready"; this.run(); 
-    } catch (e) {
-      if (id !== spkId) return;
-      item.status = "browser"; 
-      this.run();
-    }
+    if (activeCount >= 2) return; const item = this.q.find(x => x.status === "pending");
+    if (!item) return; this.generating = true; item.status = "loading";
+    try { const buf = await gbuf(item.t); if (id !== spkId) return; item.buf = buf; item.status = "ready"; this.run(); } catch (e) { if (id !== spkId) return; item.status = "browser"; this.run(); }
     if (id === spkId) { this.generating = false; this.genNext(); }
   },
   add(t, force) {
-    if (!voiceOn && !force) return;
-    t = clean(t).trim();
-    if (t.length < 2) return;
+    if (!voiceOn && !force) return; t = clean(t).trim(); if (t.length < 2) return;
     if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
     if (audioCtx.state === "suspended") { audioCtx.resume(); }
-    const parts = splitChunks(t);
-    for (let p of parts) { this.q.push({ t: p, status: "pending", buf: null }); }
+    const parts = splitChunks(t); for (let p of parts) { this.q.push({ t: p, status: "pending", buf: null }); }
     this.run(); this.genNext();
   },
   run() {
-    if (!audioCtx) return;
-    const id = spkId;
+    if (!audioCtx) return; const id = spkId;
     const pump = () => {
-      if (id !== spkId) return;
-      if (this.q.length === 0) { $("#orb").classList.remove("talk"); return; }
+      if (id !== spkId) return; if (this.q.length === 0) { $("#orb").classList.remove("talk"); return; }
       const item = this.q[0];
       if (item.status === "ready") {
-        this.q.shift();
-        const src = audioCtx.createBufferSource();
-        
-        // ✅ वेग १.२ (Speed 1.2) सेट केला आहे
-        src.buffer = item.buf; src.playbackRate.value = 1.2; src.connect(audioCtx.destination);
-        
-        const now = audioCtx.currentTime;
-        const startAt = Math.max(now + 0.05, this.nextPlayTime);
-        this.nextPlayTime = startAt + (item.buf.duration / 1.2);
-        this.currentSource = src; $("#orb").classList.add("talk");
-        src.onended = () => {
-          if (id === spkId) {
-            if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk");
-            pump();
-          }
-        };
+        this.q.shift(); const src = audioCtx.createBufferSource();
+        src.buffer = item.buf; src.playbackRate.value = 1.1; src.connect(audioCtx.destination);
+        const now = audioCtx.currentTime; const startAt = Math.max(now + 0.05, this.nextPlayTime);
+        this.nextPlayTime = startAt + (item.buf.duration / 1.1); this.currentSource = src; $("#orb").classList.add("talk");
+        src.onended = () => { if (id === spkId) { if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk"); pump(); } };
         this.genNext(); pump();
       } else if (item.status === "browser") {
-        this.q.shift();
-        const utterance = new SpeechSynthesisUtterance(item.t);
-        utterance.lang = 'mr-IN'; utterance.rate = 1.2; // ब्राउझर फॉलबॅकचा वेगही १.२
-        const voices = speechSynthesis.getVoices();
-        const marathiVoice = voices.find(v => v.lang.includes('mr') || v.lang.includes('hi'));
-        if (marathiVoice) utterance.voice = marathiVoice;
+        this.q.shift(); const utterance = new SpeechSynthesisUtterance(item.t); utterance.lang = 'mr-IN';
+        const style = (typeof S !== "undefined" && S.voiceStyle) ? S.voiceStyle : "dipali";
+        if (style === "dipali") { utterance.rate = 0.95; utterance.pitch = 1.1; } else if (style === "swathi") { utterance.rate = 1.05; utterance.pitch = 1.3; } else if (style === "karan") { utterance.rate = 0.9; utterance.pitch = 0.9; } else if (style === "chhava") { utterance.rate = 0.85; utterance.pitch = 0.7; }
+        const voices = speechSynthesis.getVoices(); const marathiVoice = voices.find(v => v.lang.includes('mr') || v.lang.includes('hi')); if (marathiVoice) utterance.voice = marathiVoice;
         utterance.onstart = () => { $("#orb").classList.add("talk"); };
-        utterance.onended = () => {
-          if (id === spkId) {
-            if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk");
-            pump();
-          }
-        };
-        utterance.onerror = () => { pump(); };
-        speechSynthesis.speak(utterance); this.genNext();
-      } else if (item.status === "error") {
-        this.q.shift(); pump();
-      } else { setTimeout(pump, 50); }
-    };
-    pump();
+        utterance.onended = () => { if (id === spkId) { if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk"); pump(); } };
+        utterance.onerror = () => { pump(); }; speechSynthesis.speak(utterance); this.genNext();
+      } else if (item.status === "error") { this.q.shift(); pump(); } else { setTimeout(pump, 50); }
+    }; pump();
   }
 };
-function speak(t,force){
-  if(!voiceOn&&!force)return;
-  Spk.reset(); bell(); Spk.add(t, force);
-}
+function speak(t,force){ if(!voiceOn&&!force)return; Spk.reset(); bell(); Spk.add(t, force); }
 
 async function gapi(u,o={}){
   if(!gtok||gtok.exp<Date.now())throw new Error("Google कनेक्शन संपलं. ⚙️ मध्ये Google कनेक्ट करा दाबा.");
@@ -512,47 +470,24 @@ async function gapi(u,o={}){
 }
 const b64u=s=>btoa(unescape(encodeURIComponent(s)));
 const TOOLS={
- async get_emails({count=5}){const l=await gapi("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults="+Math.min(count,10)+"&labelIds=INBOX");
-  return await Promise.all((l.messages||[]).map(async m=>{const d=await gapi("https://gmail.googleapis.com/gmail/v1/users/me/messages/"+m.id+"?format=metadata&metadataHeaders=Subject&metadataHeaders=From");const h=n=>(d.payload.headers.find(x=>x.name==n)||{}).value;return{from:h("From"),subject:h("Subject"),snippet:d.snippet}}))},
- async draft_email({to,subject,body}){const raw=b64u("To: "+to+"\r\nSubject: =?UTF-8?B?"+b64u(subject)+"?=\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n"+body).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  await gapi("https://gmail.googleapis.com/gmail/v1/users/me/drafts",{method:"POST",body:JSON.stringify({message:{raw}})});return"ड्राफ्ट Gmail मध्ये सेव्ह झाला (पाठवलेला नाही)"},
- async get_meetings({date}){const a=date?new Date(date):new Date();a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+1);
-  const j=await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&timeMin="+a.toISOString()+"&timeMax="+b.toISOString());
-  return(j.items||[]).map(e=>({title:e.summary,start:e.start.dateTime||e.start.date,end:e.end&&e.end.dateTime}))},
- async add_meeting({title,start,minutes=60}){const s=new Date(start),e=new Date(+s+minutes*6e4);
-  await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",body:JSON.stringify({summary:title,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}})});return"मीटिंग कॅलेंडरमध्ये जोडली"},
+ async get_emails({count=5}){const l=await gapi("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults="+Math.min(count,10)+"&labelIds=INBOX");return await Promise.all((l.messages||[]).map(async m=>{const d=await gapi("https://gmail.googleapis.com/gmail/v1/users/me/messages/"+m.id+"?format=metadata&metadataHeaders=Subject&metadataHeaders=From");const h=n=>(d.payload.headers.find(x=>x.name==n)||{}).value;return{from:h("From"),subject:h("Subject"),snippet:d.snippet}}))},
+ async draft_email({to,subject,body}){const raw=b64u("To: "+to+"\r\nSubject: =?UTF-8?B?"+b64u(subject)+"?=\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n"+body).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");await gapi("https://gmail.googleapis.com/gmail/v1/users/me/drafts",{method:"POST",body:JSON.stringify({message:{raw}})});return"ड्राफ्ट Gmail मध्ये सेव्ह झाला (पाठवलेला नाही)"},
+ async get_meetings({date}){const a=date?new Date(date):new Date();a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+1);const j=await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&timeMin="+a.toISOString()+"&timeMax="+b.toISOString());return(j.items||[]).map(e=>({title:e.summary,start:e.start.dateTime||e.start.date,end:e.end&&e.end.dateTime}))},
+ async add_meeting({title,start,minutes=60}){const s=new Date(start),e=new Date(+s+minutes*6e4);await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",body:JSON.stringify({summary:title,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}})});return"मीटिंग कॅलेंडरमध्ये जोडली"},
  async youtube_stats(){const j=await gapi("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true");return(j.items||[]).map(c=>({name:c.snippet.title,...c.statistics}))},
  async whatsapp_link({phone="",message=""}){links.push("https://wa.me/"+String(phone).replace(/\D/g,"")+"?text="+encodeURIComponent(message));return"WhatsApp बटण तयार. बॉस दाबून पाठवतील."},
- async get_weather({city}){const g=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(city||S.city||"Latur"))).json(),p=g.results&&g.results[0];if(!p)return"शहर सापडलं नाही";
-  const w=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1")).json();return{city:p.name,now:w.current,today:w.daily}},
- async free_resources({task}){const j=await gem(MODEL,{contents:[{parts:[{text:"List 6 currently free (fully free or with a free tier) tools or free AI alternatives for this task: "+task+". For each give name, what it does, free limits, and the official website URL. Prefer official domains. Be accurate and say if unsure."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
+ async get_weather({city}){const g=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(city||S.city||"Latur"))).json(),p=g.results&&g.results[0];if(!p)return"शहर सापडलं नाही";const w=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1")).json();return{city:p.name,now:w.current,today:w.daily}},
+ async free_resources({task}){const j=await gem(MODEL,{contents:[{parts:[{text:"List 6 currently free (fully free or with a free tier) tools or free AI alternatives for this task: "+task+". For each give name, what it does, free limits, and the official website URL."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
  async create_file({filename,content}){{const f={filename:String(filename||"saturday.txt").replace(/[^\w.\-]/g,"_"),content:String(content||"")};files.push(f);saveFile(f)}return"फाईल तयार, डाउनलोड बटण दाखवलं"},
- async schedule_plan({items=[]}){let n=0;const bad=[];for(const it of items.slice(0,20)){try{const s=new Date(it.start),e=new Date(+s+(it.minutes||45)*6e4);if(isNaN(s)||s<Date.now()){bad.push(it.title+" (वेळ गेली/चुकीची)");continue}
-  await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",body:JSON.stringify({summary:"SATURDAY: "+it.title,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}})});n++}catch(x){bad.push(it.title+" ("+x.message+")")}}
-  return{added:n,skipped_or_failed:bad}},
+ async schedule_plan({items=[]}){let n=0;const bad=[];for(const it of items.slice(0,20)){try{const s=new Date(it.start),e=new Date(+s+(it.minutes||45)*6e4);if(isNaN(s)||s<Date.now()){bad.push(it.title+" (वेळ गेली/चुकीची)");continue}await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",body:JSON.stringify({summary:"SATURDAY: "+it.title,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}})});n++}catch(x){bad.push(it.title+" ("+x.message+")")}}return{added:n,skipped_or_failed:bad}},
  async generate_image({prompt}){const t=S.img||"https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}";imgs.push(t.replace("{p}",encodeURIComponent(prompt)).replace("{s}",Math.floor(Math.random()*1e6)));return"फोटो तयार, चॅटमध्ये दिसेल"},
- async get_stock({ticker}){const j=await gem(MODEL,{contents:[{parts:[{text:"Latest price and today's percent change for stock "+ticker+". One short line with source and time. If unsure, say so."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
- async generate_auto_video({title,scenes}) {
-    if(window.autoGenerateVideo) { await window.autoGenerateVideo({title,scenes}); return "व्हिडिओ तयार झाला आहे! Pro स्टुडिओ उघडत आहे. Export बटण दाबायला सांग."; }
-    return "Error: Video generator not loaded.";
- },
- async set_alarm({time,label}) {
-   return "मी थेट फोनचा अलार्म सेट करू शकत नाही (ब्राउझरची मर्यादा). पण तुम्ही तुमच्या फोनच्या घड्याळ ॲपमध्ये हा वेळ लावू शकता: " + time + " " + (label||"");
- },
- async call_contact({name}) {
-   return "फोनमधून कॉल करण्यासाठी मला तुमच्या कॉन्टॅक्ट्सची परवानगी नाही. कृपया स्वतः कॉल करा.";
- },
- async play_game() {
-   const jokes = ["जोक: शिक्षक: 'तुम्ही पाठ केला का?' विद्यार्थी: 'हो, पण मला विसरला!'", "शिक्षक: '३ आणि ३ किती?' विद्यार्थी: '८!' शिक्षक: 'चूक!' विद्यार्थी: 'पण वेगळं विचारलं तर?'"];
-   return "चला खेळूया! मी एक कोडे विचारतो: " + jokes[Math.floor(Math.random()*jokes.length)] + "\nतुम्ही उत्तर द्या!";
- },
- async teach_me({topic}) {
-   const j=await gem(MODEL,{contents:[{parts:[{text:"Teach a 2-minute lesson on '"+topic+"' in Marathi. Keep it short and interesting."}]}]});
-   return j.candidates?.[0]?.content?.parts?.[0]?.text || "विषय सापडला नाही";
- },
- async billionaire_step() {
-   return "बिलियनर होण्यासाठी: आज एक नवीन कौशल्य शिका किंवा एका नवीन व्यक्तीशी बोला. छोट्या पायऱ्यांनी मोठं यश मिळतं!";
- }
+ async get_stock({ticker}){const j=await gem(MODEL,{contents:[{parts:[{text:"Latest price and today's percent change for stock "+ticker+". One short line with source and time."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
+ async generate_auto_video({title,scenes}) { if(window.autoGenerateVideo) { await window.autoGenerateVideo({title,scenes}); return "व्हिडिओ तयार झाला आहे!"; } return "Error: Video generator not loaded."; },
+ async set_alarm({time,label}) { return "मी थेट फोनचा अलार्म सेट करू शकत नाही. पण तुम्ही तुमच्या फोनच्या घड्याळ ॲपमध्ये हा वेळ लावू शकता: " + time; },
+ async call_contact({name}) { return "फोनमधून कॉल करण्यासाठी मला तुमच्या कॉन्टॅक्ट्सची परवानगी नाही."; },
+ async play_game() { const jokes = ["जोक: शिक्षक: 'तुम्ही पाठ केला का?' विद्यार्थी: 'हो, पण मला विसरला!'"]; return "चला खेळूया! " + jokes[0]; },
+ async teach_me({topic}) { const j=await gem(MODEL,{contents:[{parts:[{text:"Teach a 2-minute lesson on '"+topic+"' in Marathi."}]}]}); return j.candidates?.[0]?.content?.parts?.[0]?.text || "विषय सापडला नाही"; },
+ async billionaire_step() { return "बिलियनर होण्यासाठी: आज एक नवीन कौशल्य शिका."; }
 };
 const Sx={type:"STRING"},Nx={type:"INTEGER"},O=(p,r)=>({type:"OBJECT",properties:p,required:r||[]});
 const FUNCS=[
@@ -565,10 +500,10 @@ const FUNCS=[
 {name:"get_weather",description:"Today's weather for a city",parameters:O({city:Sx})},
 {name:"free_resources",description:"Search the web for currently free tools or free AI alternatives for a task, with official links",parameters:O({task:Sx},["task"])},
 {name:"create_file",description:"Create a downloadable text-based file (txt, md, csv, html, json, js, py, ics) with full content",parameters:O({filename:Sx,content:Sx},["filename","content"])},
-{name:"schedule_plan",description:"Add the day plan to Google Calendar, each item with a 10-minute popup reminder. start must be ISO 8601 with offset like 2026-12-05T09:00:00+05:30",parameters:O({items:{type:"ARRAY",items:O({title:Sx,start:Sx,minutes:Nx},["title","start"])}},["items"])},
+{name:"schedule_plan",description:"Add the day plan to Google Calendar. start must be ISO 8601.",parameters:O({items:{type:"ARRAY",items:O({title:Sx,start:Sx,minutes:Nx},["title","start"])}},["items"])},
 {name:"generate_image",description:"Generate an image from a detailed English prompt; it appears in chat",parameters:O({prompt:Sx},["prompt"])},
 {name:"get_stock",description:"Stock price and day change for a ticker",parameters:O({ticker:Sx},["ticker"])},
-{name:"generate_auto_video",description:"Create a full video automatically. Use this when user asks to make/create a video or reel. Provide a script with scenes, marathi text, and detailed English image prompts.",parameters:O({title:Sx,scenes:{type:"ARRAY",items:O({text:Sx,imagePrompt:Sx,duration:Nx},["text","imagePrompt"])}},["title","scenes"])},
+{name:"generate_auto_video",description:"Create a full video automatically.",parameters:O({title:Sx,scenes:{type:"ARRAY",items:O({text:Sx,imagePrompt:Sx,duration:Nx},["text","imagePrompt"])}},["title","scenes"])},
 {name:"set_alarm",description:"Set an alarm on the phone",parameters:O({time:Sx,label:Sx},["time"])},
 {name:"call_contact",description:"Call a contact by name",parameters:O({name:Sx},["name"])},
 {name:"play_game",description:"Play a quick text game or tell a joke to entertain boss"},
@@ -593,7 +528,7 @@ function wakeLoop(){
   try{wrec.start()}catch(e){}
 }
 $("#wb").onclick=()=>{
-  if(!SR){add("model","या ब्राउझरमध्ये वेक वर्ड चालत नाही. Android Chrome वापरा.",true);return}
+  if(!SR){add("model","या ब्राउझरमध्ये वेक वर्ड चालत नाही.",true);return}
   wakeOn=!wakeOn;$("#wb").classList.toggle("on",wakeOn);$("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE";
   if(wakeOn)wakeLoop();else if(wrec){wrec.onend=null;try{wrec.stop()}catch(e){}wrec=null}
 };
@@ -602,34 +537,15 @@ let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#in
 $("#ins").onclick=()=>{if(dp){dp.prompt();dp=null;$("#ins").style.display="none"}};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 function go(v){document.body.dataset.v=v;document.querySelectorAll("#tab button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v=="dash")hello();if(v=="prof")renderProf();if(v=="chat")setTimeout(()=>{$("#log").scrollTop=1e9},50)}
-const FREE=[
-["Google AI Studio","Gemini key, फ्री टियर, प्रयोग","https://aistudio.google.com"],
-["NotebookLM","PDF/नोट्सवरून सारांश आणि ऑडिओ","https://notebooklm.google.com"],
-["Canva","थंबनेल, पोस्टर, रील डिझाईन (फ्री प्लॅन)","https://www.canva.com"],
-["VN Editor","मोबाईल/PC व्हिडिओ एडिटिंग (VPN नको)","https://www.vlognow.me"],
-["DaVinci Resolve","प्रो व्हिडिओ एडिटर, फ्री व्हर्जन (PC/Mac)","https://www.blackmagicdesign.com/products/davinciresolve"],
-["Hugging Face Spaces","फ्री कम्युनिटी AI डेमो: फोटो, आवाज, ट्रान्सक्रिप्शन","https://huggingface.co/spaces"],
-["Pollinations","फ्री फोटो जनरेशन, key नको","https://pollinations.ai"],
-["Google Trends","कंटेंट विषयांचं संशोधन","https://trends.google.com"],
-["YouTube Studio","चॅनल अ‍ॅनालिटिक्स आणि मोनेटायझेशन","https://studio.youtube.com"],
-["Meta Business Suite","Instagram/Facebook पोस्ट शेड्युल, फ्री","https://business.facebook.com"],
-["Vercel + GitHub","अ‍ॅप होस्टिंग, फ्री प्लॅन","https://vercel.com"],
-["Firebase","लॉगिन आणि डेटाबेस, फ्री Spark प्लॅन","https://firebase.google.com"]];
-$("#tools").innerHTML='<div class="dh"><h2>Free Resources</h2><p>माझ्या माहितीनुसार फ्री असलेली यादी. फ्री म्हणजे मर्यादा असू शकतात, कधीही बदलू शकतात.</p></div><div class="fs"><input id="fq" placeholder="कोणतं काम सोपं करायचंय? उदा. व्हिडिओ एडिटिंग"><button id="fgo">शोधा</button></div>'+FREE.map(([n,d,u])=>'<a class="tl" href="'+u+'" target="_blank" rel="noopener"><b>'+n+'</b><small>'+d+'</small><u>'+u+'</u></a>').join("");
+const FREE=[["Google AI Studio","Gemini key, फ्री टियर","https://aistudio.google.com"],["NotebookLM","PDF/नोट्सवरून सारांश","https://notebooklm.google.com"],["Canva","थंबनेल, पोस्टर, रील डिझाईन","https://www.canva.com"],["VN Editor","मोबाईल/PC व्हिडिओ एडिटिंग","https://www.vlognow.me"],["DaVinci Resolve","प्रो व्हिडिओ एडिटर","https://www.blackmagicdesign.com/products/davinciresolve"],["Hugging Face Spaces","फ्री AI डेमो","https://huggingface.co/spaces"],["Pollinations","फ्री फोटो जनरेशन","https://pollinations.ai"],["Google Trends","कंटेंट संशोधन","https://trends.google.com"],["YouTube Studio","चॅनल अ‍ॅनालिटिक्स","https://studio.youtube.com"],["Meta Business Suite","Instagram/Facebook पोस्ट","https://business.facebook.com"],["Vercel + GitHub","अ‍ॅप होस्टिंग","https://vercel.com"],["Firebase","लॉगिन आणि डेटाबेस","https://firebase.google.com"]];
+$("#tools").innerHTML='<div class="dh"><h2>Free Resources</h2><p>माझ्या माहितीनुसार फ्री असलेली यादी.</p></div><div class="fs"><input id="fq" placeholder="कोणतं काम सोपं करायचंय? उदा. व्हिडिओ एडिटिंग"><button id="fgo">शोधा</button></div>'+FREE.map(([n,d,u])=>'<a class="tl" href="'+u+'" target="_blank" rel="noopener"><b>'+n+'</b><small>'+d+'</small><u>'+u+'</u></a>').join("");
 $("#fgo").onclick=()=>{const t=$("#fq").value.trim()||"माझ्या सगळ्या कामांसाठी (कंटेंट, एडिटिंग, डिझाईन, मार्केटिंग)";go("chat");send("'"+t+"' साठी आजचे सर्वोत्तम फ्री टूल्स आणि फ्री AI पर्याय अधिकृत लिंकसह सुचव. free_resources टूल वापर.")};
-(()=>{const c=$("#stars"),x=c.getContext("2d");let w,h,st=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;st=Array.from({length:110},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,p:Math.random()*6,g:Math.random()<.45}))};rs();addEventListener("resize",rs);
-const dr=t=>{x.clearRect(0,0,w,h);st.forEach(s=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t/1200+s.p));x.fillStyle=s.g?"#FFB700":"#00C6FF";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.r>1.1){x.fillRect(s.x-s.r*3,s.y-.4,s.r*6,.8);x.fillRect(s.x-.4,s.y-s.r*3,.8,s.r*6)}});if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(dr)};requestAnimationFrame(dr)})();
+(()=>{const c=$("#stars"),x=c.getContext("2d");let w,h,st=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;st=Array.from({length:110},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,p:Math.random()*6,g:Math.random()<.45}))};rs();addEventListener("resize",rs);const dr=t=>{x.clearRect(0,0,w,h);st.forEach(s=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t/1200+s.p));x.fillStyle=s.g?"#FFB700":"#00C6FF";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.r>1.1){x.fillRect(s.x-s.r*3,s.y-.4,s.r*6,.8);x.fillRect(s.x-.4,s.y-s.r*3,.8,s.r*6)}});if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(dr)};requestAnimationFrame(dr)})();
 const IC={image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',film:'<rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>',mail:'<path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M22 6l-10 7L2 6"/>',book:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>',chat:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',task:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',home:'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/>',user:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>',tune:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'};
 const ico=n=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';
 const fillc=v=>{go("chat");$("#in").value=v;$("#in").focus()},sendc=v=>{go("chat");send(v)};
-const BIG=[["image","Image","→ फोटो बनवा",()=>fillc("फोटो बनव: ")],
-["pen","Script","→ स्क्रिप्ट लिहा",()=>fillc("यावर YouTube/रील स्क्रिप्ट लिही (हुक, आउटलाइन, कॅप्शन): ")],
-["film","Video","→ प्लॅन बनवा",()=>fillc("व्हिडिओसाठी सीन-बाय-सीन स्क्रिप्ट आणि शॉट लिस्ट बनव: ")],
-["mail","Gmail","→ इनबॉक्स साफ करा",()=>sendc("माझे ताजे ५ ईमेल वाचून सारांश दे आणि महत्त्वाच्यांची उत्तरं ड्राफ्ट कर.")]];
-const MINI=[["book","Daily Guides",()=>sendc("आजचा ८ मिनिटांचा पुस्तक सारांश दे.")],
-["chat","Feedback",()=>sendc("रात्रीचा फीडबॅक घे. आधी आजचं काम किती झालं ते विचारण्यासाठी ३ छोटे प्रश्न विचार.")],
-["chart","हिशोब",()=>showHs()],
-["task","Tasks",()=>{$("#sb").click();setTimeout(()=>$("#s_tasks").focus(),150)}]];
+const BIG=[["image","Image","→ फोटो बनवा",()=>fillc("फोटो बनव: ")],["pen","Script","→ स्क्रिप्ट लिहा",()=>fillc("यावर YouTube/रील स्क्रिप्ट लिही (हुक, आउटलाइन, कॅप्शन): ")],["film","Video","→ प्लॅन बनवा",()=>fillc("व्हिडिओसाठी सीन-बाय-सीन स्क्रिप्ट आणि शॉट लिस्ट बनव: ")],["mail","Gmail","→ इनबॉक्स साफ करा",()=>sendc("माझे ताजे ५ ईमेल वाचून सारांश दे आणि महत्त्वाच्यांची उत्तरं ड्राफ्ट कर.")]];
+const MINI=[["book","Daily Guides",()=>sendc("आजचा ८ मिनिटांचा पुस्तक सारांश दे.")],["chat","Feedback",()=>sendc("रात्रीचा फीडबॅक घे. आधी आजचं काम किती झालं ते विचारण्यासाठी ३ छोटे प्रश्न विचार.")],["chart","हिशोब",()=>showHs()],["task","Tasks",()=>{$("#sb").click();setTimeout(()=>$("#s_tasks").focus(),150)}]];
 $("#dash").innerHTML='<div class="top"><img class="logo" src="logo.png" alt="SATURDAY"><div class="hello" id="hello"></div></div><div class="orbwrap"><div class="orb2" id="orb2"></div><div class="wave">'+"<i></i>".repeat(11)+'</div></div><div class="g2" id="big"></div><div class="g3" id="mini"></div>';
 BIG.forEach(([i,t,d,f,bd])=>{const b=document.createElement("button");b.className="card";b.innerHTML='<span class="ib2">'+ico(i)+'</span><b>'+t+'</b><em>'+d+'</em>'+(bd?'<s class="bd" style="text-decoration:none">'+bd+'</s>':"");b.onclick=f;$("#big").appendChild(b)});
 MINI.forEach(([i,t,f])=>{const b=document.createElement("button");b.className="card mini";b.innerHTML=ico(i)+'<b>'+t+'</b>';b.onclick=f;$("#mini").appendChild(b)});
@@ -641,31 +557,20 @@ new MutationObserver(()=>$("#orb2").classList.toggle("talk",$("#orb").classList.
 go("dash");
 let att=null;
 $("#att").onclick=()=>$("#fi").click();
-$("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
- if(f.size>12e6){add("model","फाईल १२MB पेक्षा मोठी आहे.",true);return}
- const txt=/\.(txt|csv|md)$/i.test(f.name),img=/^image\//.test(f.type);
- if(!(img||txt||f.type=="application/pdf")){add("model","फक्त फोटो, PDF, txt, csv, md चालतात. Word असेल तर त्यातला मजकूर कॉपी करून चॅटमध्ये टाका.",true);return}
- const set=(mime,data)=>{att={mime,data,name:f.name};$("#ap").innerHTML="📎 "+esc(f.name)+' <button type="button" id="ax">✕</button>';$("#ax").onclick=()=>{att=null;$("#ap").innerHTML=""}};
- if(img){const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const r=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);set("image/jpeg",c.toDataURL("image/jpeg",.85).split(",")[1]);URL.revokeObjectURL(u)};im.onerror=()=>add("model","फोटो उघडता आला नाही.",true);im.src=u}
- else{const rd=new FileReader();rd.onload=()=>set(txt?"text/plain":f.type,String(rd.result).split(",")[1]);rd.readAsDataURL(f)}};
+$("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>12e6){add("model","फाईल १२MB पेक्षा मोठी आहे.",true);return}const txt=/\.(txt|csv|md)$/i.test(f.name),img=/^image\//.test(f.type);if(!(img||txt||f.type=="application/pdf")){add("model","फक्त फोटो, PDF, txt, csv, md चालतात.",true);return}const set=(mime,data)=>{att={mime,data,name:f.name};$("#ap").innerHTML="📎 "+esc(f.name)+' <button type="button" id="ax">✕</button>';$("#ax").onclick=()=>{att=null;$("#ap").innerHTML=""}};if(img){const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const r=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);set("image/jpeg",c.toDataURL("image/jpeg",.85).split(",")[1]);URL.revokeObjectURL(u)};im.onerror=()=>add("model","फोटो उघडता आला नाही.",true);im.src=u}else{const rd=new FileReader();rd.onload=()=>set(txt?"text/plain":f.type,String(rd.result).split(",")[1]);rd.readAsDataURL(f)}};
 const LG=()=>LS("lg")||{},dk=d=>{const x=d||new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")},HF=["orders","cust","rev","posts"];
 function last7(){const L=LG(),o=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d);o.push([k,L[k]||null])}return o}
 function ledgerTxt(){const r=last7().filter(x=>x[1]).map(([k,v])=>k+": ऑर्डर्स "+(v.orders||0)+", नवीन ग्राहक "+(v.cust||0)+", कमाई ₹"+(v.rev||0)+", पोस्ट्स "+(v.posts||0)+(v.note?", नोंद: "+v.note:""));return r.length?r.join("; "):"अजून नोंद नाही"}
-function showHs(){const L=LG(),t=L[dk()]||{};HF.forEach(k=>$("#h_"+k).value=t[k]??"");$("#h_note").value=t.note||"";$("#h_goal").value=LS("goal")||10000000;
- const w=last7().reduce((a,[,v])=>a+(v?+v.rev||0:0),0),g=+$("#h_goal").value||10000000;
- $("#hsum").textContent="गेल्या ७ दिवसांची कमाई: ₹"+w.toLocaleString("en-IN")+" / ध्येय ₹"+g.toLocaleString("en-IN")+" ("+(w/g*100).toFixed(2)+"%)";
- $("#hlist").textContent=last7().map(([k,v])=>k+"  "+(v?"ऑर्डर "+(v.orders||0)+" · ग्राहक "+(v.cust||0)+" · ₹"+(v.rev||0)+" · पोस्ट "+(v.posts||0):"—")).join("\n");$("#hs").classList.add("open")}
+function showHs(){const L=LG(),t=L[dk()]||{};HF.forEach(k=>$("#h_"+k).value=t[k]??"");$("#h_note").value=t.note||"";$("#h_goal").value=LS("goal")||10000000;const w=last7().reduce((a,[,v])=>a+(v?+v.rev||0:0),0),g=+$("#h_goal").value||10000000;$("#hsum").textContent="गेल्या ७ दिवसांची कमाई: ₹"+w.toLocaleString("en-IN")+" / ध्येय ₹"+g.toLocaleString("en-IN")+" ("+(w/g*100).toFixed(2)+"%)";$("#hlist").textContent=last7().map(([k,v])=>k+"  "+(v?"ऑर्डर "+(v.orders||0)+" · ग्राहक "+(v.cust||0)+" · ₹"+(v.rev||0)+" · पोस्ट "+(v.posts||0):"—")).join("\n");$("#hs").classList.add("open")}
 $("#hsave").onclick=()=>{const L=LG(),t={};HF.forEach(k=>t[k]=+$("#h_"+k).value||0);t.note=$("#h_note").value.trim();L[dk()]=t;LS("lg",L);LS("goal",+$("#h_goal").value||10000000);showHs()};
-$("#hrev").onclick=()=>{$("#hs").classList.remove("open");go("chat");send("हा माझा गेल्या ७ दिवसांचा खरा हिशोब आहे: "+ledgerTxt()+". ध्येय आठवड्याला ₹"+(LS("goal")||10000000)+". प्रामाणिक आठवड्याचा रिव्ह्यू दे: ध्येयापासून किती दूर, काय चाललं, काय नाही, आणि पुढच्या आठवड्याचे ३ मोजता येणारे टार्गेट.")};
+$("#hrev").onclick=()=>{$("#hs").classList.remove("open");go("chat");send("हा माझा गेल्या ७ दिवसांचा खरा हिशोब आहे: "+ledgerTxt()+". ध्येय आठवड्याला ₹"+(LS("goal")||10000000)+". प्रामाणिक आठवड्याचा रिव्ह्यू दे.")};
 $("#hclose").onclick=()=>$("#hs").classList.remove("open");
 const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[*-] /gm,"• ").replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9cc6ff;word-break:break-all">$1</a>');
 async function gstream(model,body,onText){
   const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":streamGenerateContent?alt=sse",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
   if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error?.message||("त्रुटी "+r.status))}
   const rd=r.body.getReader(),dec=new TextDecoder();let buf="";const parts=[];
-  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;
-    while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!ln.startsWith("data:"))continue;
-      try{const j=JSON.parse(ln.slice(5));for(const p of(j.candidates?.[0]?.content?.parts||[])){parts.push(p);if(p.text)onText(p.text)}}catch(e){}}}
+  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!ln.startsWith("data:"))continue;try{const j=JSON.parse(ln.slice(5));for(const p of(j.candidates?.[0]?.content?.parts||[])){parts.push(p);if(p.text)onText(p.text)}}catch(e){}}}
   return{role:"model",parts};
 }
 let mt=LS("mt")||[];
@@ -677,28 +582,61 @@ $("#tools").insertAdjacentHTML("afterbegin",'<div class="dh"><h2>⭐ माझ�
 $("#lgo").onclick=()=>{const u=normU($("#lk").value);if(!u)return;let n=u;try{n=new URL(u).hostname}catch(e){}saveMt(u,n);openTool(u,n);$("#lk").value=""};
 renderMt();
 $("#tools").addEventListener("click",e=>{const a=e.target.closest("a.tl");if(a){e.preventDefault();openTool(a.href,a.querySelector("b").textContent)}});
-$("#log").addEventListener("click",e=>{const a=e.target.closest("a[href^=http]");if(a&&!a.classList.contains("sp")){e.preventDefault();window.open(a.href,"_blank")}});
+$("#log").addEventListener("click",e=>{const a=e.target.closest("a[href^=http]");if(a&&!a.classList.contains("sp")){e.preventDefault();const url = a.href;if(url.includes("instagram.com")){window.location.href = url.replace("https://", "instagram://");setTimeout(()=>{window.open(url,"_blank")}, 1000);}else{window.open(url,"_blank")}}});
 $("#twx").onclick=()=>{$("#tw").classList.remove("open");$("#twf").src="about:blank"};
 $("#tws").onclick=()=>{const u=$("#tw").dataset.u;if(u)saveMt(u,$("#twn").textContent)};
-$("#twpaste").onclick=()=>{navigator.clipboard.readText().then(t=>{$("#twt").value=t}).catch(()=>{$("#twt").placeholder="पेस्ट परवानगी मिळाली नाही. इथे बोट दाबून पेस्ट करा."})};
+$("#twpaste").onclick=()=>{navigator.clipboard.readText().then(t=>{$("#twt").value=t}).catch(()=>{$("#twt").placeholder="पेस्ट परवानगी मिळाली नाही."})};
 $("#twgo").onclick=()=>{const t=$("#twt").value.trim();if(!t)return;const n=$("#twn").textContent;$("#twt").value="";$("#twx").click();go("chat");send("मी '"+n+"' हे टूल वापरलं. हा त्याचा आउटपुट/मजकूर आहे:\n"+t+"\n\nयाचं पुढे काय करायचं? सुधारून दे किंवा गरज असल्यास फाईल बनव.")};
 function dl(f){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain;charset=utf-8"}));a.download=f.filename;a.click()}
 function saveFile(f){const a=LS("ff")||[];a.unshift({filename:f.filename,content:f.content,t:Date.now()});LS("ff",a.slice(0,30))}
-const _rp=renderProf;renderProf=function(){_rp();const L=LS("ff")||[];$("#prof").insertAdjacentHTML("beforeend",'<div class="pc"><b>📁 माझ्या फाईल्स (ऑफलाइन उघडतात)</b><div id="ffl"></div></div>');const b=$("#ffl");
-  if(!L.length){b.innerHTML="<p>अजून फाईल नाही. चॅटमध्ये “याची CSV फाईल बनव” म्हणा.</p>";return}
-  L.forEach(f=>{const x=document.createElement("button");x.className="card mini";x.style.cssText="width:100%;margin-top:8px;min-height:0;flex-direction:row;justify-content:flex-start;padding:10px 12px";x.textContent="⬇️ "+f.filename;x.onclick=()=>dl(f);b.appendChild(x)})};
+const _rp=renderProf;renderProf=function(){_rp();const L=LS("ff")||[];$("#prof").insertAdjacentHTML("beforeend",'<div class="pc"><b>📁 माझ्या फाईल्स (ऑफलाइन उघडतात)</b><div id="ffl"></div></div>');const b=$("#ffl");if(!L.length){b.innerHTML="<p>अजून फाईल नाही. चॅटमध्ये “याची CSV फाईल बनव” म्हणा.</p>";return}L.forEach(f=>{const x=document.createElement("button");x.className="card mini";x.style.cssText="width:100%;margin-top:8px;min-height:0;flex-direction:row;justify-content:flex-start;padding:10px 12px";x.textContent="⬇️ "+f.filename;x.onclick=()=>dl(f);b.appendChild(x)})};
 
-// ✅ बटणावर क्लिक केल्यावर आवाज सेव्ह करण्यासाठी
+// ✅ ४ आवाजांची निवड सेव्ह करण्यासाठी
 document.querySelectorAll('.v-btn').forEach(b => {
   b.onclick = () => {
     document.querySelectorAll('.v-btn').forEach(x => x.style.background = "#11295c");
     b.style.background = "#2f7bff";
-    S.voice = b.dataset.v;
+    S.voiceStyle = b.dataset.style;
     LS("S", S);
   };
 });
+
+// ✅ कस्टम स्किल्स ॲड करण्यासाठी
+document.getElementById("addSkillBtn").onclick = () => {
+  const name = document.getElementById("skillName").value.trim();
+  const url = document.getElementById("skillUrl").value.trim();
+  if (!name || !url) return alert("कृपया नाव आणि API URL दोन्ही भरा.");
+  customSkills.push({ name, url });
+  LS("custom_skills", customSkills);
+  document.getElementById("skillName").value = "";
+  document.getElementById("skillUrl").value = "";
+  renderSkills();
+};
+
+// 🔔 नोटिफिकेशन चालू करण्यासाठी
+$("#notifyBtn").onclick = () => {
+  if ("Notification" in window) {
+    Notification.requestPermission().then(perm => {
+      if (perm === "granted") {
+        new Notification("SATURDAY", { body: "नोटिफिकेशन्स चालू झाली! मी तुम्हाला रिमाइंड करत राहीन.", icon: "icon-192.png" });
+        $("#notifyBtn").textContent = "✅ नोटिफिकेशन चालू आहे";
+        $("#notifyBtn").style.background = "#11295c";
+        $("#notifyBtn").style.color = "#fff";
+      } else {
+        alert("कृपया ब्राउझर सेटिंग्जमध्ये नोटिफिकेशनला परवानगी द्या.");
+      }
+    });
+  } else {
+    alert("या ब्राउझरमध्ये नोटिफिकेशन्स सपोर्ट करत नाहीत.");
+  }
+};
+
+// 📲 होम स्क्रीन शॉर्टकट हँडल करण्यासाठी
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('action') === 'plan') {
+    setTimeout(() => { go("chat"); send("माझा आजचा प्लॅन आणि टास्क सांग. मला फॉलो-अप विचार."); }, 1000);
+}
 </script>
-<!-- Puter.js काढून टाकले आहे -->
 <script src="theme.js" defer></script>
 <script src="studio-pro.js" defer></script>
 <script src="linkreader.js" defer></script>
