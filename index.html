@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="mr" data-theme="noir">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05060f">
+<meta name="theme-color" content="#05070f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SATURDAY">
@@ -13,11 +13,13 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<!-- ✅ Theme engine — head मध्ये लोड होते, body तयार होण्याआधीच -->
 <script src="theme-pro.js"></script>
 <style>
+/* ---------- Base Variables (theme-pro.js override करतं) ---------- */
 :root{
-  --bg:#05060f; --bg2:#0a1020;
+  --bg:#05070f; --bg2:#0a1020;
   --card:#0e1628; --card-hi:#1a2742; --card-lo:#060a18;
   --accent:#3b82f6; --accent2:#8fc0ff; --accent-dark:#1e40af;
   --accent-glow:rgba(59,130,246,.28);
@@ -36,16 +38,21 @@
   --inset-duo:inset 0 1px 0 var(--hi-c),inset 0 -1px 0 var(--dark-c);
 }
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);transition:background-color .25s ease}
 html,body{height:100%}
 body{
-  background:var(--bg);color:var(--txt);
+  background:transparent;
+  color:var(--txt);
   font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
   display:flex;flex-direction:column;
   padding-top:env(safe-area-inset-top,0px);
   overflow:hidden;
+  transition:color .25s ease;
 }
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 header,.hud,#dash,#tools,#prof,.chips,#log,#ap,form,nav{position:relative;z-index:1}
+
+/* ---------- Header ---------- */
 header{
   display:flex;align-items:center;gap:12px;padding:12px 16px;
   background:rgba(5,6,15,.78);
@@ -60,6 +67,7 @@ header::after{
   width:46px;height:46px;border-radius:50%;flex:none;
   background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--accent2) 22%,var(--accent) 45%,var(--accent-dark) 70%,var(--bg) 100%);
   box-shadow:0 0 24px var(--accent-glow),0 0 48px var(--accent-glow),inset 0 0 20px rgba(255,255,255,.35);
+  transition:transform .2s ease;
 }
 .orb.talk{animation:p 1s ease-in-out infinite}
 @keyframes p{50%{transform:scale(1.16);box-shadow:0 0 28px var(--accent)}}
@@ -77,9 +85,13 @@ h1{
   border-radius:12px;width:42px;height:42px;font-size:19px;cursor:pointer;
   box-shadow:var(--inset-hi),0 4px 12px var(--sh-c1);
   transition:transform .12s,box-shadow .12s;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
 }
 .ib:active{transform:translateY(2px) scale(.96)}
 .ib.on{background:var(--btn-grad);color:#fff;border-color:transparent}
+.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ---------- HUD ---------- */
 .hud{position:relative;height:44px;overflow:hidden;flex:none;perspective:160px}
 .grid{
   position:absolute;left:-60%;right:-60%;bottom:0;height:160%;
@@ -93,6 +105,8 @@ h1{
   position:relative;text-align:center;font:12px/44px ui-monospace,monospace;
   color:var(--accent2);letter-spacing:.18em;text-shadow:0 0 8px var(--accent-glow);
 }
+
+/* ---------- Chips ---------- */
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{
@@ -101,8 +115,12 @@ h1{
   font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer;
   box-shadow:var(--inset-hi),0 2px 12px var(--sh-c1);
   transition:transform .12s;
+  display:inline-flex;align-items:center;gap:6px;
 }
 .chips button:active{transform:scale(.96)}
+.chips button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ---------- Chat ---------- */
 #log{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
 .m{
   max-width:92%;padding:11px 14px;border-radius:16px;
@@ -126,12 +144,16 @@ h1{
   border-radius:10px;padding:4px 10px;font-size:13px;font-family:inherit;cursor:pointer;
 }
 .err{color:#ff8080}
+
+/* ---------- AP bar ---------- */
 .ap{
   position:relative;z-index:1;padding:6px 14px;font-size:13px;
   color:var(--accent2);background:rgba(0,0,0,.9);min-height:0;
 }
 .ap:empty,body:not([data-v=chat]) .ap{display:none}
 .ap button{background:none;border:0;color:var(--accent2);font-size:15px;margin-left:6px;cursor:pointer}
+
+/* ---------- Form ---------- */
 form{
   display:flex;gap:8px;
   padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
@@ -147,11 +169,14 @@ textarea{
   box-shadow:inset 0 2px 6px var(--sh-c1);
 }
 textarea:focus{outline:0;border-color:var(--accent);box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)}
-.mic,.go,.att{border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex:none;cursor:pointer}
+.mic,.go,.att{border:0;border-radius:50%;width:48px;height:48px;flex:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .mic{background:var(--btn-grad);color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
 .mic.on{background:#ff4d4d;animation:p 1s infinite}
 .go{background:var(--btn-grad);color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
 .att{background:var(--card-grad);color:var(--txt);border:1px solid var(--hi-c);box-shadow:var(--inset-hi)}
+.mic svg,.go svg,.att svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+
+/* ---------- Nav ---------- */
 nav{
   display:flex;background:rgba(0,0,0,.92);
   border-top:1px solid var(--hi-c);
@@ -164,8 +189,10 @@ nav button{
   display:flex;flex-direction:column;align-items:center;gap:2px;
   padding:6px 2px;cursor:pointer;transition:color .15s;
 }
-nav button .ic{width:22px;height:22px;stroke:currentColor;fill:none}
+nav button .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
 nav button.on{color:var(--accent2);text-shadow:0 0 10px var(--accent-glow)}
+
+/* ---------- Views ---------- */
 #dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:14px 16px 24px}
 body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
 body:not([data-v=chat]) .chips,
@@ -175,6 +202,8 @@ body[data-v=dash] .hud,body[data-v=prof] .hud,body[data-v=tools] .hud{display:no
 body[data-v=dash] header .t,body[data-v=dash] header .orb{display:none}
 body[data-v=dash] header{justify-content:flex-end;background:transparent;box-shadow:none;padding-bottom:0}
 body[data-v=dash] header::after{display:none}
+
+/* ---------- Dashboard ---------- */
 .top{text-align:center}
 .logo{width:min(88%,420px);height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 14px var(--accent-glow))}
 .hello{margin-top:8px;font-size:17px;color:var(--txt)}
@@ -200,6 +229,8 @@ body[data-v=dash] header::after{display:none}
 .wave i:nth-child(3n){animation-delay:-.2s}
 .wave i:nth-child(4n){animation-delay:-.65s}
 @keyframes wv{50%{height:32px}}
+
+/* ---------- Cards ---------- */
 .dh{margin:2px 2px 12px}
 .dh h2{font-family:"Cinzel","Mukta",serif;font-size:19px;color:var(--accent2)}
 .dh p{font-size:13px;color:var(--mut);margin-top:2px}
@@ -219,14 +250,8 @@ body[data-v=dash] header::after{display:none}
 }
 .card::before{top:-7px;left:-5px}
 .card::after{bottom:-7px;right:-5px}
-.ci{font-size:23px}
-.ib2{
-  display:inline-flex;width:46px;height:46px;border-radius:14px;
-  align-items:center;justify-content:center;
-  background:var(--bg);border:1px solid var(--hi-c);
-  box-shadow:0 0 14px var(--accent-glow);
-}
-.ic{width:26px;height:26px;stroke:var(--accent2);fill:none;stroke-width:1.8}
+.ci{font-size:23px;color:var(--accent2);display:inline-flex;align-items:center;justify-content:center}
+.ci svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:1.8}
 .card b{font-size:14px;color:var(--txt)}
 .card span.d{font-size:12px;color:var(--mut);line-height:1.4}
 .card em{
@@ -237,6 +262,8 @@ body[data-v=dash] header::after{display:none}
 }
 .mini{min-height:82px;justify-content:center}
 .mini b{font-size:12px}
+
+/* ---------- Info card ---------- */
 .pc{
   padding:12px 14px;margin:12px 0;border-radius:16px;
   background:var(--card-grad);border:1px solid var(--hi-c);
@@ -244,6 +271,8 @@ body[data-v=dash] header::after{display:none}
 }
 .pc b{color:var(--accent2)}
 .pc p{font-size:14px;margin-top:4px;color:var(--txt);line-height:1.6}
+
+/* ---------- Timeline ---------- */
 .tl{
   display:block;text-decoration:none;color:var(--txt);
   padding:11px 13px;margin-bottom:10px;border-radius:14px;
@@ -253,6 +282,8 @@ body[data-v=dash] header::after{display:none}
 .tl b{color:var(--accent2);font-size:15px}
 .tl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .tl u{color:var(--accent2);font-size:12px;word-break:break-all}
+
+/* ---------- Forms ---------- */
 .fs{display:flex;gap:8px;margin:6px 0 14px}
 .fs input{
   flex:1;background:var(--bg);color:var(--txt);
@@ -263,6 +294,8 @@ body[data-v=dash] header::after{display:none}
   background:var(--btn-grad);border:0;border-radius:12px;
   padding:0 16px;font-weight:800;font-family:inherit;color:#fff;cursor:pointer;
 }
+
+/* ---------- Sheets ---------- */
 #set,#hs{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:flex-end;z-index:30}
 #set.open,#hs.open{display:flex}
 .sheet{
@@ -293,6 +326,8 @@ body[data-v=dash] header::after{display:none}
 }
 .row .pri{background:var(--btn-grad);border:0;color:#fff;font-weight:700}
 #memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
+
+/* ---------- In-app browser ---------- */
 #tw{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
 #tw.open{display:flex}
 .twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--hi-c)}
@@ -300,10 +335,14 @@ body[data-v=dash] header::after{display:none}
 .twb button,.twb a{
   background:var(--card);border:1px solid var(--hi-c);color:#fff;
   border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
 }
+.twb button svg,.twb a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
 #twf{flex:1;border:0;width:100%;background:#fff}
 .twp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid var(--hi-c)}
 .twp textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--hi-c);border-radius:10px;padding:8px;font-family:inherit}
+
+/* ---------- Voice picker ---------- */
 .voice-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
 .v-btn{
   padding:10px;border-radius:10px;background:var(--card);color:var(--txt);
@@ -311,46 +350,67 @@ body[data-v=dash] header::after{display:none}
   transition:all .15s;
 }
 .v-btn.on{background:var(--btn-grad);color:#fff;border-color:transparent;font-weight:700}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* ---------- Responsive ---------- */
+@media(max-width:360px){
+  h1{font-size:19px}
+  .card{padding:11px 8px}
+  .card b{font-size:13px}
+  .card span.d{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-v="dash" data-theme="noir">
+<body data-v="dash">
 <canvas id="stars"></canvas>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFB700"/>
-      <stop offset=".42" stop-color="#FF8A00"/>
-      <stop offset=".7" stop-color="#00C6FF"/>
-      <stop offset="1" stop-color="#0A2AFF"/>
-    </linearGradient>
-  </defs>
-</svg>
+
 <header>
   <div class="orb" id="orb"></div>
   <div class="t">
     <h1>SATURDAY</h1>
     <div class="sub" id="subline">तुमचा राईट हँड पार्टनर</div>
   </div>
-  <button class="ib" id="wb" aria-label="Hey Saturday">👂</button>
-  <button class="ib" id="vb" aria-label="आवाज चालू/बंद">🔊</button>
-  <button class="ib" id="sb" aria-label="सेटिंग्ज">⚙️</button>
+  <button class="ib" id="wb" aria-label="आवाजाने बोला">
+    <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 3-2 5-3 6s-2 2-2 4a4 4 0 01-8 0"/><path d="M9 8a3 3 0 016 0"/></svg>
+  </button>
+  <button class="ib on" id="vb" aria-label="आवाज चालू/बंद">
+    <svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>
+  </button>
+  <button class="ib" id="sb" aria-label="सेटिंग्ज">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+  </button>
 </header>
-<div class="hud"><div class="grid"></div><div class="stat" id="stat">SATURDAY // ONLINE</div></div>
+
+<div class="hud">
+  <div class="grid"></div>
+  <div class="stat" id="stat">SATURDAY // ONLINE</div>
+</div>
+
 <div id="dash"></div>
 <div id="tools"></div>
 <div id="prof"></div>
+
 <div class="chips" id="chips"></div>
 <div id="log"></div>
 <div id="ap" class="ap"></div>
+
 <form id="f">
-  <button type="button" class="mic" id="mic" aria-label="बोला">🎤</button>
-  <button type="button" class="att" id="att" aria-label="फोटो/फाईल जोडा">📎</button>
+  <button type="button" class="mic" id="mic" aria-label="बोला">
+    <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+  </button>
+  <button type="button" class="att" id="att" aria-label="फाइल">
+    <svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>
+  </button>
   <input type="file" id="fi" accept="image/*,.pdf,.txt,.csv,.md" hidden>
   <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
-  <button class="go" aria-label="पाठवा">➤</button>
+  <button class="go" aria-label="पाठवा">
+    <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+  </button>
 </form>
+
 <nav id="tab"></nav>
+
+<!-- SETTINGS -->
 <div id="set">
   <div class="sheet">
     <h2>⚙️ सेटिंग्ज</h2>
@@ -403,9 +463,11 @@ body[data-v=dash] header::after{display:none}
     </div>
   </div>
 </div>
+
+<!-- IN-APP BROWSER -->
 <div id="tw">
   <div class="twb">
-    <button id="twx" type="button">✕</button>
+    <button id="twx" type="button"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <b id="twn"></b>
     <button id="tws" type="button">⭐</button>
     <a id="two" target="_blank" rel="noopener">↗</a>
@@ -420,6 +482,8 @@ body[data-v=dash] header::after{display:none}
     </div>
   </div>
 </div>
+
+<!-- LEDGER -->
 <div id="hs">
   <div class="sheet">
     <h2>📒 आजचा हिशोब</h2>
@@ -447,7 +511,7 @@ body[data-v=dash] header::after{display:none}
 
 <script>
 /* ============================================================
-   SATURDAY — Core Application v3.0.1 (HIST FIX + GLOBAL SPK)
+   SATURDAY — Core Application v5.0
    ============================================================ */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -458,7 +522,7 @@ const LS = (k, v) => {
   }catch(e){ return null; }
 };
 
-/* ========== ✅ FIX 1: जुन्या hist entries साफ करा ========== */
+/* ---------- Clean old hist entries ---------- */
 function cleanHist(raw){
   if(!Array.isArray(raw)) return [];
   const out = [];
@@ -481,19 +545,20 @@ function cleanHist(raw){
   return out;
 }
 
+/* ---------- State ---------- */
 let key = LS("key") || "";
 let name = LS("nm") || "";
 let mem = Array.isArray(LS("mem")) ? LS("mem") : [];
 let hist = cleanHist(LS("hist") || []);
-LS("hist", hist);   // पुन्हा स्वच्छ स्वरूपात सेव्ह
+LS("hist", hist);
 
 let voiceOn = LS("voice") !== false;
 let busy = false;
-let MODEL = LS("model") || "gemini-2.5-flash";
+let MODEL = LS("model") || "gemini-2.0-flash";
 let customSkills = LS("custom_skills") || [];
 let installPrompt = null;
 
-/* ========== ✅ FIX 2: Global S / Spk / spkId ========== */
+/* ---------- Global S ---------- */
 var spkId = 0;
 var audioCtx = null;
 try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
@@ -509,30 +574,32 @@ window.S = {
   ttsStyle: LS("s_style") || ""
 };
 var S = window.S;
-
 window.MODEL = MODEL;
 
+/* ---------- Global Spk (voice-pro.js hooks into this) ---------- */
 window.Spk = {
   q: [],
   generating: false,
+  _running: false,
   run(){},
   genNext(){},
   push(text){
-    if(!voiceOn || !text) return;
+    if(!text) return;
     const clean = String(text).trim();
     if(!clean) return;
     this.q.push({ t: clean, status: "edge" });
-    if(this.q.length === 1) this.run();
+    if(this.q.length === 1 && !this._running) this.run();
   },
   stop(){
     spkId++;
     this.q = [];
+    this._running = false;
     try{ speechSynthesis.cancel(); }catch(e){}
     $$("#orb, .orb, .orb2").forEach(el => el.classList.remove("talk"));
   }
 };
 var Spk = window.Spk;
-
+window.spkId = spkId;
 window.gbuf = async function(t){ return null; };
 var gbuf = window.gbuf;
 
@@ -593,7 +660,7 @@ function renderSkills(){
   }
   el.innerHTML = customSkills.map((s, i) => `
     <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:6px 10px;border-radius:8px;margin-top:4px;border:1px solid var(--hi-c)">
-      <span>🔹 <b>${s.name}</b></span>
+      <span>🔹 <b>${esc(s.name)}</b></span>
       <button onclick="removeSkill(${i})" style="background:none;border:0;color:#ff5757;font-size:16px;cursor:pointer">✕</button>
     </div>
   `).join("");
@@ -614,23 +681,59 @@ const CHIPS = [
   ["🧩 स्किल्स", "open:set"]
 ];
 
-/* ---------- Gemini ---------- */
+/* ---------- Gemini with model fallback ---------- */
 const FUNCS = [];
 const TOOLS = {};
 window.FUNCS = FUNCS;
 window.TOOLS = TOOLS;
 
+const MODEL_CHAIN = [
+  "gemini-2.0-flash",
+  "gemini-1.5-flash",
+  "gemini-1.5-flash-8b",
+  "gemini-2.5-flash",
+  "gemini-2.0-flash-lite"
+];
+
 async function gem(model, body){
   if(!key) throw new Error("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
-  const j = await res.json();
-  if(!res.ok) throw new Error(j.error?.message || ("HTTP " + res.status));
-  return j;
+  const models = [];
+  if(model) models.push(model);
+  for(const m of MODEL_CHAIN){ if(!models.includes(m)) models.push(m); }
+
+  let lastErr = null;
+  for(const m of models){
+    try{
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const j = await res.json();
+      if(res.ok){
+        if(m !== model){
+          MODEL = m;
+          LS("model", m);
+          window.MODEL = m;
+          console.log("[GEM] switched to:", m);
+        }
+        return j;
+      }
+      const msg = j.error?.message || ("HTTP " + res.status);
+      lastErr = new Error(msg);
+      if(!/high demand|overloaded|unavailable|503|429|quota|try again/i.test(msg)){
+        throw lastErr;
+      }
+    }catch(e){
+      lastErr = e;
+      if(!/high demand|overloaded|unavailable|503|429|quota|try again|fetch|network|failed/i.test(e.message || "")){
+        throw e;
+      }
+    }
+    await new Promise(r => setTimeout(r, 400));
+  }
+  throw lastErr || new Error("सर्व मॉडेल्स फेल झाले.");
 }
 window.gem = gem;
 
@@ -644,8 +747,10 @@ function mdLite(s){
     .replace(/\*(.+?)\*/g, "<i>$1</i>")
     .replace(/`(.+?)`/g, "<code>$1</code>");
 }
+window.esc = esc;
+window.mdLite = mdLite;
 
-/* ---------- Render Chips & Nav ---------- */
+/* ---------- Chips & Nav ---------- */
 function renderChips(){
   const el = $("#chips");
   el.innerHTML = "";
@@ -702,7 +807,6 @@ window.go = go;
 function renderDash(){
   const el = $("#dash");
   const u = window.SATURDAY_USER || {};
-  const call = u.call || name || "बॉस";
   const self = u.self || name || "तुमचं नाव";
   const hour = new Date().getHours();
   const greet = hour < 12 ? "शुभ प्रभात" : hour < 17 ? "शुभ दुपार" : "शुभ संध्याकाळ";
@@ -819,7 +923,7 @@ function renderProf(){
     </div>
     <div class="pc">
       <b>SATURDAY बद्दल</b>
-      <p>Version 3.0 · Premium AI Assistant</p>
+      <p>Version 5.0 · Premium AI Assistant</p>
     </div>
   `;
 
@@ -850,6 +954,7 @@ function addMsg(role, text){
   log.scrollTop = log.scrollHeight;
   return div;
 }
+window.addMsg = addMsg;
 
 function addErr(text){
   const log = $("#log");
@@ -867,7 +972,7 @@ function sendQuick(text){
   sendMessage();
 }
 
-/* ---------- ✅ FIX 3: sendMessage मध्ये safe contents ---------- */
+/* ---------- Send Message ---------- */
 async function sendMessage(){
   if(busy) return;
   const ta = $("#in");
@@ -877,6 +982,9 @@ async function sendMessage(){
   ta.value = "";
   autoResize(ta);
   addMsg("u", text);
+
+  /* ✅ SAFE hist — filter empty & non-string entries */
+  hist = hist.filter(m => m && typeof m.text === "string" && m.text.trim().length > 0);
   hist.push({ role: "user", text });
   LS("hist", hist);
 
@@ -889,7 +997,6 @@ async function sendMessage(){
   const loadDiv = addMsg("a", "… विचार करत आहे…");
 
   try{
-    /* ✅ SAFE contents — रिकामे entries filter आणि text string confirm */
     const contents = hist
       .filter(m => m && typeof m.text === "string" && m.text.trim().length > 0)
       .slice(-16)
@@ -898,9 +1005,7 @@ async function sendMessage(){
         parts: [{ text: String(m.text).trim() }]
       }));
 
-    if(!contents.length){
-      throw new Error("पाठवण्यासाठी काही मजकूर नाही.");
-    }
+    if(!contents.length) throw new Error("पाठवण्यासाठी काही नाही.");
 
     const body = {
       systemInstruction: { parts: [{ text: SYS() }] },
@@ -943,10 +1048,16 @@ async function sendMessage(){
     hist.push({ role: "model", text: reply });
     LS("hist", hist);
 
+    /* ✅ Voice — voice-pro.js handles Edge TTS first */
     if(voiceOn && window.Spk) Spk.push(reply);
 
   }catch(e){
-    loadDiv.innerHTML = `<span class="err">त्रुटी: ${esc(e.message)}</span>`;
+    const msg = e.message || "त्रुटी";
+    const friendly = /high demand|overloaded|unavailable|503|429|quota/i.test(msg)
+      ? "सध्या AI सर्व्हरवर जास्त लोड आहे. कृपया १० सेकंद थांबून पुन्हा प्रयत्न करा."
+      : "त्रुटी: " + msg;
+    loadDiv.innerHTML = `<span class="err">${esc(friendly)}</span>`;
+    if(voiceOn && window.Spk) Spk.push(friendly);
   }finally{
     busy = false;
   }
@@ -975,6 +1086,7 @@ function initRecog(){
 }
 
 function autoResize(ta){
+  if(!ta) return;
   ta.style.height = "auto";
   ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
 }
@@ -1025,15 +1137,17 @@ function openBrowser(url){
 /* ---------- Stars ---------- */
 function initStars(){
   const c = $("#stars");
+  if(!c) return;
   const ctx = c.getContext("2d");
   let W, H, stars = [];
   function resize(){
     W = c.width = innerWidth;
     H = c.height = innerHeight;
-    stars = Array.from({length: 70}, () => ({
+    stars = Array.from({length: 50}, () => ({
       x: Math.random() * W, y: Math.random() * H,
-      r: Math.random() * 1.4 + 0.3, a: Math.random() * 0.6 + 0.2,
-      s: Math.random() * 0.3 + 0.05
+      r: Math.random() * 1.3 + 0.2,
+      a: Math.random() * 0.5 + 0.15,
+      s: Math.random() * 0.25 + 0.05
     }));
   }
   function draw(){
@@ -1090,7 +1204,7 @@ function bindEvents(){
   $("#save").onclick = () => {
     key = $("#key").value.trim();
     name = $("#nm").value.trim();
-    MODEL = $("#md").value.trim() || "gemini-2.5-flash";
+    MODEL = $("#md").value.trim() || "gemini-2.0-flash";
     S.ttsModel = $("#s_tts").value.trim();
     S.ttsStyle = $("#s_style").value.trim();
     S.imgUrl = $("#s_img").value.trim();
@@ -1104,7 +1218,7 @@ function bindEvents(){
     LS("client_id", $("#s_cid").value.trim());
     window.MODEL = MODEL;
     closeSet();
-    $("#subline").textContent = name ? `${name} · SATURDAY v3.0` : "तुमचा राईट हँड पार्टनर";
+    $("#subline").textContent = name ? `${name} · SATURDAY v5.0` : "तुमचा राईट हँड पार्टनर";
   };
 
   $("#cm").onclick = () => { mem = []; LS("mem", mem); $("#memv").textContent = "आठवणी पुसल्या."; };
@@ -1195,9 +1309,9 @@ function bindEvents(){
   };
 
   window.addEventListener("saturday:login", e => {
-    const p = e.detail;
+    const p = e.detail || {};
     name = p.self || p.name || name;
-    $("#subline").textContent = `${name} · SATURDAY v3.0`;
+    $("#subline").textContent = name ? `${name} · SATURDAY v5.0` : "तुमचा राईट हँड पार्टनर";
     renderDash();
     renderProf();
   });
@@ -1214,7 +1328,7 @@ function boot(){
   initStars();
   go("dash");
   $("#vb").classList.toggle("on", voiceOn);
-  if(name) $("#subline").textContent = `${name} · SATURDAY v3.0`;
+  if(name) $("#subline").textContent = `${name} · SATURDAY v5.0`;
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
@@ -1227,14 +1341,12 @@ if(document.readyState === "loading"){
 }
 </script>
 
-<!-- ✅ Load order महत्त्वाचा: Core → Studio Pro → Voice → Auth → Link -->
-<script src="theme-pro.js"></script>
+<!-- ✅ Load order: Studio Pro → Voice → Icons → LinkReader → Auth -->
 <script src="studio-pro-patch.js"></script>
 <script src="voice-pro.js"></script>
 <script src="icon-pro.js"></script>
 <script src="linkreader.js"></script>
 <script src="auth.js"></script>
-</body>
 
 </body>
 </html>
