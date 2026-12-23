@@ -1,201 +1,291 @@
 /* ============================================================
-   SATURDAY — Gemini Fallback + Voice Force Fix v3.2
-   Load AFTER voice-engine.js
+   SATURDAY — Self-Contained Fix v3.4
+   Simple browser TTS + Gemini fallback (no external deps)
    ============================================================ */
 (function(){
 "use strict";
+if(window.__SAT_FIX_V34__) return;
+window.__SAT_FIX_V34__ = true;
 
-/* 1) व्हॉइस फोर्स ऑन + बटण स्टेट ठीक करा */
-try{
-  voiceOn = true;
-  LS("voice", true);
-  var vb = document.getElementById("vb");
-  if(vb) vb.classList.add("on");
-}catch(e){}
+console.log("[SAT-FIX] v3.4 loading...");
 
-/* 2) मॉडेल फॉलबॅक चेन (लोड असलेलं मॉडेल वगळून पुढचं वापरेल) */
-const MODEL_CHAIN = [
-  "gemini-2.0-flash",
-  "gemini-1.5-flash",
-  "gemini-1.5-flash-8b",
-  "gemini-2.5-flash",
-  "gemini-2.0-flash-lite"
-];
+/* ---------- Self-contained helpers ---------- */
+const LS = (k, v) => {
+  try{
+    if(v === undefined) return JSON.parse(localStorage.getItem(k));
+    localStorage.setItem(k, JSON.stringify(v));
+  }catch(e){ return null; }
+};
 
-function isOverloadError(msg){
-  const s = String(msg || "").toLowerCase();
-  return /high demand|overloaded|unavailable|503|429|resource exhausted|temporar|try again later|quota/i.test(s);
+const esc = s => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+const mdLite = s => esc(s)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+  .replace(/\*(.+?)\*/g, "<i>$1</i>")
+  .replace(/`(.+?)`/g, "<code>$1</code>");
+
+function addMsg(role, text){
+  const log = document.getElementById("log");
+  if(!log) return null;
+  const div = document.createElement("div");
+  div.className = "m " + (role === "u" ? "u" : "a");
+  if(role === "a") div.innerHTML = mdLite(text);
+  else div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
 }
 
-/* 3) रॉबस्ट gem() — रिट्राय + मॉडेल बदल */
-async function gemSafe(body, preferredModel){
-  if(!key) throw new Error("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
-  const models = [];
-  if(preferredModel) models.push(preferredModel);
-  for(const m of MODEL_CHAIN){ if(!models.includes(m)) models.push(m); }
+function autoResize(ta){
+  if(!ta) return;
+  ta.style.height = "auto";
+  ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
+}
 
-  let lastErr = null;
+/* ---------- Voice indicator ---------- */
+function setTalk(on){
+  document.querySelectorAll("#orb, .orb, .orb2").forEach(el => el.classList.toggle("talk", on));
+  const ind = document.getElementById("voiceInd");
+  if(ind) ind.textContent = on ? "🔊 बोलतोय..." : "🔊";
+}
 
-  for(let i = 0; i < models.length; i++){
-    const model = models[i];
-    for(let attempt = 0; attempt < 2; attempt++){
-      try{
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body)
-        });
-        const j = await res.json();
+/* ---------- Simple, reliable browser TTS ---------- */
+let speaking = false;
 
-        if(res.ok){
-          if(i > 0){
-            try{ MODEL = model; LS("model", model); window.MODEL = model; }catch(e){}
-          }
-          return j;
-        }
-
-        const msg = j.error?.message || ("HTTP " + res.status);
-        lastErr = new Error(msg);
-
-        if(isOverloadError(msg)){
-          break; // पुढच्या मॉडेलवर लगेच जा
-        }
-        throw lastErr;
-
-      }catch(err){
-        lastErr = err;
-        const msg = err.message || "";
-        if(isOverloadError(msg) || /fetch|network|failed/i.test(msg)){
-          // पुढच्या प्रयत्नाकडे / मॉडेलकडे
-        } else {
-          throw err;
-        }
-      }
-
-      await new Promise(r => setTimeout(r, 500 + attempt * 500));
-    }
+function simpleSpeak(text){
+  const clean = String(text || "").trim();
+  if(!clean){
+    console.log("[SAT-VOICE] empty text, skip");
+    return;
+  }
+  if(typeof speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance === "undefined"){
+    console.warn("[SAT-VOICE] speechSynthesis not available");
+    return;
   }
 
-  throw lastErr || new Error("सर्व मॉडेल्स अपडेट होऊ शकले नाहीत.");
+  console.log("[SAT-VOICE] speaking len:", clean.length);
+  try{ speechSynthesis.cancel(); }catch(e){}
+
+  // Chrome bug: calling speak immediately after cancel can be ignored.
+  setTimeout(() => {
+    try{
+      const chunks = [];
+      let cur = "";
+      const sentences = clean.split(/(?<=[.!?।])\s+/);
+      for(const s of sentences){
+        if((cur + " " + s).length > 180){
+          if(cur) chunks.push(cur);
+          cur = s;
+        } else {
+          cur = cur ? cur + " " + s : s;
+        }
+      }
+      if(cur) chunks.push(cur);
+      if(!chunks.length) chunks.push(clean);
+
+      const voices = speechSynthesis.getVoices() || [];
+      console.log("[SAT-VOICE] voices:", voices.length);
+      const voice = voices.find(v => (v.lang||"").toLowerCase().startsWith("mr"))
+                 || voices.find(v => (v.lang||"").toLowerCase().startsWith("hi"))
+                 || voices.find(v => /-in$/i.test(v.lang||""))
+                 || voices.find(v => /google/i.test(v.name||""))
+                 || voices[0] || null;
+      if(voice) console.log("[SAT-VOICE] using:", voice.name, voice.lang);
+      else console.warn("[SAT-VOICE] no voices available");
+
+      let idx = 0;
+      speaking = true;
+      setTalk(true);
+
+      function next(){
+        if(idx >= chunks.length){
+          speaking = false;
+          setTalk(false);
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(chunks[idx++]);
+        if(voice){ u.voice = voice; u.lang = voice.lang; }
+        else { u.lang = "hi-IN"; }
+        u.rate = 0.95;
+        u.pitch = 1.05;
+        u.volume = 1;
+
+        let done = false;
+        const finish = () => {
+          if(done) return;
+          done = true;
+          next();
+        };
+        u.onend = finish;
+        u.onerror = ev => {
+          console.warn("[SAT-VOICE] utter error:", ev.error);
+          finish();
+        };
+
+        // Watchdog
+        setTimeout(() => { if(!done){ finish(); } }, Math.max(4000, chunks[idx-1].length * 120 + 3000));
+
+        try{
+          if(speechSynthesis.paused) speechSynthesis.resume();
+          speechSynthesis.speak(u);
+        }catch(e){
+          console.warn("[SAT-VOICE] speak threw:", e);
+          finish();
+        }
+      }
+      next();
+    }catch(e){
+      console.warn("[SAT-VOICE] outer error:", e);
+      setTalk(false);
+    }
+  }, 120);
 }
 
-/* 4) sendMessage नवीन आवृत्ती (फॉलबॅक + व्हॉइस) */
+/* ---------- Voice unlock ---------- */
+let unlocked = false;
+function unlockVoice(){
+  if(unlocked) return;
+  unlocked = true;
+  console.log("[SAT-VOICE] unlocking");
+  try{
+    if(typeof speechSynthesis !== "undefined"){
+      const u = new SpeechSynthesisUtterance(" ");
+      u.volume = 0;
+      u.lang = "hi-IN";
+      speechSynthesis.speak(u);
+    }
+  }catch(e){}
+}
+["pointerdown","touchstart","click","keydown"].forEach(ev => {
+  document.addEventListener(ev, unlockVoice, { once: true, capture: true, passive: true });
+});
+
+/* ---------- Gemini with model fallback ---------- */
+async function callGem(contents, sysText){
+  const key = LS("key") || "";
+  if(!key) throw new Error("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
+
+  const chain = [
+    "gemini-2.0-flash",
+    "gemini-1.5-flash",
+    "gemini-1.5-flash-8b",
+    "gemini-2.5-flash",
+    "gemini-2.0-flash-lite"
+  ];
+  const savedModel = LS("model") || "gemini-2.0-flash";
+  const models = [savedModel, ...chain.filter(m => m !== savedModel)];
+
+  const body = {
+    systemInstruction: { parts: [{ text: sysText || "तू SATURDAY आहेस, प्रोफेशनल मराठी AI असिस्टंट. नेहमी मराठीत थेट, स्पष्ट उत्तर दे." }] },
+    contents
+  };
+
+  let lastErr = null;
+  for(const model of models){
+    try{
+      console.log("[SAT-GEM] trying:", model);
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const j = await res.json();
+      if(res.ok){
+        console.log("[SAT-GEM] success:", model);
+        LS("model", model);
+        window.MODEL = model;
+        return j;
+      }
+      const msg = j.error?.message || ("HTTP " + res.status);
+      console.warn("[SAT-GEM] failed:", model, msg);
+      lastErr = new Error(msg);
+      if(!/high demand|overloaded|unavailable|503|429|quota|try again/i.test(msg)){
+        throw lastErr;
+      }
+    }catch(e){
+      lastErr = e;
+      console.warn("[SAT-GEM] exception:", model, e.message);
+    }
+    await new Promise(r => setTimeout(r, 400));
+  }
+  throw lastErr || new Error("सर्व मॉडेल्स फेल झाले.");
+}
+
+/* ---------- sendMessageSafe ---------- */
+let busy = false;
+let lastSendTime = 0;
+
 async function sendMessageSafe(){
   if(busy) return;
+  const now = Date.now();
+  if(now - lastSendTime < 400) return;
+  lastSendTime = now;
+
   const ta = document.getElementById("in");
-  const text = ta.value.trim();
+  if(!ta) return;
+  const text = (ta.value || "").trim();
   if(!text) return;
 
   ta.value = "";
-  if(typeof autoResize === "function") autoResize(ta);
+  autoResize(ta);
   addMsg("u", text);
+
+  let hist = LS("hist") || [];
+  if(!Array.isArray(hist)) hist = [];
+  hist = hist.filter(m => m && m.text && String(m.text).trim());
   hist.push({ role: "user", text });
   LS("hist", hist);
-
-  if(!key){
-    addErr("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
-    return;
-  }
 
   busy = true;
   const loadDiv = addMsg("a", "… विचार करत आहे…");
 
   try{
     const contents = hist
-      .filter(m => m && typeof m.text === "string" && m.text.trim().length > 0)
+      .filter(m => m && m.text && String(m.text).trim())
       .slice(-16)
       .map(m => ({
         role: (m.role === "user" || m.role === "u") ? "user" : "model",
         parts: [{ text: String(m.text).trim() }]
       }));
 
-    if(!contents.length) throw new Error("पाठवण्यासाठी काही मजकूर नाही.");
+    if(!contents.length) throw new Error("पाठवण्यासाठी काही नाही.");
 
-    const body = {
-      systemInstruction: { parts: [{ text: SYS() }] },
-      contents
-    };
-    if(typeof FUNCS !== "undefined" && FUNCS.length){
-      body.tools = [{ functionDeclarations: FUNCS }];
-    }
+    const j = await callGem(contents);
+    const parts = j.candidates?.[0]?.content?.parts || [];
+    const reply = parts.map(p => p.text || "").join("").trim() || "मला उत्तर सापडलं नाही.";
 
-    let reply = "";
-    let loop = 0;
-
-    while(loop < 3){
-      loop++;
-      const j = await gemSafe(body, MODEL);
-      const cand = j.candidates?.[0];
-      const parts = cand?.content?.parts || [];
-
-      const fc = parts.find(p => p.functionCall);
-      if(fc){
-        const { name: fnName, args } = fc.functionCall;
-        let fnResult = { error: "unknown tool" };
-        if(typeof TOOLS !== "undefined" && TOOLS[fnName]){
-          try{ fnResult = await TOOLS[fnName](args || {}); }
-          catch(e){ fnResult = { error: e.message }; }
-        }
-        contents.push({ role: "model", parts: [{ functionCall: fc.functionCall }] });
-        contents.push({
-          role: "user",
-          parts: [{ functionResponse: { name: fnName, response: fnResult } }]
-        });
-        body.contents = contents;
-        continue;
-      }
-
-      reply = parts.map(p => p.text || "").join("").trim();
-      break;
-    }
-
-    if(!reply) reply = "मला उत्तर सापडलं नाही.";
     loadDiv.innerHTML = mdLite(reply);
     hist.push({ role: "model", text: reply });
     LS("hist", hist);
 
-    /* ✅ व्हॉइस नक्की चालू करा */
-    try{
-      voiceOn = true;
-      if(window.Spk && Spk.push) Spk.push(reply);
-      else if(window.SAT_SPEAK) window.SAT_SPEAK(reply);
-    }catch(e){}
+    // ✅ Always speak
+    simpleSpeak(reply);
 
   }catch(e){
     const msg = e.message || "त्रुटी";
     const friendly = /high demand|overloaded|unavailable|503|429|quota/i.test(msg)
-      ? "सध्या AI सर्व्हरवर जास्त लोड आहे. कृपया १० सेकंद थांबून पुन्हा प्रयत्न करा."
+      ? "सध्या AI सर्व्हरवर लोड आहे. पुन्हा प्रयत्न करा."
       : "त्रुटी: " + msg;
-
     loadDiv.innerHTML = `<span class="err">${esc(friendly)}</span>`;
-
-    /* ✅ एरर असली तरी आवाजात सांगा */
-    try{
-      voiceOn = true;
-      if(window.Spk && Spk.push) Spk.push(friendly);
-      else if(window.SAT_SPEAK) window.SAT_SPEAK(friendly);
-    }catch(x){}
-
+    simpleSpeak(friendly);
   }finally{
     busy = false;
   }
 }
 
-/* Override global functions */
-window.gem = gemSafe;
-window.sendMessage = sendMessageSafe;
-
-/* फॉर्म आणि Enter की नवीन फंक्शनकडे वळवा */
-try{
+/* ---------- Rebind events (capture phase) ---------- */
+function rebind(){
   const f = document.getElementById("f");
-  if(f){
-    f.addEventListener("submit", function(e){
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      sendMessageSafe();
-    }, true);
-  }
+  if(!f) return;
+
+  // Form submit (capture phase — old listener on bubble phase won't fire)
+  f.addEventListener("submit", function(e){
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    sendMessageSafe();
+  }, true);
+
   const ta = document.getElementById("in");
   if(ta){
     ta.addEventListener("keydown", function(e){
@@ -205,8 +295,79 @@ try{
         sendMessageSafe();
       }
     }, true);
+    ta.addEventListener("input", () => autoResize(ta));
   }
-}catch(e){}
 
-console.log("✅ SATURDAY Gemini fallback + voice fix loaded");
+  console.log("[SAT-FIX] events rebound");
+}
+
+/* ---------- Test button in settings ---------- */
+function addTestButton(){
+  const picker = document.querySelector(".voice-picker");
+  if(!picker || document.getElementById("satVoiceTestBtn")) return;
+
+  const btn = document.createElement("button");
+  btn.id = "satVoiceTestBtn";
+  btn.type = "button";
+  btn.textContent = "🔊 टेस्ट व्हॉइस (Test)";
+  btn.style.cssText = "width:100%;padding:12px;border-radius:10px;border:1px solid #8fc0ff;background:linear-gradient(135deg,#3b82f6,#1e40af);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 0;box-shadow:0 4px 14px rgba(59,130,246,0.4)";
+  btn.onclick = () => {
+    console.log("[SAT-VOICE] test clicked");
+    unlockVoice();
+    const voices = speechSynthesis.getVoices();
+    console.log("[SAT-VOICE] available voices:", voices.length);
+    voices.slice(0, 5).forEach(v => console.log(" -", v.name, v.lang));
+    simpleSpeak("नमस्कार! मी SATURDAY बोलत आहे. हा माझा आवाज आहे.");
+  };
+  picker.parentNode.insertBefore(btn, picker.nextSibling);
+  console.log("[SAT-FIX] test button added");
+}
+
+/* ---------- Voice indicator on header ---------- */
+function addVoiceIndicator(){
+  const header = document.querySelector("header");
+  if(!header || document.getElementById("voiceInd")) return;
+  const div = document.createElement("div");
+  div.id = "voiceInd";
+  div.style.cssText = "position:absolute;bottom:-10px;right:8px;font-size:10px;color:#4ad08a;background:#000c;padding:2px 6px;border-radius:8px;z-index:99;font-weight:700";
+  div.textContent = "🔊";
+  header.style.position = "relative";
+  header.appendChild(div);
+}
+
+/* ---------- Init ---------- */
+function init(){
+  console.log("[SAT-FIX] init");
+  rebind();
+  addVoiceIndicator();
+
+  // Poll for settings sheet (test button added when settings opens)
+  const poll = setInterval(() => {
+    addTestButton();
+    if(document.getElementById("satVoiceTestBtn")) clearInterval(poll);
+  }, 800);
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", init);
+} else {
+  init();
+}
+
+/* ---------- Global debug & manual voice ---------- */
+window.VOICE_TEST = function(text){
+  console.log("[SAT-VOICE] manual test");
+  console.log("speechSynthesis:", typeof speechSynthesis);
+  if(typeof speechSynthesis !== "undefined"){
+    const v = speechSynthesis.getVoices();
+    console.log("Total voices:", v.length);
+    v.forEach(x => console.log("  -", x.name, "[" + x.lang + "]", x.default ? "(default)" : ""));
+  }
+  simpleSpeak(text || "टेस्ट. एक, दोन, तीन.");
+};
+
+window.SAT_SAY = simpleSpeak;
+window.SAT_SEND = sendMessageSafe;
+
+console.log("[SAT-FIX] v3.4 ready. Try: VOICE_TEST('नमस्कार') in console.");
 })();
