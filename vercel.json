@@ -1,4 +1,4 @@
-l{
+{
   "functions": {
     "api/tts.js": {
       "runtime": "@vercel/node@3.2.0",
