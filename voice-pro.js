@@ -1,25 +1,22 @@
 /* ============================================================
-   SATURDAY — Voice Pro v5.0
-   Priority: Edge TTS (neural) → Browser TTS (best available)
+   SATURDAY — Voice Pro v6.0
+   PRIMARY: StreamElements TTS (free, professional neural)
+   FALLBACK: Browser speechSynthesis
    ============================================================ */
 (function(){
 "use strict";
-if(window.__SAT_VOICE_PRO_V5__) return;
-window.__SAT_VOICE_PRO_V5__ = true;
+if(window.__SAT_VOICE_V6__) return;
+window.__SAT_VOICE_V6__ = true;
 
-/* ---------- ⚠️ IMPORTANT: तुमचा Vercel URL इथे टाका ---------- */
-const VERCEL_TTS = "https://aivora-ai-smart.vercel.app/api/tts";
-const EDGE_TIMEOUT = 6000;
+const SE_URL = "https://api.streamelements.com/kappa/v2/speech";
+const SE_TIMEOUT = 8000;
 
-const PROFILE = {
-  dipali:  { edge:"mr-IN-AarohiNeural",  rate:0.88, pitch:1.02,
-    prefer:["Microsoft Swara Online","Microsoft Swara","Google हिन्दी","Google Hindi"] },
-  swathi:  { edge:"mr-IN-AarohiNeural",  rate:1.00, pitch:1.14,
-    prefer:["Google हिन्दी","Google Hindi"] },
-  karan:   { edge:"mr-IN-ManoharNeural", rate:0.90, pitch:0.94,
-    prefer:["Microsoft Ravi Online","Microsoft Ravi","Google हिन्दी"] },
-  chhava:  { edge:"mr-IN-ManoharNeural", rate:0.82, pitch:0.72,
-    prefer:["Microsoft Ravi Online","Microsoft Ravi","Google हिन्दी"] }
+/* ---------- Voice mapping ---------- */
+const VOICE_MAP = {
+  dipali:  { se: "Hindi Female", rate: 0.92, pitch: 1.00, prefer: ["Google हिन्दी"] },
+  swathi:  { se: "Hindi Female", rate: 1.05, pitch: 1.15, prefer: ["Google हिन्दी"] },
+  karan:   { se: "Hindi Male",   rate: 0.95, pitch: 0.95, prefer: ["Google हिन्दी"] },
+  chhava:  { se: "Hindi Male",   rate: 0.85, pitch: 0.75, prefer: ["Google हिन्दी"] }
 };
 
 function getStyle(){
@@ -28,13 +25,13 @@ function getStyle(){
     return localStorage.getItem("voice_style") || "dipali";
   }catch(e){ return "dipali"; }
 }
-function getProfile(){ return PROFILE[getStyle()] || PROFILE.dipali; }
+function getProfile(){ return VOICE_MAP[getStyle()] || VOICE_MAP.dipali; }
 
 function setTalk(on){
   document.querySelectorAll("#orb,.orb,.orb2").forEach(el => el.classList.toggle("talk", on));
 }
 
-/* ---------- Audio element ---------- */
+/* ---------- Audio ---------- */
 let audioEl = null;
 function getAudio(){
   if(audioEl && document.body.contains(audioEl)) return audioEl;
@@ -50,11 +47,12 @@ function getAudio(){
   return audioEl;
 }
 
-/* ---------- Unlock on first gesture ---------- */
+/* ---------- Unlock on tap ---------- */
 let unlocked = false;
 function unlock(){
   if(unlocked) return;
   unlocked = true;
+  console.log("[VOICE] unlocking audio");
   try{
     if(typeof speechSynthesis !== "undefined"){
       const u = new SpeechSynthesisUtterance(" ");
@@ -68,8 +66,8 @@ function unlock(){
     a.volume = 0.01;
     const p = a.play();
     if(p && p.then){
-      p.then(()=>{ try{ a.pause(); a.volume = 1; }catch(e){} })
-       .catch(()=>{ try{ a.volume = 1; }catch(e){} });
+      p.then(()=>{ try{a.pause();a.volume=1;}catch(e){} })
+       .catch(()=>{ try{a.volume=1;}catch(e){} });
     }
   }catch(e){}
 }
@@ -92,48 +90,48 @@ function cleanText(text){
     .trim();
 }
 
-/* ---------- Edge TTS ---------- */
-const blobCache = new Map();
-const CACHE_MAX = 15;
+/* ---------- StreamElements TTS (PROFESSIONAL) ---------- */
+const seCache = new Map();
+const SE_CACHE_MAX = 15;
 
-async function tryEdge(text){
+async function tryStreamElements(text){
   const profile = getProfile();
   const clean = cleanText(text);
   if(!clean) throw new Error("empty");
 
   const chunk = clean.slice(0, 480);
-  const cacheKey = chunk + "|" + profile.edge;
-  if(blobCache.has(cacheKey)){
-    console.log("[VOICE] Edge cache hit");
-    return blobCache.get(cacheKey);
+  const cacheKey = chunk + "|" + profile.se;
+  if(seCache.has(cacheKey)){
+    console.log("[VOICE] SE cache hit");
+    return seCache.get(cacheKey);
   }
 
-  const url = `${VERCEL_TTS}?text=${encodeURIComponent(chunk)}&voice=${encodeURIComponent(profile.edge)}`;
+  const url = `${SE_URL}?voice=${encodeURIComponent(profile.se)}&text=${encodeURIComponent(chunk)}`;
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), EDGE_TIMEOUT);
+  const timer = setTimeout(() => ctrl.abort(), SE_TIMEOUT);
 
   try{
-    console.log("[VOICE] Edge fetch...");
+    console.log("[VOICE] StreamElements:", profile.se);
     const res = await fetch(url, { signal: ctrl.signal, mode: "cors" });
     clearTimeout(timer);
-    if(!res.ok) throw new Error("HTTP " + res.status);
+    if(!res.ok) throw new Error("SE HTTP " + res.status);
     const buf = await res.arrayBuffer();
     if(buf.byteLength < 500) throw new Error("tiny audio: " + buf.byteLength);
 
-    console.log("[VOICE] ✅ Edge success, bytes:", buf.byteLength);
+    console.log("[VOICE] ✅ SE success, bytes:", buf.byteLength);
     const blob = new Blob([buf], { type: "audio/mpeg" });
     const objUrl = URL.createObjectURL(blob);
 
-    if(blobCache.size >= CACHE_MAX){
-      const firstKey = blobCache.keys().next().value;
-      URL.revokeObjectURL(blobCache.get(firstKey));
-      blobCache.delete(firstKey);
+    if(seCache.size >= SE_CACHE_MAX){
+      const firstKey = seCache.keys().next().value;
+      URL.revokeObjectURL(seCache.get(firstKey));
+      seCache.delete(firstKey);
     }
-    blobCache.set(cacheKey, objUrl);
+    seCache.set(cacheKey, objUrl);
     return objUrl;
   }catch(e){
     clearTimeout(timer);
-    console.warn("[VOICE] ❌ Edge failed:", e.message);
+    console.log("[VOICE] ❌ SE failed:", e.message);
     throw e;
   }
 }
@@ -142,6 +140,7 @@ function playUrl(url){
   return new Promise(resolve => {
     try{
       const a = getAudio();
+      const profile = getProfile();
       let done = false;
       const finish = () => {
         if(done) return;
@@ -152,11 +151,12 @@ function playUrl(url){
       a.onended = finish;
       a.onerror = finish;
       a.volume = 1;
+      a.playbackRate = profile.rate || 1;
       a.src = url;
       try{ a.currentTime = 0; }catch(e){}
       const p = a.play();
       if(p && p.catch) p.catch(()=>finish());
-      setTimeout(finish, 45000);
+      setTimeout(finish, 60000);
     }catch(e){ resolve(); }
   });
 }
@@ -181,70 +181,43 @@ function pickBrowserVoice(){
   refreshVoices();
   const voices = voicesCache || [];
   const profile = getProfile();
-
-  for(const name of profile.prefer){
-    const v = voices.find(x => (x.name||"").toLowerCase().includes(name.toLowerCase()));
+  for(const nm of profile.prefer){
+    const v = voices.find(x => (x.name||"").toLowerCase().includes(nm.toLowerCase()));
     if(v) return v;
   }
   let v = voices.find(x => (x.lang||"").toLowerCase().startsWith("mr"));
   if(v) return v;
   v = voices.find(x => (x.lang||"").toLowerCase().startsWith("hi"));
   if(v) return v;
-  v = voices.find(x => /-in$/i.test(x.lang||""));
-  if(v) return v;
-  v = voices.find(x => /microsoft|swara|ravi/i.test(x.name||""));
-  if(v) return v;
   return voices[0] || null;
-}
-
-function chunkText(text, maxLen){
-  const clean = cleanText(text);
-  if(!clean) return [];
-  if(clean.length <= maxLen) return [clean];
-  const parts = [];
-  const sentences = clean.split(/(?<=[.!?।])\s+/);
-  let cur = "";
-  for(const s of sentences){
-    if(!s) continue;
-    if((cur + " " + s).trim().length <= maxLen){
-      cur = cur ? cur + " " + s : s;
-    } else {
-      if(cur) parts.push(cur);
-      cur = s;
-    }
-  }
-  if(cur) parts.push(cur);
-  return parts.length ? parts : [clean];
 }
 
 function browserSpeak(text){
   return new Promise(async resolve => {
     if(typeof speechSynthesis === "undefined") return resolve();
     const profile = getProfile();
-    const chunks = chunkText(text, 180);
-    if(!chunks.length) return resolve();
-    refreshVoices();
+    const clean = cleanText(text).slice(0, 400);
+    if(!clean) return resolve();
+    const chunks = clean.match(/.{1,180}[.!?।]?\s*/g) || [clean];
     const voice = pickBrowserVoice();
     console.log("[VOICE] Browser fallback, voice:", voice ? voice.name : "none");
     try{ speechSynthesis.cancel(); }catch(e){}
     await new Promise(r => setTimeout(r, 80));
-
     let idx = 0;
     function next(){
       if(idx >= chunks.length) return resolve();
-      const chunk = chunks[idx++];
+      const chunk = chunks[idx++].trim();
+      if(!chunk) return next();
       const u = new SpeechSynthesisUtterance(chunk);
       if(voice){ u.voice = voice; u.lang = voice.lang || "hi-IN"; }
       else u.lang = "hi-IN";
-      u.rate = profile.rate;
-      u.pitch = profile.pitch;
+      u.rate = profile.rate || 1;
+      u.pitch = profile.pitch || 1;
       u.volume = 1;
-
       let done = false;
       const finish = () => { if(done) return; done = true; next(); };
       u.onend = finish; u.onerror = finish;
       setTimeout(() => { if(!done){ try{speechSynthesis.cancel();}catch(e){} finish(); } }, Math.max(4000, chunk.length*120 + 3000));
-
       try{
         if(speechSynthesis.paused) speechSynthesis.resume();
         speechSynthesis.speak(u);
@@ -254,7 +227,7 @@ function browserSpeak(text){
   });
 }
 
-/* ---------- Main speak ---------- */
+/* ---------- Main Speak ---------- */
 let speakingNow = false;
 window.SAT_SPEAK = async function(text){
   const clean = String(text || "").trim();
@@ -263,15 +236,19 @@ window.SAT_SPEAK = async function(text){
   speakingNow = true;
   setTalk(true);
   unlock();
+  console.log("[VOICE] speaking:", clean.slice(0, 60) + "...");
 
-  let usedEdge = false;
+  let usedSE = false;
   try{
-    const url = await tryEdge(clean);
+    const url = await tryStreamElements(clean);
     await playUrl(url);
-    usedEdge = true;
-  }catch(e){ /* fallback */ }
+    usedSE = true;
+    console.log("[VOICE] ✅ StreamElements played");
+  }catch(e){
+    console.log("[VOICE] SE failed, using browser");
+  }
 
-  if(!usedEdge){
+  if(!usedSE){
     try{ await browserSpeak(clean); }catch(e){}
   }
   setTalk(false);
@@ -310,42 +287,21 @@ function hookSpk(){
 }
 hookSpk();
 
-/* ---------- Test button ---------- */
-function injectTestBtn(){
-  if(document.getElementById("satVoiceTest")) return;
-  const picker = document.querySelector(".voice-picker");
-  if(!picker) return;
-
-  const btn = document.createElement("button");
-  btn.id = "satVoiceTest";
-  btn.type = "button";
-  btn.textContent = "🎙️ प्रोफेशनल व्हॉइस टेस्ट (Edge Neural)";
-  btn.style.cssText = "width:100%;padding:12px;border-radius:10px;border:0;background:linear-gradient(135deg,#3b82f6,#1e40af);color:#fff;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 0;box-shadow:0 4px 14px rgba(59,130,246,.4)";
-  btn.onclick = async () => {
-    unlock();
-    console.log("[VOICE] Testing Edge TTS...");
-    await window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल न्यूरल आवाज आहे. तुमचा राईट हँड पार्टनर.");
-  };
-  picker.parentNode.insertBefore(btn, picker.nextSibling);
-}
-setInterval(injectTestBtn, 800);
-
+/* ---------- Debug ---------- */
 window.VOICE_DEBUG = async function(){
   console.log("=== VOICE DEBUG ===");
   console.log("Style:", getStyle());
   console.log("Profile:", getProfile());
-  console.log("Vercel TTS URL:", VERCEL_TTS);
-  console.log("Testing Edge...");
   try{
-    const url = await tryEdge("नमस्कार टेस्ट");
-    console.log("✅ Edge works!");
+    const url = await tryStreamElements("नमस्कार टेस्ट");
+    console.log("✅ StreamElements works!");
     await playUrl(url);
   }catch(e){
-    console.log("❌ Edge failed:", e.message);
+    console.log("❌ SE failed:", e.message);
     console.log("Trying browser...");
     await browserSpeak("नमस्कार टेस्ट");
   }
 };
 
-console.log("[VOICE-PRO] v5.0 loaded");
+console.log("[VOICE-PRO v6.0] StreamElements TTS ready");
 })();
