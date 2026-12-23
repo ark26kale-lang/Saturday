@@ -1,6 +1,6 @@
 /* ============================================================
-   SATURDAY — 8 Premium Themes v4.0
-   Noir · Empire · Verdant · Solar · Crimson · Amethyst · Arctic · Obsidian
+   SATURDAY — 8 Premium Themes v5.0
+   FIXED: data-theme on <html> (works before body exists)
    ============================================================ */
 (function(){
 "use strict";
@@ -89,10 +89,10 @@ const THEMES = [
     swatch:"radial-gradient(circle at 30% 25%,#ffffff,#888888 55%,#0a0a0a)" }
 ];
 
-/* ---------- CSS builder ---------- */
+/* ---------- Build CSS ---------- */
 function buildCSS(){
   return THEMES.map(t => `
-body[data-theme="${t.id}"]{
+html[data-theme="${t.id}"]{
   --bg:${t.bg}; --bg2:${t.bg2}; --card:${t.card}; --card-hi:${t.cardHi}; --card-lo:${t.cardLo};
   --accent:${t.accent}; --accent2:${t.accent2}; --accent-dark:${t.accentDark};
   --accent-glow:${t.glow};
@@ -103,81 +103,90 @@ body[data-theme="${t.id}"]{
   --card-grad:linear-gradient(160deg,${t.cardHi} 0%,${t.card} 45%,${t.cardLo} 100%);
   --btn-grad:linear-gradient(180deg,${t.accent2} 0%,${t.accent} 45%,${t.accentDark} 100%);
 }
-body[data-theme]{
+`).join("\n") + `
+html[data-theme]{
   background:
     radial-gradient(900px 520px at 85% -8%, var(--accent-glow), transparent),
     radial-gradient(700px 420px at -10% 105%, var(--accent-glow), transparent),
     var(--bg) !important;
   color: var(--txt);
 }
-body[data-theme] header{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(16px)!important;box-shadow:0 8px 30px #000a!important;border-bottom:0!important}
-body[data-theme] header::after{background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent),transparent)!important}
-body[data-theme] h1{background:var(--h1-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 10px var(--accent-glow))!important}
-body[data-theme] .sub{color:var(--mut)!important}
-body[data-theme] .orb,body[data-theme] .orb2{background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--accent2) 22%,var(--accent) 45%,var(--accent-dark) 70%,var(--bg) 100%)!important;box-shadow:0 0 24px var(--accent-glow),0 0 48px var(--accent-glow),inset 0 0 20px rgba(255,255,255,.35)!important}
-body[data-theme] .ib,body[data-theme] .chips button,body[data-theme] .row button,body[data-theme] .att{background:var(--card-grad)!important;border:1px solid var(--hi-c)!important;color:var(--txt)!important;box-shadow:inset 0 1px 0 var(--hi-c),0 4px 14px var(--sh-c1)!important}
-body[data-theme] .mic,body[data-theme] .go,body[data-theme] .row .pri,body[data-theme] .fs button{background:var(--btn-grad)!important;color:#fff!important;border:0!important;box-shadow:0 6px 20px var(--sh-c2),0 0 24px var(--accent-glow),inset 0 2px 0 rgba(255,255,255,.28)!important}
-body[data-theme] .card,body[data-theme] .tl,body[data-theme] .pc,body[data-theme] .a{background:var(--card-grad)!important;border:1px solid var(--hi-c)!important;box-shadow:0 8px 26px var(--sh-c2),inset 0 1px 0 var(--hi-c)!important}
-body[data-theme] .a{border-left:3px solid var(--accent)!important}
-body[data-theme] .a b{color:var(--accent2)!important}
-body[data-theme] .u{background:var(--btn-grad)!important;color:#fff!important;box-shadow:0 6px 18px var(--accent-glow)!important}
-body[data-theme] form{background:rgba(0,0,0,.88)!important;border-top:1px solid var(--hi-c)!important;box-shadow:0 -8px 28px var(--sh-c2)!important}
-body[data-theme] textarea,body[data-theme] .sheet input,body[data-theme] .sheet textarea,body[data-theme] .fs input{background:var(--bg)!important;border:1px solid var(--dark-c)!important;color:var(--txt)!important;box-shadow:inset 0 2px 6px var(--sh-c1)!important}
-body[data-theme] textarea:focus,body[data-theme] .sheet input:focus{border-color:var(--accent)!important;box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)!important;outline:0}
-body[data-theme] nav{background:rgba(0,0,0,.92)!important;border-top:1px solid var(--hi-c)!important;box-shadow:0 -8px 28px var(--sh-c2)!important}
-body[data-theme] nav button{color:var(--mut)!important}
-body[data-theme] nav button.on{color:var(--accent2)!important;text-shadow:0 0 10px var(--accent-glow)!important}
-body[data-theme] .sheet{background:var(--card-grad)!important;border-top:2px solid var(--accent)!important;box-shadow:0 -12px 40px var(--sh-c2)!important}
-body[data-theme] .sheet h2{color:var(--accent2)!important}
-body[data-theme] .sheet label{color:var(--mut)!important}
-body[data-theme] .wave i{background:linear-gradient(180deg,var(--accent2),var(--accent))!important}
-body[data-theme] .stat{color:var(--accent2)!important;text-shadow:0 0 10px var(--accent-glow)!important}
-body[data-theme] .card b,body[data-theme] .pc b,body[data-theme] .tl b{color:var(--accent2)!important}
-body[data-theme] .card em{background:var(--accent)!important;color:#fff!important;border:0!important;font-weight:700}
-body[data-theme] .hello b{background:var(--h1-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-body[data-theme] #stars{opacity:.5;filter:saturate(.9)}
-body[data-theme] .ci{filter:drop-shadow(0 0 6px var(--accent-glow))!important;color:var(--accent2)!important}
-`).join("\n");
-}
+body{background:transparent!important}
+[data-theme] header{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(16px)!important;box-shadow:0 8px 30px #000a!important;border-bottom:0!important}
+[data-theme] header::after{background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent),transparent)!important}
+[data-theme] h1{background:var(--h1-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 10px var(--accent-glow))!important}
+[data-theme] .sub{color:var(--mut)!important}
+[data-theme] .orb,[data-theme] .orb2{background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--accent2) 22%,var(--accent) 45%,var(--accent-dark) 70%,var(--bg) 100%)!important;box-shadow:0 0 24px var(--accent-glow),0 0 48px var(--accent-glow),inset 0 0 20px rgba(255,255,255,.35)!important}
+[data-theme] .ib,[data-theme] .chips button,[data-theme] .row button,[data-theme] .att{background:var(--card-grad)!important;border:1px solid var(--hi-c)!important;color:var(--txt)!important;box-shadow:inset 0 1px 0 var(--hi-c),0 4px 14px var(--sh-c1)!important}
+[data-theme] .mic,[data-theme] .go,[data-theme] .row .pri,[data-theme] .fs button{background:var(--btn-grad)!important;color:#fff!important;border:0!important;box-shadow:0 6px 20px var(--sh-c2),0 0 24px var(--accent-glow),inset 0 2px 0 rgba(255,255,255,.28)!important}
+[data-theme] .card,[data-theme] .tl,[data-theme] .pc,[data-theme] .a{background:var(--card-grad)!important;border:1px solid var(--hi-c)!important;box-shadow:0 8px 26px var(--sh-c2),inset 0 1px 0 var(--hi-c)!important}
+[data-theme] .a{border-left:3px solid var(--accent)!important}
+[data-theme] .a b{color:var(--accent2)!important}
+[data-theme] .u{background:var(--btn-grad)!important;color:#fff!important;box-shadow:0 6px 18px var(--accent-glow)!important}
+[data-theme] form{background:rgba(0,0,0,.88)!important;border-top:1px solid var(--hi-c)!important;box-shadow:0 -8px 28px var(--sh-c2)!important}
+[data-theme] textarea,[data-theme] .sheet input,[data-theme] .sheet textarea,[data-theme] .fs input{background:var(--bg)!important;border:1px solid var(--dark-c)!important;color:var(--txt)!important;box-shadow:inset 0 2px 6px var(--sh-c1)!important}
+[data-theme] textarea:focus,[data-theme] .sheet input:focus{border-color:var(--accent)!important;box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)!important;outline:0}
+[data-theme] nav{background:rgba(0,0,0,.92)!important;border-top:1px solid var(--hi-c)!important;box-shadow:0 -8px 28px var(--sh-c2)!important}
+[data-theme] nav button{color:var(--mut)!important}
+[data-theme] nav button.on{color:var(--accent2)!important;text-shadow:0 0 10px var(--accent-glow)!important}
+[data-theme] .sheet{background:var(--card-grad)!important;border-top:2px solid var(--accent)!important;box-shadow:0 -12px 40px var(--sh-c2)!important}
+[data-theme] .sheet h2{color:var(--accent2)!important}
+[data-theme] .sheet label{color:var(--mut)!important}
+[data-theme] .wave i{background:linear-gradient(180deg,var(--accent2),var(--accent))!important}
+[data-theme] .stat{color:var(--accent2)!important;text-shadow:0 0 10px var(--accent-glow)!important}
+[data-theme] .card b,[data-theme] .pc b,[data-theme] .tl b{color:var(--accent2)!important}
+[data-theme] .card em{background:var(--accent)!important;color:#fff!important;border:0!important;font-weight:700}
+[data-theme] .hello b{background:var(--h1-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+[data-theme] #stars{opacity:.5;filter:saturate(.9)}
+[data-theme] .ci{color:var(--accent2)!important;filter:drop-shadow(0 0 6px var(--accent-glow))!important}
 
-/* ---------- Picker CSS (4x2 grid for 8 themes) ---------- */
-const PICKER_CSS = `
 .theme-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
-.th-btn{position:relative;height:60px;border-radius:14px;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;box-shadow:inset 0 2px 4px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.55);transition:transform .12s,box-shadow .15s}
+.th-btn{position:relative;height:62px;border-radius:14px;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;box-shadow:inset 0 2px 4px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.55);transition:transform .12s,box-shadow .15s}
 .th-btn:active{transform:translateY(2px) scale(.96)}
 .th-btn.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3),inset 0 2px 4px rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.7)}
 .th-btn::after{content:attr(data-label);position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000;letter-spacing:.06em}
 .th-btn::before{content:attr(data-desc);position:absolute;top:4px;left:0;right:0;text-align:center;font-size:7.5px;font-weight:600;color:rgba(255,255,255,.75);text-shadow:0 1px 2px #000;letter-spacing:.04em}
 `;
+}
 
-/* ---------- Inject CSS ---------- */
+/* ---------- Inject CSS immediately ---------- */
 const styleEl = document.createElement("style");
-styleEl.textContent = buildCSS() + PICKER_CSS;
+styleEl.textContent = buildCSS();
 document.head.appendChild(styleEl);
 
-/* ---------- API ---------- */
-const STORAGE_KEY = "sat_theme";
+/* ---------- Theme API ---------- */
+const KEY = "sat_theme";
+
 function applyTheme(id){
-  document.body.dataset.theme = id;
-  try{ localStorage.setItem(STORAGE_KEY, id); }catch(e){}
+  if(!id) id = "noir";
+  document.documentElement.setAttribute("data-theme", id);
+  try{ localStorage.setItem(KEY, id); }catch(e){}
   document.querySelectorAll(".th-btn").forEach(b => b.classList.toggle("on", b.dataset.th === id));
+  console.log("[THEME] applied:", id);
 }
+
 window.SAT_THEME = {
-  get(){ try{ return localStorage.getItem(STORAGE_KEY) || "noir"; } catch(e){ return "noir"; } },
+  get(){ try{ return localStorage.getItem(KEY) || "noir"; } catch(e){ return "noir"; } },
   set: applyTheme,
   list: THEMES.map(t => ({ id:t.id, label:t.label, desc:t.desc })),
   cycle(){
     const cur = this.get();
     const idx = THEMES.findIndex(t => t.id === cur);
-    return applyTheme(THEMES[(idx + 1) % THEMES.length].id);
+    const next = THEMES[(idx + 1) % THEMES.length].id;
+    applyTheme(next);
+    return next;
   }
 };
 
-/* ---------- Picker injection ---------- */
+/* ---------- Apply immediately (works even before body exists) ---------- */
+applyTheme(window.SAT_THEME.get());
+
+/* ---------- Inject picker into settings ---------- */
 function injectPicker(){
   const sheet = document.querySelector("#set .sheet");
   if(!sheet) return setTimeout(injectPicker, 300);
   if(sheet.querySelector(".theme-picker")) return;
+
   const h2 = sheet.querySelector("h2");
   const wrap = document.createElement("div");
   wrap.innerHTML = `
@@ -199,7 +208,11 @@ document.addEventListener("click", e => {
   if(btn && btn.dataset.th) applyTheme(btn.dataset.th);
 }, { passive: true });
 
-applyTheme(window.SAT_THEME.get());
-if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", injectPicker);
-else injectPicker();
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", injectPicker);
+} else {
+  injectPicker();
+}
+
+console.log("[THEME-PRO] v5.0 loaded, 8 themes ready");
 })();
