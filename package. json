@@ -1,6 +1,7 @@
 {
   "name": "saturday-tts-server",
-  "version": "1.0.0",
+  "version": "2.0.0",
+  "type": "module",
   "dependencies": {
     "edge-tts-universal": "^1.4.0"
   }
