@@ -3,222 +3,471 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071633">
+<meta name="theme-color" content="#05060f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SATURDAY">
-<title>SATURDAY</title>
+<title>SATURDAY — तुमचा राईट हँड पार्टनर</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-maskable-192.png">
 <link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+<script src="theme-pro.js"></script>
+<script src="voice-engine.js"></script>
 <style>
-:root{--bg:#071633;--bg2:#0d2250;--card:#11295c;--blue:#2f7bff;--sky:#6fb1ff;--org:#ff8a1f;--txt:#eef4ff;--mut:#9bb0d6}
+:root{
+  --bg:#05060f; --bg2:#0a1020;
+  --card:#0e1628; --card-hi:#1a2742; --card-lo:#060a18;
+  --accent:#3b82f6; --accent2:#8fc0ff; --accent-dark:#1e40af;
+  --accent-glow:rgba(59,130,246,.28);
+  --txt:#eef4ff; --mut:#7a8fc0;
+  --blue:#8fc0ff; --sky:#8fc0ff; --org:#3b82f6; --gold:#f6d58a;
+  --hi-c:rgba(143,192,255,.28); --dark-c:rgba(0,4,12,.65);
+  --sh-c1:rgba(0,4,12,.75); --sh-c2:rgba(0,4,12,.92);
+  --h1-grad:linear-gradient(90deg,#8fc0ff,#3b82f6 45%,#eef4ff);
+  --card-grad:linear-gradient(160deg,var(--card-hi) 0%,var(--card) 45%,var(--card-lo) 100%);
+  --btn-grad:linear-gradient(180deg,var(--accent2) 0%,var(--accent) 45%,var(--accent-dark) 100%);
+  --sh-1:0 1px 2px var(--sh-c1);
+  --sh-2:0 3px 10px var(--sh-c1);
+  --sh-3:0 8px 22px var(--sh-c2);
+  --sh-4:0 14px 40px var(--sh-c2);
+  --inset-hi:inset 0 1px 0 var(--hi-c);
+  --inset-duo:inset 0 1px 0 var(--hi-c),inset 0 -1px 0 var(--dark-c);
+}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{background:var(--bg);color:var(--txt);font-family:"Noto Sans Devanagari","Mukta",system-ui,sans-serif;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
-header{display:flex;align-items:center;gap:12px;padding:12px 16px;background:linear-gradient(135deg,var(--bg2),var(--bg));border-bottom:2px solid var(--org)}
-.orb{box-shadow:0 0 18px #2f7bff99;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd7a8,var(--org) 45%,var(--blue) 100%);flex:none}
-.orb.talk{animation:p 1s ease-in-out infinite}
-@keyframes p{50%{transform:scale(1.18);box-shadow:0 0 22px var(--org)}}
-h1{font-size:20px;letter-spacing:.14em;font-weight:800}
-.sub{font-size:12px;color:var(--mut)}
-header div.t{flex:1}
-.ib{background:var(--card);border:1px solid #2a4a8c;color:var(--txt);border-radius:12px;width:42px;height:42px;font-size:19px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none}
-.chips button{flex:none;background:var(--card);color:var(--txt);border:1px solid var(--blue);border-radius:20px;padding:8px 14px;font-size:14px;font-family:inherit}
-.chips button:active{background:var(--org);border-color:var(--org);color:#1a0d00}
-#log{flex:1;overflow-y:auto;padding:8px 14px;display:flex;flex-direction:column;gap:10px}
-.m{max-width:92%;padding:11px 14px;border-radius:16px;line-height:1.6;font-size:15.5px;white-space:pre-wrap;word-wrap:break-word}
-.u{align-self:flex-end;background:var(--blue);border-bottom-right-radius:4px}
-.a{align-self:flex-start;background:var(--card);border-left:3px solid var(--org);border-bottom-left-radius:4px}
-.a b{color:#ffb866}
-.a .sp{display:inline-block;margin-top:8px;background:none;border:1px solid var(--org);color:var(--org);border-radius:10px;padding:4px 10px;font-size:13px;font-family:inherit}
-.err{color:#ff9d9d}
-form{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:var(--bg2);border-top:1px solid #2a4a8c;align-items:flex-end}
-textarea{flex:1;background:var(--bg);color:var(--txt);border:1px solid #2a4a8c;border-radius:14px;padding:11px 14px;font-size:16px;font-family:inherit;resize:none;max-height:120px;min-height:44px}
-.mic{background:var(--org);color:#1a0d00;border:0;border-radius:50%;width:48px;height:48px;font-size:22px;flex:none}
-.mic.on{background:#ff4d4d;animation:p 1s infinite}
-.go{background:var(--blue);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex:none}
-#set{position:fixed;inset:0;background:rgba(3,8,22,.88);display:none;align-items:flex-end;z-index:9}
-#set.open{display:flex}
-.sheet{background:var(--bg2);width:100%;border-radius:20px 20px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));border-top:3px solid var(--org);max-height:88%;overflow-y:auto}
-.sheet h2{font-size:18px;margin-bottom:10px}
-.sheet label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px}
-.sheet input[type=password],.sheet input[type=text]{width:100%;background:var(--bg);color:var(--txt);border:1px solid #2a4a8c;border-radius:12px;padding:12px;font-size:16px}
-.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.row button{flex:1;min-width:120px;padding:12px;border-radius:12px;border:1px solid var(--blue);background:var(--card);color:var(--txt);font-family:inherit;font-size:14px}
-.row .pri{background:var(--org);border-color:var(--org);color:#1a0d00;font-weight:700}
-#memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
-.ib.on{background:var(--org);border-color:var(--org)}.sheet textarea{width:100%;min-height:70px;font-size:15px}.hud{position:relative;height:50px;overflow:hidden;flex:none;perspective:160px}.grid{position:absolute;left:-60%;right:-60%;bottom:0;height:160%;background:linear-gradient(var(--blue) 1px,transparent 1px) 0 0/100% 14px,linear-gradient(90deg,var(--blue) 1px,transparent 1px) 0 0/30px 100%;transform:rotateX(64deg);transform-origin:bottom;opacity:.4;animation:g 2s linear infinite}@keyframes g{to{background-position:0 14px,0 0}}.stat{position:relative;text-align:center;font:12px/50px ui-monospace,monospace;color:var(--sky);letter-spacing:.18em;text-shadow:0 0 8px var(--blue)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-body{background:radial-gradient(900px 520px at 85% -8%,#1f4bb866,transparent),radial-gradient(700px 420px at -10% 105%,#ff8a1f26,transparent),#050f26;font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif}
-header{background:rgba(9,24,58,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:0;position:relative;box-shadow:0 8px 30px #00000066}
-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--blue),var(--org),transparent)}
-h1{font-family:"Orbitron","Mukta",sans-serif;font-size:19px;letter-spacing:.2em;background:linear-gradient(90deg,#9cc6ff,#ff9d3d);-webkit-background-clip:text;background-clip:text;color:transparent}
-.orb{background:radial-gradient(circle at 35% 30%,#fff2dd,var(--org) 42%,#1d5fe0 100%);box-shadow:0 0 22px #ff8a1f88,0 0 40px #2f7bff55,inset 0 0 10px #ffffff66;animation:spin 6s linear infinite}
-@keyframes spin{to{filter:hue-rotate(25deg)}}
-.ib{background:rgba(17,41,92,.7);border:1px solid #3a63b8;box-shadow:0 2px 10px #0006}
-.chips{scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips button{background:linear-gradient(180deg,#143071cc,#0c1f4acc);border:1px solid #3a73e6;box-shadow:0 2px 12px #2f7bff33;font-weight:600;letter-spacing:.2px}
-.chips button:active{transform:scale(.96);box-shadow:0 0 16px var(--org)}
-#log{padding:10px 14px;scroll-behavior:smooth}
-.m{animation:in .35s ease both;box-shadow:0 6px 22px #00000055}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.u{background:linear-gradient(135deg,#3b86ff,#1f55d6)}
-.a{background:linear-gradient(160deg,rgba(24,52,112,.85),rgba(12,30,70,.85));border:1px solid #2c4f9a;border-left:3px solid var(--org)}
-form{background:rgba(9,24,58,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #2f4f94}
-textarea,.sheet input[type=text],.sheet input[type=password]{background:#061534;border:1px solid #35599f}
-textarea:focus,.sheet input:focus{outline:0;border-color:var(--org);box-shadow:0 0 0 3px #ff8a1f33}
-.mic{background:linear-gradient(135deg,#ffb04d,#ff7a00);box-shadow:0 0 0 4px #ff8a1f33,0 6px 18px #ff8a1f66}
-.go{background:linear-gradient(135deg,#4f95ff,#1f55d6);box-shadow:0 6px 18px #2f7bff66}
-.sheet{background:linear-gradient(180deg,#0f2756,#091a3d);border-top:3px solid var(--org)}
-.row .pri{background:linear-gradient(135deg,#ffb04d,#ff7a00)}
-:root{--bg:#03060f;--bg2:#070e20;--card:#0a1430;--blue:#4f95ff;--sky:#9cc6ff;--org:#f2b45a;--gold:#f6d58a;--mut:#9fb2d8}
-body{background:radial-gradient(800px 500px at 50% -10%,#16307a55,transparent),radial-gradient(600px 400px at 100% 100%,#f2b45a1c,transparent),#03060f}
+body{
+  background:var(--bg);color:var(--txt);
+  font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+  display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top,0px);
+  overflow:hidden;
+}
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
-header,.hud,#dash,#tools,.chips,#log,form,nav{position:relative;z-index:1}
-h1{font-family:"Cinzel Decorative","Cinzel","Mukta",serif;font-size:24px;letter-spacing:.05em;background:linear-gradient(90deg,#8fc0ff,#f6d58a 55%,#ffb04d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #f2b45a66)}
-header{background:rgba(4,9,24,.8);box-shadow:0 8px 30px #000a}
-header::after{background:linear-gradient(90deg,transparent,#4f95ff,#f6d58a,#4f95ff,transparent)}
-.orb{background:radial-gradient(circle,#fff 0 12%,#9cc6ff 30%,#2a63e0 62%,#0a1a4a 100%);box-shadow:0 0 20px #4f95ffaa,0 0 38px #f2b45a66;animation:none}
-.ib{border-color:#f2b45a66;background:rgba(10,20,48,.8)}
-.chips button{border-color:#f2b45a88;background:linear-gradient(180deg,#0e1c42cc,#060d22cc);box-shadow:0 2px 12px #4f95ff33}
-.a{border:1px solid #f2b45a44;border-left:3px solid var(--org);background:linear-gradient(160deg,rgba(14,28,66,.88),rgba(5,10,26,.9))}
-.u{background:linear-gradient(135deg,#4f95ff,#2457d6)}
-form{padding-bottom:10px!important;border-top:1px solid #f2b45a55;background:rgba(4,9,24,.85)}
-.mic{background:linear-gradient(135deg,#f6d58a,#e0a040);box-shadow:0 0 0 4px #f2b45a33,0 6px 18px #f2b45a66}
-.row .pri{background:linear-gradient(135deg,#f6d58a,#e0a040)}
-.sheet{background:linear-gradient(180deg,#0b1736,#050c22)}
-#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:12px 14px 18px}
+header,.hud,#dash,#tools,#prof,.chips,#log,#ap,form,nav{position:relative;z-index:1}
+
+header{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 16px;
+  background:rgba(5,6,15,.78);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:0;position:relative;
+  box-shadow:0 8px 30px #000a;
+}
+header::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent),transparent);
+}
+.orb{
+  width:46px;height:46px;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--accent2) 22%,var(--accent) 45%,var(--accent-dark) 70%,var(--bg) 100%);
+  box-shadow:0 0 24px var(--accent-glow),0 0 48px var(--accent-glow),inset 0 0 20px rgba(255,255,255,.35);
+}
+.orb.talk{animation:p 1s ease-in-out infinite}
+@keyframes p{50%{transform:scale(1.16);box-shadow:0 0 28px var(--accent)}}
+header .t{flex:1;min-width:0}
+h1{
+  font-family:"Cinzel Decorative","Cinzel",serif;
+  font-size:22px;letter-spacing:.06em;font-weight:900;
+  background:var(--h1-grad);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px var(--accent-glow));
+}
+.sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{
+  background:var(--card-grad);border:1px solid var(--hi-c);color:var(--txt);
+  border-radius:12px;width:42px;height:42px;font-size:19px;cursor:pointer;
+  box-shadow:var(--inset-hi),0 4px 12px var(--sh-c1);
+  transition:transform .12s,box-shadow .12s;flex:none;
+}
+.ib:active{transform:translateY(2px) scale(.96)}
+.ib.on{background:var(--btn-grad);color:#fff;border-color:transparent}
+
+.hud{position:relative;height:44px;overflow:hidden;flex:none;perspective:160px}
+.grid{
+  position:absolute;left:-60%;right:-60%;bottom:0;height:160%;
+  background:linear-gradient(var(--accent) 1px,transparent 1px) 0 0/100% 14px,
+             linear-gradient(90deg,var(--accent) 1px,transparent 1px) 0 0/30px 100%;
+  transform:rotateX(64deg);transform-origin:bottom;opacity:.22;
+  animation:g 2s linear infinite;
+}
+@keyframes g{to{background-position:0 14px,0 0}}
+.stat{
+  position:relative;text-align:center;font:12px/44px ui-monospace,monospace;
+  color:var(--accent2);letter-spacing:.18em;text-shadow:0 0 8px var(--accent-glow);
+}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+  flex:none;background:var(--card-grad);color:var(--txt);
+  border:1px solid var(--hi-c);border-radius:20px;padding:8px 14px;
+  font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer;
+  box-shadow:var(--inset-hi),0 2px 12px var(--sh-c1);
+  transition:transform .12s;
+}
+.chips button:active{transform:scale(.96)}
+
+#log{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+.m{
+  max-width:92%;padding:11px 14px;border-radius:16px;
+  line-height:1.6;font-size:15.5px;white-space:pre-wrap;word-wrap:break-word;
+  animation:in .3s ease both;box-shadow:0 6px 22px #00000055;
+}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.u{
+  align-self:flex-end;background:var(--btn-grad);color:#fff;
+  border-bottom-right-radius:4px;box-shadow:0 6px 18px var(--accent-glow);
+}
+.a{
+  align-self:flex-start;background:var(--card-grad);color:var(--txt);
+  border:1px solid var(--hi-c);border-left:3px solid var(--accent);
+  border-bottom-left-radius:4px;
+}
+.a b{color:var(--accent2)}
+.a .sp{
+  display:inline-block;margin-top:8px;background:none;
+  border:1px solid var(--accent);color:var(--accent2);
+  border-radius:10px;padding:4px 10px;font-size:13px;font-family:inherit;cursor:pointer;
+}
+.err{color:#ff8080}
+
+.ap{
+  position:relative;z-index:1;padding:6px 14px;font-size:13px;
+  color:var(--accent2);background:rgba(0,0,0,.9);min-height:0;
+}
+.ap:empty,body:not([data-v=chat]) .ap{display:none}
+.ap button{background:none;border:0;color:var(--accent2);font-size:15px;margin-left:6px;cursor:pointer}
+
+form{
+  display:flex;gap:8px;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(0,0,0,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--hi-c);align-items:flex-end;
+}
+textarea{
+  flex:1;background:var(--bg);color:var(--txt);
+  border:1px solid var(--dark-c);border-radius:14px;
+  padding:11px 14px;font-size:16px;font-family:inherit;
+  resize:none;max-height:120px;min-height:44px;
+  box-shadow:inset 0 2px 6px var(--sh-c1);
+}
+textarea:focus{outline:0;border-color:var(--accent);box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)}
+.mic,.go,.att{
+  border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex:none;cursor:pointer;
+}
+.mic{background:var(--btn-grad);color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
+.mic.on{background:#ff4d4d;animation:p 1s infinite}
+.go{background:var(--btn-grad);color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
+.att{background:var(--card-grad);color:var(--txt);border:1px solid var(--hi-c);box-shadow:var(--inset-hi)}
+
+nav{
+  display:flex;background:rgba(0,0,0,.92);
+  border-top:1px solid var(--hi-c);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
+  box-shadow:0 -8px 28px var(--sh-c2);z-index:2;
+}
+nav button{
+  flex:1;background:none;border:0;color:var(--mut);
+  font-family:inherit;font-size:11.5px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:6px 2px;cursor:pointer;transition:color .15s;
+}
+nav button .ic{width:22px;height:22px;stroke:currentColor;fill:none}
+nav button.on{color:var(--accent2);text-shadow:0 0 10px var(--accent-glow)}
+
+#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:14px 16px 24px}
 body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
-body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=chat]) form{display:none}
-.dh{margin:2px 2px 12px}.dh h2{font-family:Cinzel,Mukta,serif;font-size:19px;color:var(--gold)}.dh p{font-size:13px;color:var(--sky);margin-top:2px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{position:relative;text-align:left;color:#eef3ff;font-family:inherit;padding:14px 12px 12px;border-radius:16px;border:0;background:linear-gradient(160deg,rgba(14,28,66,.92),rgba(4,9,24,.94));box-shadow:0 0 0 1px #f2b45a88,0 0 20px #4f95ff33,inset 0 0 24px #4f95ff18;display:flex;flex-direction:column;gap:5px;min-height:140px}
-.card::before,.card::after{content:"✦";position:absolute;color:var(--gold);font-size:14px;text-shadow:0 0 8px #f6d58a}.card::before{top:-8px;left:-5px}.card::after{bottom:-8px;right:-5px}
-.card:active{transform:scale(.97)}
-.ci{font-size:23px}.card b{font-size:15.5px;color:#fff}.card span.d{font-size:12.5px;color:var(--mut);line-height:1.45}
-.card em{margin-top:auto;font-style:normal;font-size:12.5px;color:var(--gold);border:1px solid #f2b45a88;border-radius:10px;padding:6px 8px;text-align:center;background:#0b1a40}
-.bd{position:absolute;top:8px;right:8px;font-size:10px;background:var(--org);color:#1a1000;padding:1px 7px;border-radius:8px;font-weight:800}
-nav{display:flex;background:rgba(4,9,24,.92);border-top:1px solid #f2b45a66;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;background:none;border:0;color:var(--mut);font-family:inherit;font-size:11.5px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px}
-nav button i{font-style:normal;font-size:19px}nav button.on{color:var(--gold);text-shadow:0 0 10px #f2b45a88}
-.tl{display:block;text-decoration:none;color:#eef3ff;padding:11px 13px;margin-bottom:10px;border-radius:14px;background:linear-gradient(160deg,rgba(14,28,66,.9),rgba(4,9,24,.92));box-shadow:0 0 0 1px #f2b45a66}
-.tl b{color:var(--gold);font-size:15px}.tl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}.tl u{color:var(--sky);font-size:12px;word-break:break-all}
-.fs{display:flex;gap:8px;margin:6px 0 14px}.fs input{flex:1;background:#061534;color:#fff;border:1px solid #f2b45a77;border-radius:12px;padding:11px;font-size:15px;font-family:inherit}.fs button{background:linear-gradient(135deg,#f6d58a,#e0a040);border:0;border-radius:12px;padding:0 14px;font-weight:800;font-family:inherit;color:#1a1000}
-:root{--grad:linear-gradient(120deg,#FFB700,#FF8A00 32%,#00C6FF 66%,#0066FF 84%,#0A2AFF);--bg:#000;--bg2:#000;--card:#050608;--blue:#0066ff;--sky:#00c6ff;--org:#ffb700;--gold:#ffb700;--mut:#9fb8d6}
-body{background:#000}
-h1{background:linear-gradient(90deg,#FFB700,#FF8A00 46%,#00C6FF 56%,#0A2AFF);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px #0066ff66)}
-header,nav,form{background:rgba(0,0,0,.9)}
-header::after{background:var(--grad)}
-.orb{background:radial-gradient(circle at 35% 30%,#fff,#FFB700 38%,#0066FF 100%);box-shadow:0 0 18px #ff8a0088,0 0 30px #0066ffaa}
-.chips button{background:#050608;border:1px solid #00c6ff88}
-.mic,.go,.row .pri,.fs button{background:var(--grad);color:#fff;box-shadow:0 4px 16px #0066ff66}
-.mic:active,.go:active,.card:active{box-shadow:0 0 24px #00c6ff}
-.a,.pc,.tl{border:2px solid transparent;background:linear-gradient(#050608ee,#050608ee) padding-box,var(--grad) border-box;box-shadow:0 0 18px #0066ff44}
-.u{background:linear-gradient(135deg,#0066FF,#0A2AFF)}
-.sheet{background:#050608;border-top:2px solid #FFB700}
-.card{border:2px solid transparent!important;background:linear-gradient(#050608e6,#050608e6) padding-box,var(--grad) border-box!important;box-shadow:0 0 22px #0066ff55!important;min-height:0;gap:9px;align-items:center;text-align:center}
-.card em{background:var(--grad);color:#fff;border:0;font-weight:700;box-shadow:0 4px 14px #0066ff55;width:100%}
-.ic{width:26px;height:26px}.ib2{display:inline-flex;width:46px;height:46px;border-radius:14px;align-items:center;justify-content:center;background:#000;box-shadow:0 0 14px #0066ff66}
-nav{border-top:1px solid #ffb70055}nav button .ic{width:23px;height:23px}nav button:not(.on) .ic{opacity:.55}nav button.on{color:#fff}
+body:not([data-v=chat]) .chips,
+body:not([data-v=chat]) #log,
+body:not([data-v=chat]) form{display:none}
 body[data-v=dash] .hud,body[data-v=prof] .hud,body[data-v=tools] .hud{display:none}
 body[data-v=dash] header .t,body[data-v=dash] header .orb{display:none}
-body[data-v=dash] header{justify-content:flex-end;background:transparent;box-shadow:none;padding-bottom:0}body[data-v=dash] header::after{display:none}
-.top{text-align:center}.logo{width:min(88%,430px);height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 14px #0066ff77)}
-.hello{margin-top:4px;font-size:17px;color:#dcecff}.hello b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.orbwrap{display:flex;flex-direction:column;align-items:center;margin:20px 0 6px}
-.orb2{position:relative;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff 0 7%,#ffd36b 18%,#ff8a00 38%,#00c6ff 62%,#0a2aff 86%,#000 100%);box-shadow:0 0 30px #ff8a0088,0 0 64px #0066ffaa,inset 0 0 28px #ffffff55;animation:fl 4s ease-in-out infinite}
-.orb2::before{content:"";position:absolute;inset:-13px;border-radius:50%;border:2px dashed #00c6ffaa;animation:rt 14s linear infinite}
+body[data-v=dash] header{justify-content:flex-end;background:transparent;box-shadow:none;padding-bottom:0}
+body[data-v=dash] header::after{display:none}
+
+.top{text-align:center}
+.logo{width:min(88%,420px);height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 14px var(--accent-glow))}
+.hello{margin-top:8px;font-size:17px;color:var(--txt)}
+.hello b{
+  background:var(--h1-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.orbwrap{display:flex;flex-direction:column;align-items:center;margin:18px 0 8px}
+.orb2{
+  position:relative;width:148px;height:148px;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff 0 7%,var(--accent2) 18%,var(--accent) 38%,var(--accent-dark) 62%,var(--bg2) 86%,var(--bg) 100%);
+  box-shadow:0 0 30px var(--accent-glow),0 0 64px var(--accent-glow),inset 0 0 28px rgba(255,255,255,.35);
+  animation:fl 4s ease-in-out infinite;
+}
+.orb2::before{
+  content:"";position:absolute;inset:-13px;border-radius:50%;
+  border:2px dashed var(--accent2);opacity:.6;animation:rt 14s linear infinite;
+}
 .orb2.talk{animation:p 1s ease-in-out infinite}
-.wave{display:flex;gap:5px;align-items:center;height:36px;margin-top:18px}.wave i{width:5px;height:6px;border-radius:3px;background:linear-gradient(#FFB700,#0066FF);opacity:.65}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@keyframes rt{to{transform:rotate(360deg)}}
+.wave{display:flex;gap:5px;align-items:center;height:36px;margin-top:18px}
+.wave i{width:5px;height:6px;border-radius:3px;background:linear-gradient(180deg,var(--accent2),var(--accent));opacity:.65}
 .orb2.talk+.wave i{animation:wv .9s ease-in-out infinite;opacity:1}
-.wave i:nth-child(odd){animation-delay:-.4s}.wave i:nth-child(3n){animation-delay:-.2s}.wave i:nth-child(4n){animation-delay:-.65s}
-@keyframes wv{50%{height:32px}}@keyframes fl{50%{transform:translateY(-6px)}}@keyframes rt{to{transform:rotate(360deg)}}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
-.mini{min-height:82px;justify-content:center}.mini b{font-size:13px}
-.pc{padding:12px 14px;margin:12px 0;border-radius:16px}.pc b{color:#FFB700}.pc p{font-size:14px;margin-top:4px;color:#cfe0f5;line-height:1.6}
-.att{background:#050608;border:1px solid #00c6ff88;color:#fff;border-radius:50%;width:44px;height:44px;font-size:19px;flex:none}.ap{position:relative;z-index:1;padding:6px 14px;font-size:13px;color:#FFB700;background:rgba(0,0,0,.9)}.ap:empty,body:not([data-v=chat]) .ap{display:none}.ap button{background:none;border:0;color:#00C6FF;font-size:15px;margin-left:6px}
-#hs{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:flex-end;z-index:9}#hs.open{display:flex}
-.sheet input[type=number]{width:100%;background:#061534;color:var(--txt);border:1px solid #35599f;border-radius:12px;padding:12px;font-size:16px}
-#hlist{white-space:pre-wrap;font-size:12.5px;color:var(--mut);margin-top:12px;line-height:1.7}#hsum{color:#FFB700;font-size:13.5px;margin-bottom:4px}
-.g3{grid-template-columns:repeat(4,1fr);gap:8px}.mini b{font-size:11.5px}.mini{padding:10px 4px}
-#tw{position:fixed;inset:0;z-index:12;background:#000;display:none;flex-direction:column}#tw.open{display:flex}
-.twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid #ffb70055}.twb b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.twb button,.twb a{background:#050608;border:1px solid #00c6ff88;color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px}
-#twf{flex:1;border:0;width:100%;background:#fff}.twp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid #ffb70055}.twp textarea{width:100%}
+.wave i:nth-child(odd){animation-delay:-.4s}
+.wave i:nth-child(3n){animation-delay:-.2s}
+.wave i:nth-child(4n){animation-delay:-.65s}
+@keyframes wv{50%{height:32px}}
+
+.dh{margin:2px 2px 12px}
+.dh h2{font-family:"Cinzel","Mukta",serif;font-size:19px;color:var(--accent2)}
+.dh p{font-size:13px;color:var(--mut);margin-top:2px}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.g3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+.card{
+  position:relative;text-align:center;
+  color:var(--txt);font-family:inherit;
+  padding:14px 10px 12px;border-radius:16px;
+  border:1px solid var(--hi-c);
+  background:var(--card-grad);
+  box-shadow:var(--sh-3),var(--inset-duo);
+  display:flex;flex-direction:column;gap:8px;align-items:center;
+  cursor:pointer;transition:transform .12s;
+}
+.card:active{transform:scale(.97)}
+.card::before,.card::after{
+  content:"✦";position:absolute;color:var(--accent2);
+  font-size:13px;text-shadow:0 0 8px var(--accent-glow);
+}
+.card::before{top:-7px;left:-5px}
+.card::after{bottom:-7px;right:-5px}
+.ci{font-size:23px}
+.ib2{
+  display:inline-flex;width:46px;height:46px;border-radius:14px;
+  align-items:center;justify-content:center;
+  background:var(--bg);border:1px solid var(--hi-c);
+  box-shadow:0 0 14px var(--accent-glow);
+}
+.ic{width:26px;height:26px;stroke:var(--accent2);fill:none;stroke-width:1.8}
+.card b{font-size:14px;color:var(--txt)}
+.card span.d{font-size:12px;color:var(--mut);line-height:1.4}
+.card em{
+  margin-top:auto;font-style:normal;font-size:12.5px;
+  color:#fff;background:var(--btn-grad);
+  border-radius:10px;padding:6px 8px;text-align:center;
+  width:100%;font-weight:700;box-shadow:0 4px 14px var(--accent-glow);
+}
+.mini{min-height:82px;justify-content:center}
+.mini b{font-size:12px}
+
+.pc{
+  padding:12px 14px;margin:12px 0;border-radius:16px;
+  background:var(--card-grad);border:1px solid var(--hi-c);
+  box-shadow:var(--sh-3),var(--inset-duo);
+}
+.pc b{color:var(--accent2)}
+.pc p{font-size:14px;margin-top:4px;color:var(--txt);line-height:1.6}
+
+.tl{
+  display:block;text-decoration:none;color:var(--txt);
+  padding:11px 13px;margin-bottom:10px;border-radius:14px;
+  background:var(--card-grad);border:1px solid var(--hi-c);
+  box-shadow:var(--sh-2),var(--inset-hi);cursor:pointer;
+}
+.tl b{color:var(--accent2);font-size:15px}
+.tl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
+.tl u{color:var(--accent2);font-size:12px;word-break:break-all}
+
+.fs{display:flex;gap:8px;margin:6px 0 14px}
+.fs input{
+  flex:1;background:var(--bg);color:var(--txt);
+  border:1px solid var(--dark-c);border-radius:12px;
+  padding:11px;font-size:15px;font-family:inherit;
+}
+.fs button{
+  background:var(--btn-grad);border:0;border-radius:12px;
+  padding:0 16px;font-weight:800;font-family:inherit;color:#fff;cursor:pointer;
+}
+
+/* Settings Sheet */
+#set,#hs{
+  position:fixed;inset:0;background:rgba(0,0,0,.9);
+  display:none;align-items:flex-end;z-index:30;
+}
+#set.open,#hs.open{display:flex}
+.sheet{
+  background:var(--card-grad);width:100%;
+  border-radius:22px 22px 0 0;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
+  border-top:2px solid var(--accent);
+  box-shadow:0 -12px 40px var(--sh-c2);
+  max-height:90%;overflow-y:auto;
+}
+.sheet h2{font-size:18px;margin-bottom:12px;color:var(--accent2)}
+.sheet label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+.sheet input[type=password],.sheet input[type=text],.sheet input[type=number],.sheet textarea{
+  width:100%;background:var(--bg);color:var(--txt);
+  border:1px solid var(--dark-c);border-radius:12px;
+  padding:11px 13px;font-size:15px;font-family:inherit;
+  box-shadow:inset 0 2px 6px var(--sh-c1);
+}
+.sheet textarea{min-height:70px}
+.sheet input:focus,.sheet textarea:focus{
+  outline:0;border-color:var(--accent);
+  box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow);
+}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.row button{
+  flex:1;min-width:110px;padding:12px;border-radius:12px;
+  border:1px solid var(--hi-c);background:var(--card);
+  color:var(--txt);font-family:inherit;font-size:14px;cursor:pointer;
+  box-shadow:var(--inset-hi);
+}
+.row .pri{background:var(--btn-grad);border:0;color:#fff;font-weight:700}
+#memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
+
+/* In-App Browser */
+#tw{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
+#tw.open{display:flex}
+.twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--hi-c)}
+.twb b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.twb button,.twb a{
+  background:var(--card);border:1px solid var(--hi-c);color:#fff;
+  border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;cursor:pointer;
+}
+#twf{flex:1;border:0;width:100%;background:#fff}
+.twp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid var(--hi-c)}
+.twp textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--hi-c);border-radius:10px;padding:8px;font-family:inherit}
+
+/* Voice Picker Buttons */
+.voice-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.v-btn{
+  padding:10px;border-radius:10px;
+  background:var(--card);color:var(--txt);
+  border:1px solid var(--hi-c);font-family:inherit;font-size:13px;
+  cursor:pointer;transition:all .15s;
+}
+.v-btn.on{background:var(--btn-grad);color:#fff;border-color:transparent;font-weight:700}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
-<body data-v="dash">
+<body data-v="dash" data-theme="noir">
+
 <canvas id="stars"></canvas>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB700"/><stop offset=".42" stop-color="#FF8A00"/><stop offset=".7" stop-color="#00C6FF"/><stop offset="1" stop-color="#0A2AFF"/></linearGradient></defs></svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFB700"/>
+      <stop offset=".42" stop-color="#FF8A00"/>
+      <stop offset=".7" stop-color="#00C6FF"/>
+      <stop offset="1" stop-color="#0A2AFF"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <header>
   <div class="orb" id="orb"></div>
-  <div class="t"><h1>SATURDAY</h1><div class="sub">तुमचा राईट हँड पार्टनर</div></div>
+  <div class="t">
+    <h1>SATURDAY</h1>
+    <div class="sub" id="subline">तुमचा राईट हँड पार्टनर</div>
+  </div>
   <button class="ib" id="wb" aria-label="Hey Saturday">👂</button>
   <button class="ib" id="vb" aria-label="आवाज चालू/बंद">🔊</button>
   <button class="ib" id="sb" aria-label="सेटिंग्ज">⚙️</button>
 </header>
-<div class="hud"><div class="grid"></div><div class="stat" id="stat">SATURDAY // ONLINE</div></div>
+
+<div class="hud">
+  <div class="grid"></div>
+  <div class="stat" id="stat">SATURDAY // ONLINE</div>
+</div>
+
 <div id="dash"></div>
 <div id="tools"></div>
 <div id="prof"></div>
+
 <div class="chips" id="chips"></div>
 <div id="log"></div>
 <div id="ap" class="ap"></div>
+
 <form id="f">
   <button type="button" class="mic" id="mic" aria-label="बोला">🎤</button>
-  <button type="button" class="att" id="att" aria-label="फोटो/फाईल जोडा">📎</button><input type="file" id="fi" accept="image/*,.pdf,.txt,.csv,.md" hidden>
+  <button type="button" class="att" id="att" aria-label="फोटो/फाईल जोडा">📎</button>
+  <input type="file" id="fi" accept="image/*,.pdf,.txt,.csv,.md" hidden>
   <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
   <button class="go" aria-label="पाठवा">➤</button>
 </form>
+
 <nav id="tab"></nav>
+
+<!-- SETTINGS SHEET -->
 <div id="set">
   <div class="sheet">
-    <h2>सेटिंग्ज</h2>
+    <h2>⚙️ सेटिंग्ज</h2>
+
     <label for="key">Gemini API Key (फक्त तुमच्या फोनमध्ये साठवली जाते)</label>
     <input type="password" id="key" autocomplete="off" placeholder="AIza...">
+
     <label for="nm">तुमचं नाव</label>
     <input type="text" id="nm" placeholder="उदा. राहुल">
-    <label for="md">AI मॉडेल (जुनं बंद झालं तर इथे बदला)</label>
+
+    <label for="md">AI मॉडेल</label>
     <input type="text" id="md" autocomplete="off">
-    
-    <!-- ४ प्रोफेशनल आवाजांचे पर्याय -->
+
     <label>🗣️ आवाज निवडा (Voice Selection)</label>
-    <div class="voice-picker" style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px;">
-      <button type="button" class="v-btn" data-style="dipali" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👩 Dipali (Premium)</button>
-      <button type="button" class="v-btn" data-style="swathi" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👧 Swathi (Young)</button>
-      <button type="button" class="v-btn" data-style="karan" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">👨 Karan (Deep)</button>
-      <button type="button" class="v-btn" data-style="chhava" style="padding:10px; border-radius:10px; background:#11295c; color:#fff; border:1px solid #2f7bff; font-family:inherit;">🧔 Chhava (Bold)</button>
+    <div class="voice-picker">
+      <button type="button" class="v-btn" data-style="dipali">👩 Dipali (Premium)</button>
+      <button type="button" class="v-btn" data-style="swathi">👧 Swathi (Young)</button>
+      <button type="button" class="v-btn" data-style="karan">👨 Karan (Deep)</button>
+      <button type="button" class="v-btn" data-style="chhava">🧔 Chhava (Bold)</button>
     </div>
 
-    <label for="s_tts">आवाजाचं मॉडेल (TTS)</label><input type="text" id="s_tts" placeholder="gemini-2.5-flash-preview-tts">
-    <label for="s_style">आवाजाची शैली (रिकामं ठेवलं तर प्रीमियम मराठी मुलीचा आवाज)</label><textarea id="s_style" rows="3"></textarea>
-    <label for="s_img">फोटो जनरेशन URL (फ्री; {p}=वर्णन, {s}=seed)</label><input type="text" id="s_img" placeholder="https://image.pollinations.ai/prompt/{p}?width=1024&amp;height=1024&amp;nologo=true&amp;seed={s}">
-    <label for="s_city">शहर (हवामानासाठी)</label><input type="text" id="s_city" placeholder="Latur">
-    <label for="s_stocks">स्टॉक्स वॉचलिस्ट (स्वल्पविरामाने)</label><input type="text" id="s_stocks" placeholder="RELIANCE.NS, TCS.NS">
-    <label for="s_tasks">SATURDAY ची कामांची यादी (tasks)</label><textarea id="s_tasks" rows="3"></textarea>
-    <label for="s_cid">Google OAuth Client ID (Gmail, Calendar, YouTube साठी)</label><input type="text" id="s_cid" placeholder="xxxx.apps.googleusercontent.com">
-    <div class="row"><button id="gc" type="button">🔗 Google कनेक्ट करा</button></div><div class="sub" id="gst"></div>
-    <div class="row"><button id="ins" type="button" style="display:none">📲 अ‍ॅप इन्स्टॉल करा</button></div>
+    <label for="s_tts">आवाजाचं मॉडेल (TTS)</label>
+    <input type="text" id="s_tts" placeholder="gemini-2.5-flash-preview-tts">
 
-    <!-- 🧩 कस्टम स्किल्स -->
+    <label for="s_style">आवाजाची शैली</label>
+    <textarea id="s_style" rows="3"></textarea>
+
+    <label for="s_img">फोटो जनरेशन URL ({p}=वर्णन, {s}=seed)</label>
+    <input type="text" id="s_img" placeholder="https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}">
+
+    <label for="s_city">शहर (हवामानासाठी)</label>
+    <input type="text" id="s_city" placeholder="Latur">
+
+    <label for="s_stocks">स्टॉक्स वॉचलिस्ट</label>
+    <input type="text" id="s_stocks" placeholder="RELIANCE.NS, TCS.NS">
+
+    <label for="s_tasks">SATURDAY ची कामांची यादी</label>
+    <textarea id="s_tasks" rows="3"></textarea>
+
+    <label for="s_cid">Google OAuth Client ID</label>
+    <input type="text" id="s_cid" placeholder="xxxx.apps.googleusercontent.com">
+
+    <div class="row">
+      <button id="gc" type="button">🔗 Google कनेक्ट करा</button>
+    </div>
+    <div class="sub" id="gst"></div>
+
+    <div class="row">
+      <button id="ins" type="button" style="display:none">📲 अॅप इन्स्टॉल करा</button>
+    </div>
+
     <label>🧩 SATURDAY ची नवीन स्किल्स (Custom APIs)</label>
-    <div id="customSkillsList" style="margin-bottom:8px; font-size:12px; color:#9cc6ff;"></div>
-    <div class="row" style="margin-top:0;">
-      <input type="text" id="skillName" placeholder="स्किलचं नाव" style="flex:1; padding:10px; border-radius:10px; background:#061534; border:1px solid #35599f; color:#fff; font-size:14px;">
-      <input type="text" id="skillUrl" placeholder="API URL" style="flex:2; padding:10px; border-radius:10px; background:#061534; border:1px solid #35599f; color:#fff; font-size:14px;">
-      <button type="button" id="addSkillBtn" style="background:#25d366; border:0; color:#04230f; font-weight:bold; border-radius:10px; padding:0 15px;">➕</button>
+    <div id="customSkillsList" style="margin-bottom:8px;font-size:12px;color:var(--mut)"></div>
+    <div class="row" style="margin-top:0">
+      <input type="text" id="skillName" placeholder="स्किलचं नाव" style="flex:1;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--dark-c);color:var(--txt);font-size:14px">
+      <input type="text" id="skillUrl" placeholder="API URL" style="flex:2;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--dark-c);color:var(--txt);font-size:14px">
+      <button type="button" id="addSkillBtn" style="background:#25d366;border:0;color:#04230f;font-weight:bold;border-radius:10px;padding:0 15px;cursor:pointer">➕</button>
     </div>
 
-    <!-- 🔔 नोटिफिकेशन्स -->
-    <label>🔔 नोटिफिकेशन्स (रिमाइंडरसाठी)</label>
-    <div class="row"><button id="notifyBtn" type="button" style="background:#25d366;color:#04230f;border:0;">🔔 नोटिफिकेशन चालू करा</button></div>
-    
-    <label>SATURDAY ला आठवणी (लक्षात ठेव...)</label>
+    <label>🔔 नोटिफिकेशन्स</label>
+    <div class="row">
+      <button id="notifyBtn" type="button" style="background:#25d366;color:#04230f;border:0;font-weight:700">🔔 नोटिफिकेशन चालू करा</button>
+    </div>
+
+    <label>SATURDAY ला आठवणी</label>
     <div id="memv"></div>
+
     <div class="row">
       <button class="pri" id="save">सेव्ह करा</button>
       <button id="cm">आठवणी पुसा</button>
@@ -227,419 +476,994 @@ body[data-v=dash] header{justify-content:flex-end;background:transparent;box-sha
     </div>
   </div>
 </div>
-<div id="tw"><div class="twb"><button id="twx" type="button">✕</button><b id="twn"></b><button id="tws" type="button">⭐</button><a id="two" target="_blank" rel="noopener">↗</a></div><iframe id="twf" allow="clipboard-read; clipboard-write; microphone; camera" referrerpolicy="no-referrer"></iframe>
-<div class="twp"><div class="sub">काही साइट्स अ‍ॅपमध्ये उघडू देत नाहीत. रिकामं दिसलं तर ↗ दाबा.</div><textarea id="twt" rows="2" placeholder="टूलमधून कॉपी केलेला मजकूर इथे पेस्ट करा"></textarea><div class="row"><button id="twpaste" type="button">📥 पेस्ट</button><button class="pri" id="twgo" type="button">➤ SATURDAY ला पाठवा</button></div></div></div>
-<div id="hs"><div class="sheet"><h2>📒 आजचा हिशोब</h2><div id="hsum"></div>
-<label for="h_orders">आजच्या ऑर्डर्स</label><input type="number" inputmode="numeric" id="h_orders">
-<label for="h_cust">नवीन ग्राहक</label><input type="number" inputmode="numeric" id="h_cust">
-<label for="h_rev">आजची कमाई (₹)</label><input type="number" inputmode="numeric" id="h_rev">
-<label for="h_posts">आजच्या पोस्ट्स / रील्स</label><input type="number" inputmode="numeric" id="h_posts">
-<label for="h_note">नोंद (काय चाललं / काय अडलं)</label><input type="text" id="h_note">
-<label for="h_goal">आठवड्याचं ध्येय (₹)</label><input type="number" inputmode="numeric" id="h_goal">
-<div id="hlist"></div>
-<div class="row"><button class="pri" id="hsave" type="button">सेव्ह करा</button><button id="hrev" type="button">📊 आठवड्याचा रिव्ह्यू</button><button id="hclose" type="button">बंद</button></div></div></div>
+
+<!-- IN-APP BROWSER -->
+<div id="tw">
+  <div class="twb">
+    <button id="twx" type="button">✕</button>
+    <b id="twn"></b>
+    <button id="tws" type="button">⭐</button>
+    <a id="two" target="_blank" rel="noopener">↗</a>
+  </div>
+  <iframe id="twf" allow="clipboard-read; clipboard-write; microphone; camera" referrerpolicy="no-referrer"></iframe>
+  <div class="twp">
+    <div class="sub">काही साइट्स अॅपमध्ये उघडू देत नाहीत. रिकामं दिसलं तर ↗ दाबा.</div>
+    <textarea id="twt" rows="2" placeholder="टूलमधून कॉपी केलेला मजकूर इथे पेस्ट करा"></textarea>
+    <div class="row">
+      <button id="twpaste" type="button">📥 पेस्ट</button>
+      <button class="pri" id="twgo" type="button">➤ SATURDAY ला पाठवा</button>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY LEDGER SHEET -->
+<div id="hs">
+  <div class="sheet">
+    <h2>📒 आजचा हिशोब</h2>
+    <div id="hsum"></div>
+
+    <label for="h_orders">आजच्या ऑर्डर्स</label>
+    <input type="number" inputmode="numeric" id="h_orders">
+
+    <label for="h_cust">नवीन ग्राहक</label>
+    <input type="number" inputmode="numeric" id="h_cust">
+
+    <label for="h_rev">आजची कमाई (₹)</label>
+    <input type="number" inputmode="numeric" id="h_rev">
+
+    <label for="h_posts">आजच्या पोस्ट्स / रील्स</label>
+    <input type="number" inputmode="numeric" id="h_posts">
+
+    <label for="h_note">नोंद</label>
+    <input type="text" id="h_note">
+
+    <label for="h_goal">आठवड्याचं ध्येय (₹)</label>
+    <input type="number" inputmode="numeric" id="h_goal">
+
+    <div id="hlist"></div>
+
+    <div class="row">
+      <button class="pri" id="hsave" type="button">सेव्ह करा</button>
+      <button id="hrev" type="button">📊 आठवड्याचा रिव्ह्यू</button>
+      <button id="hclose" type="button">बंद</button>
+    </div>
+  </div>
+</div>
+
 <script>
-const $=s=>document.querySelector(s);
-const LS=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-let key=LS("key")||"",name=LS("nm")||"",mem=LS("mem")||[],hist=LS("hist")||[],voiceOn=LS("voice")!==false,busy=false;
-let MODEL=LS("model")||"gemini-3.5-flash-lite";
-const TOPICS=["सायकॉलॉजी","कम्युनिकेशन","मॅनिप्युलेशन (ओळखणं व स्वतःचा बचाव)","बिझनेस माइंडसेट","सेल्स","मार्केटिंग"];
-const SYS=()=>{
-  const d=new Date(),doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
-  let sys = `तू SATURDAY आहेस, ${name||"बॉस"} यांचा पर्सनल AI राईट-हँड पार्टनर. 
-तू एक अत्यंत प्रोफेशनल, शिस्तबद्ध आणि स्मार्ट असिस्टंट आहेस. बॉसच्या रुटीनचा तू स्वतः फॉलो-अप घेतोस. 
-नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको. जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. बॉस चुकत असेल तर सरळ सांग.
-उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव.
-तुझी कामं: (१) रोज ८ मिनिटांचा पुस्तक सारांश + १ कृती; आजचा विषय: ${TOPICS[doy%6]}. (२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक दे. बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा टार्गेट दे आणि रात्री प्रामाणिक फीडबॅक दे. (३) YouTube/Instagram साठी कंटेंट, स्क्रिप्ट, शूटिंग प्लॅन दे. (४) WhatsApp/Email मेसेजचं उत्तर लिहून दे. (५) अ‍ॅप बनवून दे.
-बॉसचा खरा हिशोब (शेवटचे ७ दिवस): ${ledgerTxt()}.
-बॉसची कामांची यादी (tasks): ${S.tasks||"अजून नाही"}. 
-तुझ्याकडे टूल्स आहेत: ईमेल, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स. गरज असेल तेव्हा वापर.
-आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.
-बॉसबद्दल आठवणी: ${mem.length?mem.join("; "):"अजून काही नाही"}.`;
-  
-  if (typeof customSkills !== 'undefined' && customSkills.length) {
-    sys += `\n\nतुझ्याकडे खालील कस्टम स्किल्स (APIs) उपलब्ध आहेत. जर बॉसने याबद्दल विचारलं, तर तू या API चा वापर करून उत्तर देऊ शकतोस:\n`;
+/* ============================================================
+   SATURDAY — Core Application v3.0
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const LS = (k, v) => {
+  try{
+    if(v === undefined) return JSON.parse(localStorage.getItem(k));
+    localStorage.setItem(k, JSON.stringify(v));
+  }catch(e){ return null; }
+};
+
+let key = LS("key") || "";
+let name = LS("nm") || "";
+let mem = LS("mem") || [];
+let hist = LS("hist") || [];
+let voiceOn = LS("voice") !== false;
+let busy = false;
+let MODEL = LS("model") || "gemini-2.5-flash";
+let customSkills = LS("custom_skills") || [];
+let installPrompt = null;
+
+/* ---------- State object used by voice/studio scripts ---------- */
+const S = {
+  voice: LS("voice_id") || "mr-IN-AarohiNeural",
+  voiceStyle: LS("voice_style") || "dipali",
+  tasks: LS("s_tasks") || "",
+  city: LS("s_city") || "Latur",
+  stocks: LS("s_stocks") || "",
+  imgUrl: LS("s_img") || "https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}",
+  ttsModel: LS("s_tts") || "gemini-2.5-flash-preview-tts",
+  ttsStyle: LS("s_style") || ""
+};
+window.S = S;
+window.MODEL = MODEL;
+
+/* ---------- Speech Engine (Spk) ---------- */
+let spkId = 0;
+let audioCtx = null;
+try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+
+const Spk = {
+  q: [],
+  generating: false,
+  run(){},
+  genNext(){},
+  push(text){
+    if(!voiceOn || !text) return;
+    this.q.push({ t: text, status: "edge" });
+    if(this.q.length === 1) this.run();
+  },
+  stop(){
+    spkId++;
+    this.q = [];
+    try{ speechSynthesis.cancel(); }catch(e){}
+    $$("#orb, .orb, .orb2").forEach(el => el.classList.remove("talk"));
+  }
+};
+window.Spk = Spk;
+
+async function gbuf(t){
+  return null;
+}
+window.gbuf = gbuf;
+
+/* ---------- Topics ---------- */
+const TOPICS = [
+  "सायकॉलॉजी",
+  "कम्युनिकेशन",
+  "मॅनिप्युलेशन (ओळखणं व स्वतःचा बचाव)",
+  "बिझनेस माइंडसेट",
+  "सेल्स",
+  "मार्केटिंग"
+];
+
+/* ---------- Ledger Helper ---------- */
+function getLedger(){ return LS("ledger") || []; }
+function ledgerTxt(){
+  const l = getLedger();
+  if(!l.length) return "अजून हिशोब नाही";
+  return l.slice(-7).map(e =>
+    `${e.date}: ऑर्डर ${e.orders||0}, ग्राहक ${e.cust||0}, कमाई ₹${e.rev||0}, पोस्ट ${e.posts||0}${e.note ? " ("+e.note+")" : ""}`
+  ).join("\n");
+}
+window.ledgerTxt = ledgerTxt;
+
+/* ---------- System Prompt ---------- */
+const SYS = () => {
+  const d = new Date();
+  const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+  const u = window.SATURDAY_USER || {};
+  const call = u.call || name || "बॉस";
+  const self = u.self || name || "";
+  const sign = u.sign || "";
+  const college = u.college || "";
+
+  let sys = `तू SATURDAY आहेस, ${call} यांचा पर्सनल AI राईट-हँड पार्टनर.
+युजरचं खरं नाव: ${self || "माहीत नाही"}. त्यांना "${call}" म्हणून हाक मार.
+त्यांचं कॉलेज: ${college || "माहीत नाही"}. त्यांचा signature: ${sign || "नाही"}.
+
+तू एक अत्यंत प्रोफेशनल, शिस्तबद्ध आणि स्मार्ट असिस्टंट आहेस.
+बॉसच्या रुटीनचा तू स्वतः फॉलो-अप घेतोस.
+नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको.
+जे खरं आहे तेच सांग; माहीत नसेल तर स्पष्ट सांग. बॉस चुकत असेल तर सरळ सांग.
+
+उत्तराची पद्धत नेहमी:
+पहिली ओळ = थेट उत्तर १ ओळीत.
+नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर).
+शेवटी "आजची कृती:" म्हणून १ कृती.
+उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव.
+
+तुझी कामं:
+(१) रोज ८ मिनिटांचा पुस्तक सारांश + १ कृती; आजचा विषय: ${TOPICS[doy % 6]}.
+(२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक दे.
+    बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा टार्गेट दे आणि रात्री प्रामाणिक फीडबॅक दे.
+(३) YouTube/Instagram साठी कंटेंट, स्क्रिप्ट, शूटिंग प्लॅन दे.
+(४) WhatsApp/Email मेसेजचं उत्तर लिहून दे.
+(५) अॅप बनवून दे.
+
+बॉसचा खरा हिशोब (शेवटचे ७ दिवस):
+${ledgerTxt()}
+
+बॉसची कामांची यादी (tasks): ${S.tasks || "अजून नाही"}.
+तुझ्याकडे टूल्स आहेत: ईमेल, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स.
+गरज असेल तेव्हा वापर.
+आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN", {dateStyle:"full", timeStyle:"short"})}.
+बॉसबद्दल आठवणी: ${mem.length ? mem.join("; ") : "अजून काही नाही"}.`;
+
+  if (customSkills.length) {
+    sys += `\n\nतुझ्याकडे खालील कस्टम स्किल्स (APIs) उपलब्ध आहेत:\n`;
     customSkills.forEach(s => { sys += `- ${s.name}: ${s.url}\n`; });
   }
   return sys;
 };
 
-// ✅ कस्टम स्किल्सचं लॉजिक
-let customSkills = LS("custom_skills") || [];
-function renderSkills() {
+/* ---------- Custom Skills ---------- */
+function renderSkills(){
   const el = document.getElementById("customSkillsList");
-  if (!el) return;
-  if (!customSkills.length) { el.innerHTML = "अजून कोणतीही स्किल ॲड केलेली नाही."; return; }
+  if(!el) return;
+  if(!customSkills.length){
+    el.innerHTML = "अजून कोणतीही स्किल ॲड केलेली नाही.";
+    return;
+  }
   el.innerHTML = customSkills.map((s, i) => `
-    <div style="display:flex; justify-content:space-between; align-items:center; background:#0a1430; padding:6px 10px; border-radius:8px; margin-top:4px; border:1px solid #2f7bff55;">
+    <div style="display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:6px 10px;border-radius:8px;margin-top:4px;border:1px solid var(--hi-c)">
       <span>🔹 <b>${s.name}</b></span>
-      <button onclick="removeSkill(${i})" style="background:none; border:0; color:#ff5757; font-size:16px;">✕</button>
+      <button onclick="removeSkill(${i})" style="background:none;border:0;color:#ff5757;font-size:16px;cursor:pointer">✕</button>
     </div>
   `).join("");
 }
-window.removeSkill = (index) => {
-  customSkills.splice(index, 1); LS("custom_skills", customSkills); renderSkills();
-};
-
-const CHIPS=[
-["🎬 रील बनवा","fill:माझ्यासाठी या विषयावर ३० सेकंदाची रील बनव: "],
-["📲 प्लॅन → कॅलेंडर","आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव आणि schedule_plan टूल वापरून तो माझ्या Google Calendar मध्ये टाक."],
-["🆓 फ्री टूल्स","go:tools"],
-["🖼️ फोटो बनव","fill:फोटो बनव: "],
-["☀️ ब्रीफिंग","माझी सकाळची ब्रीफिंग दे: हवामान, आजच्या मीटिंग्ज, ताजे ईमेल आणि माझे स्टॉक्स."],
-["📧 ईमेल","माझे ताजे ५ ईमेल वाचून सारांश दे आणि महत्त्वाच्यांची उत्तरं ड्राफ्ट कर."],
-["📅 मीटिंग्ज","आज माझ्या मीटिंग्ज कोणत्या आहेत?"],
-["📊 चॅनल स्टॅट्स","माझ्या YouTube चॅनलचे स्टॅट्स सांग आणि पुढे काय करू ते सांग."],
-["📈 स्टॉक्स","माझ्या वॉचलिस्टमधल्या स्टॉक्सचा भाव आणि आजचा बदल सांग."],
-["📚 आजचा सारांश","आजचा ८ मिनिटांचा पुस्तक सारांश दे."],
-["🗓️ आजचा प्लॅन","आजचा सकाळी ७ ते रात्री १० चा प्लॅन आणि १ करोड/आठवडा ध्येयासाठी आजचा टार्गेट दे."],
-["🌙 रात्रीचा फीडबॅक","रात्रीचा फीडबॅक घे. आधी आजचं काम किती झालं ते विचारण्यासाठी ३ छोटे प्रश्न विचार."],
-["🔥 बॉस माइंडसेट","आजची बॉस माइंडसेट शिकवण दे."],
-["🎬 YouTube","माझ्या YouTube चॅनलसाठी आज काय करू? कंटेंट आयडिया, स्क्रिप्ट आणि मोनेटायझेशन स्टेप दे."],
-["📸 Instagram","आजच्या Instagram रील/पोस्टसाठी शूटिंग प्लॅन दे: शॉट लिस्ट, कॅप्शन, हॅशटॅग."],
-["💬 रिप्लाय लिहि","fill:खालील मेसेजला (WhatsApp/Email/SMS) माझ्या वतीने उत्तर लिहून दे:\n"],
-["🛠️ अ‍ॅप बनव","fill:मला हे अ‍ॅप बनवून दे आणि डिप्लॉय कसं करायचं ते सांग: "],
-["⏰ अलार्म","मला उद्या सकाळी ७ वाजता अलार्म लावून दे."],
-["🎮 खेळूया","मला एक कोडे विचार किंवा गमतीशीर जोक सांग."],
-["🧠 शिकव मला","मला आज काहीतरी नवीन आणि छोटं शिकव."]
-];
-const clean=t=>t.replace(/\*\*/g,"").replace(/[#*_`]/g,"");
-const esc=t=>t.replace(/&/g,"&amp;").replace(/</g,"&lt;");
-function add(role,text,err){
-  const d=document.createElement("div");d.className="m "+(role=="user"?"u":"a");
-  if(role=="user")d.textContent=text;
-  else{d.innerHTML=esc(text).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[*-] /gm,"• ").replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9cc6ff;word-break:break-all">$1</a>');
-    if(err)d.classList.add("err");
-    else{const b=document.createElement("button");b.className="sp";b.textContent="🔊 ऐका";b.onclick=()=>speak(text,true);d.appendChild(b)}}
-  $("#log").appendChild(d);$("#log").scrollTop=1e9;return d;
-}
-function bell(){try{const c=new(window.AudioContext||window.webkitAudioContext)();[880,1320].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.value=f;o.connect(g);g.connect(c.destination);const t=c.currentTime+i*.18;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);o.start(t);o.stop(t+1)})}catch(e){}}
-async function send(text){
-  text=text.trim();if(!text&&att)text="हा/ही संलग्न फोटो/फाईल पाहून सांग त्यात काय आहे आणि मी काय करू.";if(!text||busy)return;
-  if(!key){add("model","आधी ⚙️ सेटिंग्जमध्ये Gemini API Key टाका, बॉस.",true);$("#set").classList.add("open");return}
-  const m=text.match(/^(लक्षात ठेव|लक्षात ठेवा|yaad rakhna)[\s:,]*(.+)/i);
-  if(m){mem.push(m[2]);LS("mem",mem.slice(-40))}
-  add("user",text+(att?"\n📎 "+att.name:""));hist.push({role:"user",parts:[{text:text+(att?" [संलग्न: "+att.name+"]":"")}]});const A=att;att=null;$("#ap").innerHTML="";
-  busy=true;Spk.reset();const w=add("model","SATURDAY विचार करतोय…");w.querySelector(".sp")?.remove();
-  try{
-    const contents=hist.slice(-20).slice();links=[];imgs=[];files=[];if(A)contents[contents.length-1]={role:"user",parts:[{text},{inlineData:{mimeType:A.mime,data:A.data}}]};let out="";
-    let acc="",sent=0;const W=w;
-    const feed=fin=>{
-      if(voiceOn){
-        if(acc.length > sent){ Spk.add(acc.slice(sent)); sent = acc.length; }
-        if(fin && acc.slice(sent).trim()){ Spk.add(acc.slice(sent).trim()); sent = acc.length; }
-      }
-    };
-    for(let i=0;i<6;i++){
-      const c=await gstream(MODEL,{system_instruction:{parts:[{text:SYS()}]},contents,tools:[{functionDeclarations:FUNCS}],generationConfig:{temperature:.8}},t=>{if(!acc)W.textContent="";acc+=t;W.innerHTML=fmt(acc);$("#log").scrollTop=1e9;feed()});
-      const calls=c.parts.filter(p=>p.functionCall);
-      if(!calls.length){out=acc||"उत्तर मिळालं नाही, पुन्हा विचारा.";break}
-      contents.push(c);const res=[];
-      for(const p of calls){let r;try{r=await TOOLS[p.functionCall.name](p.functionCall.args||{})}catch(e){r={error:String(e.message||e)}}
-        res.push({functionResponse:{name:p.functionCall.name,response:{result:r}}})}
-      contents.push({role:"user",parts:res});
-    }
-    feed(true);w.remove();const dv=add("model",out);
-    links.forEach(u=>{const a=document.createElement("a");a.href=u;a.target="_blank";a.rel="noopener";a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;padding:6px 12px;border-radius:10px;background:#25d366;color:#04230f;text-decoration:none;font-weight:700";a.textContent="💬 WhatsApp उघडा";dv.appendChild(a)});
-    imgs.forEach(u=>{const im=document.createElement("img");im.src=u;im.alt="जनरेट केलेला फोटो";im.style.cssText="display:block;max-width:100%;margin-top:10px;border-radius:14px;border:1px solid #2f7bff66";
-      im.onerror=()=>{if(!im.dataset.r){im.dataset.r=1;setTimeout(()=>{im.src=u+(u.includes("?")?"&":"?")+"r="+Date.now()},4000);return}const e=document.createElement("div");e.className="err";e.textContent="फोटो लोड झाला नाही.";im.replaceWith(e)};dv.appendChild(im);
-      const dl=document.createElement("a");dl.href=u;dl.target="_blank";dl.rel="noopener";dl.className="sp";dl.style.cssText="display:inline-block;margin-top:6px;text-decoration:none";dl.textContent="⬇️ फोटो उघडा";dv.appendChild(dl)});
-    files.forEach(f=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain;charset=utf-8"}));a.download=f.filename;a.className="sp";a.style.cssText="display:inline-block;margin:8px 8px 0 0;text-decoration:none";a.textContent="⬇️ "+f.filename;dv.appendChild(a)});
-    hist.push({role:"model",parts:[{text:out}]});LS("hist",hist.slice(-30));
-  }catch(e){
-    w.remove();
-    if(/quota|429|exhaust|rate/i.test(e.message)){try{const q=hist[hist.length-1].parts[0].text,r=await fetch("https://text.pollinations.ai/"+encodeURIComponent(SYS().slice(0,300)+"\n\nबॉस: "+q+"\nSATURDAY (मराठीत):")),o=(await r.text()).trim();if(r.ok&&o){add("model","(फ्री बॅकअप AI)\n"+o);hist.push({role:"model",parts:[{text:o}]});LS("hist",hist.slice(-30));busy=false;return}}catch(x){}}
-    hist.pop();add("model","काहीतरी अडलं: "+e.message,true);
-  }
-  busy=false;
-}
-$("#f").onsubmit=e=>{e.preventDefault();const v=$("#in").value;$("#in").value="";$("#in").style.height="auto";send(v)};
-$("#in").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,120)+"px"};
-CHIPS.forEach(([l,p])=>{const b=document.createElement("button");b.type="button";b.textContent=l;
-  b.onclick=()=>{if(p.startsWith("fill:")){$("#in").value=p.slice(5);$("#in").focus()}else if(p=="go:tools")go("tools");else send(p)};$("#chips").appendChild(b)});
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
-$("#mic").onclick=()=>{
-  if(!SR){add("model","या ब्राउझरमध्ये बोलून टाइप करणं चालत नाही.",true);return}
-  if(rec){rec.stop();return}
-  Spk.reset();rec=new SR();rec.lang="mr-IN";rec.interimResults=false;
-  rec.onstart=()=>$("#mic").classList.add("on");
-  rec.onresult=e=>send(e.results[0][0].transcript);
-  rec.onerror=e=>add("model","माइक चालला नाही ("+e.error+").",true);
-  rec.onend=()=>{$("#mic").classList.remove("on");rec=null;if(wakeOn)setTimeout(wakeLoop,1500)};rec.start();
-};
-$("#vb").textContent=voiceOn?"🔊":"🔇";
-$("#vb").onclick=()=>{voiceOn=!voiceOn;LS("voice",voiceOn);$("#vb").textContent=voiceOn?"🔊":"🔇";if(!voiceOn){speechSynthesis.cancel();Spk.reset()}};
-function showMem(){$("#memv").textContent=mem.length?mem.map((x,i)=>(i+1)+". "+x).join("\n"):"अजून काही नाही."}
-$("#sb").onclick=()=>{
-  $("#key").value=key;$("#nm").value=name;$("#md").value=MODEL;
-  F.forEach(k=>$("#s_"+k).value=S[k]||"");
-  document.querySelectorAll('.v-btn').forEach(b => {
-    b.style.background = (b.dataset.style === (S.voiceStyle || "dipali")) ? "#2f7bff" : "#11295c";
-  });
-  renderSkills(); gstat();showMem();$("#set").classList.add("open")
-};
-$("#close").onclick=()=>$("#set").classList.remove("open");
-$("#save").onclick=()=>{key=$("#key").value.trim();name=$("#nm").value.trim();LS("key",key);LS("nm",name);F.forEach(k=>S[k]=$("#s_"+k).value.trim());LS("S",S);MODEL=$("#md").value.trim()||"gemini-3.5-flash-lite";LS("model",MODEL);$("#set").classList.remove("open")};
-$("#cm").onclick=()=>{mem=[];LS("mem",[]);showMem()};
-$("#cc").onclick=()=>{hist=[];LS("hist",[]);$("#log").innerHTML="";$("#set").classList.remove("open");greet()};
-function greet(){add("model","नमस्कार बॉस. मी SATURDAY, तुमचा प्रोफेशनल राईट हँड पार्टनर.")}
-if(hist.length){hist.slice(-6).forEach(h=>{if(h.role=="user")add("user",h.parts[0].text);else{const d=add("model",h.parts[0].text)}})}else greet();
-if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=()=>{};
-
-let S=LS("S")||{},links=[],imgs=[],files=[],gtok=LS("gt"),wakeOn=false,wrec=null,audioCtx,cur;
-const F=["tts","style","img","city","stocks","tasks","cid"];
-async function gem(model,body){
-  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
-  const j=await r.json();if(!r.ok)throw new Error(j.error?.message||("त्रुटी "+r.status));return j;
-}
-let spkId=0;
-async function gbuf(t){
-  try{
-    if(!window.audioCtx) window.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if(window.audioCtx.state === "suspended") await window.audioCtx.resume();
-    const voice=S.voice||"mr-IN-AarohiNeural";
-    let ttsModel = (S.tts && S.tts.includes("tts")) ? S.tts : "gemini-2.5-flash-preview-tts";
-    const cfg={contents:[{parts:[{text:(S.style||"Speak in clear Marathi")+":\n\n"+t}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{languageCode:"mr-IN",voiceConfig:{prebuiltVoiceConfig:{voiceName:voice}}}}};
-    const j=await gem(ttsModel,cfg);
-    const inlineData = j.candidates?.[0]?.content?.parts?.find(p=>p.inlineData);
-    if(!inlineData) throw new Error("Audio data not found");
-    const b=atob(inlineData.inlineData.data), n=b.length>>1, buf=window.audioCtx.createBuffer(1,n,24000), ch=buf.getChannelData(0);
-    for(let i=0;i<n;i++){let v=b.charCodeAt(2*i)|(b.charCodeAt(2*i+1)<<8);if(v>32767)v-=65536;ch[i]=v/32768}
-    return buf;
-  }catch(e){ throw e; }
-}
-function splitChunks(t) {
-  const arr = []; const sentences = t.match(/[^।.!?\n]+[।.!?\n]?/g) || [t];
-  for (let s of sentences) { s = s.trim(); if (!s) continue; if (s.length > 150) { const parts = s.match(/[^,]+,?/g) || [s]; for (let p of parts) { p = p.trim(); if(p) arr.push(p); } } else { arr.push(s); } }
-  return arr;
-}
-const Spk = {
-  q: [], generating: false, currentSource: null, nextPlayTime: 0, warned: false,
-  reset() {
-    spkId++; this.q = []; this.generating = false; this.nextPlayTime = 0; this.warned = false;
-    if (this.currentSource) try { this.currentSource.stop(); } catch(e){}
-    if (cur) try { cur.stop(); } catch(e){}
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
-    $("#orb").classList.remove("talk"); $("#stat").textContent = wakeOn ? "SATURDAY // HEY SATURDAY म्हणा" : "SATURDAY // ONLINE";
-  },
-  async genNext() {
-    if (this.generating) return; const id = spkId;
-    const activeCount = this.q.filter(x => x.status === "ready" || x.status === "loading").length;
-    if (activeCount >= 2) return; const item = this.q.find(x => x.status === "pending");
-    if (!item) return; this.generating = true; item.status = "loading";
-    try { const buf = await gbuf(item.t); if (id !== spkId) return; item.buf = buf; item.status = "ready"; this.run(); } catch (e) { if (id !== spkId) return; item.status = "browser"; this.run(); }
-    if (id === spkId) { this.generating = false; this.genNext(); }
-  },
-  add(t, force) {
-    if (!voiceOn && !force) return; t = clean(t).trim(); if (t.length < 2) return;
-    if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
-    if (audioCtx.state === "suspended") { audioCtx.resume(); }
-    const parts = splitChunks(t); for (let p of parts) { this.q.push({ t: p, status: "pending", buf: null }); }
-    this.run(); this.genNext();
-  },
-  run() {
-    if (!audioCtx) return; const id = spkId;
-    const pump = () => {
-      if (id !== spkId) return; if (this.q.length === 0) { $("#orb").classList.remove("talk"); return; }
-      const item = this.q[0];
-      if (item.status === "ready") {
-        this.q.shift(); const src = audioCtx.createBufferSource();
-        src.buffer = item.buf; src.playbackRate.value = 1.1; src.connect(audioCtx.destination);
-        const now = audioCtx.currentTime; const startAt = Math.max(now + 0.05, this.nextPlayTime);
-        this.nextPlayTime = startAt + (item.buf.duration / 1.1); this.currentSource = src; $("#orb").classList.add("talk");
-        src.onended = () => { if (id === spkId) { if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk"); pump(); } };
-        this.genNext(); pump();
-      } else if (item.status === "browser") {
-        this.q.shift(); const utterance = new SpeechSynthesisUtterance(item.t); utterance.lang = 'mr-IN';
-        const style = (typeof S !== "undefined" && S.voiceStyle) ? S.voiceStyle : "dipali";
-        if (style === "dipali") { utterance.rate = 0.95; utterance.pitch = 1.1; } else if (style === "swathi") { utterance.rate = 1.05; utterance.pitch = 1.3; } else if (style === "karan") { utterance.rate = 0.9; utterance.pitch = 0.9; } else if (style === "chhava") { utterance.rate = 0.85; utterance.pitch = 0.7; }
-        const voices = speechSynthesis.getVoices(); const marathiVoice = voices.find(v => v.lang.includes('mr') || v.lang.includes('hi')); if (marathiVoice) utterance.voice = marathiVoice;
-        utterance.onstart = () => { $("#orb").classList.add("talk"); };
-        utterance.onended = () => { if (id === spkId) { if (this.q.length === 0 && !this.generating) $("#orb").classList.remove("talk"); pump(); } };
-        utterance.onerror = () => { pump(); }; speechSynthesis.speak(utterance); this.genNext();
-      } else if (item.status === "error") { this.q.shift(); pump(); } else { setTimeout(pump, 50); }
-    }; pump();
-  }
-};
-function speak(t,force){ if(!voiceOn&&!force)return; Spk.reset(); bell(); Spk.add(t, force); }
-
-async function gapi(u,o={}){
-  if(!gtok||gtok.exp<Date.now())throw new Error("Google कनेक्शन संपलं. ⚙️ मध्ये Google कनेक्ट करा दाबा.");
-  const r=await fetch(u,{...o,headers:{Authorization:"Bearer "+gtok.t,"Content-Type":"application/json"}});
-  const j=await r.json();if(!r.ok)throw new Error(j.error?.message||r.status);return j;
-}
-const b64u=s=>btoa(unescape(encodeURIComponent(s)));
-const TOOLS={
- async get_emails({count=5}){const l=await gapi("https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults="+Math.min(count,10)+"&labelIds=INBOX");return await Promise.all((l.messages||[]).map(async m=>{const d=await gapi("https://gmail.googleapis.com/gmail/v1/users/me/messages/"+m.id+"?format=metadata&metadataHeaders=Subject&metadataHeaders=From");const h=n=>(d.payload.headers.find(x=>x.name==n)||{}).value;return{from:h("From"),subject:h("Subject"),snippet:d.snippet}}))},
- async draft_email({to,subject,body}){const raw=b64u("To: "+to+"\r\nSubject: =?UTF-8?B?"+b64u(subject)+"?=\r\nContent-Type: text/plain; charset=UTF-8\r\n\r\n"+body).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");await gapi("https://gmail.googleapis.com/gmail/v1/users/me/drafts",{method:"POST",body:JSON.stringify({message:{raw}})});return"ड्राफ्ट Gmail मध्ये सेव्ह झाला (पाठवलेला नाही)"},
- async get_meetings({date}){const a=date?new Date(date):new Date();a.setHours(0,0,0,0);const b=new Date(a);b.setDate(b.getDate()+1);const j=await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&timeMin="+a.toISOString()+"&timeMax="+b.toISOString());return(j.items||[]).map(e=>({title:e.summary,start:e.start.dateTime||e.start.date,end:e.end&&e.end.dateTime}))},
- async add_meeting({title,start,minutes=60}){const s=new Date(start),e=new Date(+s+minutes*6e4);await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",body:JSON.stringify({summary:title,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}})});return"मीटिंग कॅलेंडरमध्ये जोडली"},
- async youtube_stats(){const j=await gapi("https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true");return(j.items||[]).map(c=>({name:c.snippet.title,...c.statistics}))},
- async whatsapp_link({phone="",message=""}){links.push("https://wa.me/"+String(phone).replace(/\D/g,"")+"?text="+encodeURIComponent(message));return"WhatsApp बटण तयार. बॉस दाबून पाठवतील."},
- async get_weather({city}){const g=await(await fetch("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(city||S.city||"Latur"))).json(),p=g.results&&g.results[0];if(!p)return"शहर सापडलं नाही";const w=await(await fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.latitude+"&longitude="+p.longitude+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1")).json();return{city:p.name,now:w.current,today:w.daily}},
- async free_resources({task}){const j=await gem(MODEL,{contents:[{parts:[{text:"List 6 currently free (fully free or with a free tier) tools or free AI alternatives for this task: "+task+". For each give name, what it does, free limits, and the official website URL."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
- async create_file({filename,content}){{const f={filename:String(filename||"saturday.txt").replace(/[^\w.\-]/g,"_"),content:String(content||"")};files.push(f);saveFile(f)}return"फाईल तयार, डाउनलोड बटण दाखवलं"},
- async schedule_plan({items=[]}){let n=0;const bad=[];for(const it of items.slice(0,20)){try{const s=new Date(it.start),e=new Date(+s+(it.minutes||45)*6e4);if(isNaN(s)||s<Date.now()){bad.push(it.title+" (वेळ गेली/चुकीची)");continue}await gapi("https://www.googleapis.com/calendar/v3/calendars/primary/events",{method:"POST",body:JSON.stringify({summary:"SATURDAY: "+it.title,start:{dateTime:s.toISOString()},end:{dateTime:e.toISOString()},reminders:{useDefault:false,overrides:[{method:"popup",minutes:10}]}})});n++}catch(x){bad.push(it.title+" ("+x.message+")")}}return{added:n,skipped_or_failed:bad}},
- async generate_image({prompt}){const t=S.img||"https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}";imgs.push(t.replace("{p}",encodeURIComponent(prompt)).replace("{s}",Math.floor(Math.random()*1e6)));return"फोटो तयार, चॅटमध्ये दिसेल"},
- async get_stock({ticker}){const j=await gem(MODEL,{contents:[{parts:[{text:"Latest price and today's percent change for stock "+ticker+". One short line with source and time."}]}],tools:[{google_search:{}}]});return(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||"").join("")},
- async generate_auto_video({title,scenes}) { if(window.autoGenerateVideo) { await window.autoGenerateVideo({title,scenes}); return "व्हिडिओ तयार झाला आहे!"; } return "Error: Video generator not loaded."; },
- async set_alarm({time,label}) { return "मी थेट फोनचा अलार्म सेट करू शकत नाही. पण तुम्ही तुमच्या फोनच्या घड्याळ ॲपमध्ये हा वेळ लावू शकता: " + time; },
- async call_contact({name}) { return "फोनमधून कॉल करण्यासाठी मला तुमच्या कॉन्टॅक्ट्सची परवानगी नाही."; },
- async play_game() { const jokes = ["जोक: शिक्षक: 'तुम्ही पाठ केला का?' विद्यार्थी: 'हो, पण मला विसरला!'"]; return "चला खेळूया! " + jokes[0]; },
- async teach_me({topic}) { const j=await gem(MODEL,{contents:[{parts:[{text:"Teach a 2-minute lesson on '"+topic+"' in Marathi."}]}]}); return j.candidates?.[0]?.content?.parts?.[0]?.text || "विषय सापडला नाही"; },
- async billionaire_step() { return "बिलियनर होण्यासाठी: आज एक नवीन कौशल्य शिका."; }
-};
-const Sx={type:"STRING"},Nx={type:"INTEGER"},O=(p,r)=>({type:"OBJECT",properties:p,required:r||[]});
-const FUNCS=[
-{name:"get_emails",description:"Read latest Gmail inbox emails",parameters:O({count:Nx})},
-{name:"draft_email",description:"Save an email as Gmail draft (never sends)",parameters:O({to:Sx,subject:Sx,body:Sx},["to","subject","body"])},
-{name:"get_meetings",description:"Google Calendar events for a date (YYYY-MM-DD), default today",parameters:O({date:Sx})},
-{name:"add_meeting",description:"Add Google Calendar event; start is ISO datetime",parameters:O({title:Sx,start:Sx,minutes:Nx},["title","start"])},
-{name:"youtube_stats",description:"Boss's YouTube channel statistics"},
-{name:"whatsapp_link",description:"Create wa.me link with prefilled message",parameters:O({phone:Sx,message:Sx},["message"])},
-{name:"get_weather",description:"Today's weather for a city",parameters:O({city:Sx})},
-{name:"free_resources",description:"Search the web for currently free tools or free AI alternatives for a task, with official links",parameters:O({task:Sx},["task"])},
-{name:"create_file",description:"Create a downloadable text-based file (txt, md, csv, html, json, js, py, ics) with full content",parameters:O({filename:Sx,content:Sx},["filename","content"])},
-{name:"schedule_plan",description:"Add the day plan to Google Calendar. start must be ISO 8601.",parameters:O({items:{type:"ARRAY",items:O({title:Sx,start:Sx,minutes:Nx},["title","start"])}},["items"])},
-{name:"generate_image",description:"Generate an image from a detailed English prompt; it appears in chat",parameters:O({prompt:Sx},["prompt"])},
-{name:"get_stock",description:"Stock price and day change for a ticker",parameters:O({ticker:Sx},["ticker"])},
-{name:"generate_auto_video",description:"Create a full video automatically.",parameters:O({title:Sx,scenes:{type:"ARRAY",items:O({text:Sx,imagePrompt:Sx,duration:Nx},["text","imagePrompt"])}},["title","scenes"])},
-{name:"set_alarm",description:"Set an alarm on the phone",parameters:O({time:Sx,label:Sx},["time"])},
-{name:"call_contact",description:"Call a contact by name",parameters:O({name:Sx},["name"])},
-{name:"play_game",description:"Play a quick text game or tell a joke to entertain boss"},
-{name:"teach_me",description:"Teach a quick 2-minute lesson on a topic",parameters:O({topic:Sx},["topic"])},
-{name:"billionaire_step",description:"Give one actionable step to move closer to the goal of becoming a billionaire"}
-];
-function gconnect(){
-  if(!S.cid){$("#gst").textContent="आधी Client ID टाकून सेव्ह करा";return}
-  if(!window.google||!google.accounts){$("#gst").textContent="Google स्क्रिप्ट लोड होतेय, १० सेकंदांनी पुन्हा दाबा";return}
-  google.accounts.oauth2.initTokenClient({client_id:S.cid,scope:"https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/youtube.readonly",
-   callback:r=>{if(r.access_token){gtok={t:r.access_token,exp:Date.now()+(r.expires_in-60)*1e3};LS("gt",gtok);gstat()}else $("#gst").textContent="❌ "+(r.error||"अयशस्वी")}}).requestAccessToken();
-}
-function gstat(){$("#gst").textContent=gtok&&gtok.exp>Date.now()?"✅ Google कनेक्ट आहे (सुमारे १ तास)":"Google कनेक्ट नाही"}
-$("#gc").onclick=gconnect;
-const gs=document.createElement("script");gs.src="https://accounts.google.com/gsi/client";gs.async=true;document.head.appendChild(gs);
-function wakeLoop(){
-  if(!wakeOn||rec||!SR)return;
-  wrec=new SR();wrec.lang="en-IN";wrec.continuous=true;wrec.interimResults=true;
-  wrec.onresult=e=>{const t=Array.from(e.results).slice(e.resultIndex).map(r=>r[0].transcript).join(" ").toLowerCase();
-    if(/saturday|सॅटर्डे|सॅटरडे|सॅटर्डे|शनिवार/.test(t)){wrec.onend=null;try{wrec.stop()}catch(x){}wrec=null;Spk.reset();bell();Spk.add("हो बॉस, बोला?",true);const t0=Date.now(),iv=setInterval(()=>{if((!Spk.busy&&!Spk.q.length)||Date.now()-t0>7000){clearInterval(iv);$("#mic").click()}},300)}};
-  wrec.onend=()=>setTimeout(wakeLoop,300);wrec.onerror=()=>{};
-  try{wrec.start()}catch(e){}
-}
-$("#wb").onclick=()=>{
-  if(!SR){add("model","या ब्राउझरमध्ये वेक वर्ड चालत नाही.",true);return}
-  wakeOn=!wakeOn;$("#wb").classList.toggle("on",wakeOn);$("#stat").textContent=wakeOn?"SATURDAY // HEY SATURDAY म्हणा":"SATURDAY // ONLINE";
-  if(wakeOn)wakeLoop();else if(wrec){wrec.onend=null;try{wrec.stop()}catch(e){}wrec=null}
-};
-gstat();
-let dp;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;$("#ins").style.display="block"});
-$("#ins").onclick=()=>{if(dp){dp.prompt();dp=null;$("#ins").style.display="none"}};
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
-function go(v){document.body.dataset.v=v;document.querySelectorAll("#tab button").forEach(b=>b.classList.toggle("on",b.dataset.v==v));if(v=="dash")hello();if(v=="prof")renderProf();if(v=="chat")setTimeout(()=>{$("#log").scrollTop=1e9},50)}
-const FREE=[["Google AI Studio","Gemini key, फ्री टियर","https://aistudio.google.com"],["NotebookLM","PDF/नोट्सवरून सारांश","https://notebooklm.google.com"],["Canva","थंबनेल, पोस्टर, रील डिझाईन","https://www.canva.com"],["VN Editor","मोबाईल/PC व्हिडिओ एडिटिंग","https://www.vlognow.me"],["DaVinci Resolve","प्रो व्हिडिओ एडिटर","https://www.blackmagicdesign.com/products/davinciresolve"],["Hugging Face Spaces","फ्री AI डेमो","https://huggingface.co/spaces"],["Pollinations","फ्री फोटो जनरेशन","https://pollinations.ai"],["Google Trends","कंटेंट संशोधन","https://trends.google.com"],["YouTube Studio","चॅनल अ‍ॅनालिटिक्स","https://studio.youtube.com"],["Meta Business Suite","Instagram/Facebook पोस्ट","https://business.facebook.com"],["Vercel + GitHub","अ‍ॅप होस्टिंग","https://vercel.com"],["Firebase","लॉगिन आणि डेटाबेस","https://firebase.google.com"]];
-$("#tools").innerHTML='<div class="dh"><h2>Free Resources</h2><p>माझ्या माहितीनुसार फ्री असलेली यादी.</p></div><div class="fs"><input id="fq" placeholder="कोणतं काम सोपं करायचंय? उदा. व्हिडिओ एडिटिंग"><button id="fgo">शोधा</button></div>'+FREE.map(([n,d,u])=>'<a class="tl" href="'+u+'" target="_blank" rel="noopener"><b>'+n+'</b><small>'+d+'</small><u>'+u+'</u></a>').join("");
-$("#fgo").onclick=()=>{const t=$("#fq").value.trim()||"माझ्या सगळ्या कामांसाठी (कंटेंट, एडिटिंग, डिझाईन, मार्केटिंग)";go("chat");send("'"+t+"' साठी आजचे सर्वोत्तम फ्री टूल्स आणि फ्री AI पर्याय अधिकृत लिंकसह सुचव. free_resources टूल वापर.")};
-(()=>{const c=$("#stars"),x=c.getContext("2d");let w,h,st=[];const rs=()=>{w=c.width=innerWidth;h=c.height=innerHeight;st=Array.from({length:110},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.4+.3,p:Math.random()*6,g:Math.random()<.45}))};rs();addEventListener("resize",rs);const dr=t=>{x.clearRect(0,0,w,h);st.forEach(s=>{x.globalAlpha=.35+.65*Math.abs(Math.sin(t/1200+s.p));x.fillStyle=s.g?"#FFB700":"#00C6FF";x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();if(s.r>1.1){x.fillRect(s.x-s.r*3,s.y-.4,s.r*6,.8);x.fillRect(s.x-.4,s.y-s.r*3,.8,s.r*6)}});if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(dr)};requestAnimationFrame(dr)})();
-const IC={image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',film:'<rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/>',mail:'<path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M22 6l-10 7L2 6"/>',book:'<path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>',chat:'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>',task:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',home:'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/>',user:'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>',tune:'<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>'};
-const ico=n=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="url(#gg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>';
-const fillc=v=>{go("chat");$("#in").value=v;$("#in").focus()},sendc=v=>{go("chat");send(v)};
-const BIG=[["image","Image","→ फोटो बनवा",()=>fillc("फोटो बनव: ")],["pen","Script","→ स्क्रिप्ट लिहा",()=>fillc("यावर YouTube/रील स्क्रिप्ट लिही (हुक, आउटलाइन, कॅप्शन): ")],["film","Video","→ प्लॅन बनवा",()=>fillc("व्हिडिओसाठी सीन-बाय-सीन स्क्रिप्ट आणि शॉट लिस्ट बनव: ")],["mail","Gmail","→ इनबॉक्स साफ करा",()=>sendc("माझे ताजे ५ ईमेल वाचून सारांश दे आणि महत्त्वाच्यांची उत्तरं ड्राफ्ट कर.")]];
-const MINI=[["book","Daily Guides",()=>sendc("आजचा ८ मिनिटांचा पुस्तक सारांश दे.")],["chat","Feedback",()=>sendc("रात्रीचा फीडबॅक घे. आधी आजचं काम किती झालं ते विचारण्यासाठी ३ छोटे प्रश्न विचार.")],["chart","हिशोब",()=>showHs()],["task","Tasks",()=>{$("#sb").click();setTimeout(()=>$("#s_tasks").focus(),150)}]];
-$("#dash").innerHTML='<div class="top"><img class="logo" src="logo.png" alt="SATURDAY"><div class="hello" id="hello"></div></div><div class="orbwrap"><div class="orb2" id="orb2"></div><div class="wave">'+"<i></i>".repeat(11)+'</div></div><div class="g2" id="big"></div><div class="g3" id="mini"></div>';
-BIG.forEach(([i,t,d,f,bd])=>{const b=document.createElement("button");b.className="card";b.innerHTML='<span class="ib2">'+ico(i)+'</span><b>'+t+'</b><em>'+d+'</em>'+(bd?'<s class="bd" style="text-decoration:none">'+bd+'</s>':"");b.onclick=f;$("#big").appendChild(b)});
-MINI.forEach(([i,t,f])=>{const b=document.createElement("button");b.className="card mini";b.innerHTML=ico(i)+'<b>'+t+'</b>';b.onclick=f;$("#mini").appendChild(b)});
-function hello(){const h=new Date().getHours(),g=h<5?"शुभ रात्री":h<12?"सुप्रभात":h<17?"शुभ दुपार":h<21?"शुभ संध्याकाळ":"शुभ रात्री";$("#hello").innerHTML=g+", <b>"+esc((name?name+" ":"")+"बॉस")+"</b>"}
-function renderProf(){$("#prof").innerHTML='<div class="top"><div class="orb2" style="width:90px;height:90px;margin:8px auto 12px"></div><div class="hello"><b>'+esc((name?name+" ":"")+"बॉस")+'</b></div></div><div class="pc"><b>आठवणी</b><p>'+(mem.length?mem.map(x=>"• "+esc(x)).join("<br>"):"अजून काही नाही. चॅटमध्ये “लक्षात ठेव…” म्हणा.")+'</p></div><div class="pc"><b>Google</b><p>'+(gtok&&gtok.exp>Date.now()?"कनेक्ट आहे":"कनेक्ट नाही")+'</p></div><div class="g2"><button class="card mini" id="p1">'+ico("tune")+'<b>सेटिंग्ज</b></button><button class="card mini" id="p2">'+ico("book")+'<b>फ्री टूल्स</b></button></div>';$("#p1").onclick=()=>$("#sb").click();$("#p2").onclick=()=>go("tools")}
-$("#tab").innerHTML=[["dash","home","होम"],["chat","chat","चॅट"],["prof","user","प्रोफाइल"],["set","tune","सेटिंग्ज"]].map(([v,i,t])=>'<button data-v="'+v+'">'+ico(i)+t+'</button>').join("");
-document.querySelectorAll("#tab button").forEach(b=>b.onclick=()=>b.dataset.v=="set"?$("#sb").click():go(b.dataset.v));
-new MutationObserver(()=>$("#orb2").classList.toggle("talk",$("#orb").classList.contains("talk"))).observe($("#orb"),{attributes:true,attributeFilter:["class"]});
-go("dash");
-let att=null;
-$("#att").onclick=()=>$("#fi").click();
-$("#fi").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>12e6){add("model","फाईल १२MB पेक्षा मोठी आहे.",true);return}const txt=/\.(txt|csv|md)$/i.test(f.name),img=/^image\//.test(f.type);if(!(img||txt||f.type=="application/pdf")){add("model","फक्त फोटो, PDF, txt, csv, md चालतात.",true);return}const set=(mime,data)=>{att={mime,data,name:f.name};$("#ap").innerHTML="📎 "+esc(f.name)+' <button type="button" id="ax">✕</button>';$("#ax").onclick=()=>{att=null;$("#ap").innerHTML=""}};if(img){const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const r=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*r;c.height=im.height*r;c.getContext("2d").drawImage(im,0,0,c.width,c.height);set("image/jpeg",c.toDataURL("image/jpeg",.85).split(",")[1]);URL.revokeObjectURL(u)};im.onerror=()=>add("model","फोटो उघडता आला नाही.",true);im.src=u}else{const rd=new FileReader();rd.onload=()=>set(txt?"text/plain":f.type,String(rd.result).split(",")[1]);rd.readAsDataURL(f)}};
-const LG=()=>LS("lg")||{},dk=d=>{const x=d||new Date();return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")},HF=["orders","cust","rev","posts"];
-function last7(){const L=LG(),o=[];for(let i=0;i<7;i++){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d);o.push([k,L[k]||null])}return o}
-function ledgerTxt(){const r=last7().filter(x=>x[1]).map(([k,v])=>k+": ऑर्डर्स "+(v.orders||0)+", नवीन ग्राहक "+(v.cust||0)+", कमाई ₹"+(v.rev||0)+", पोस्ट्स "+(v.posts||0)+(v.note?", नोंद: "+v.note:""));return r.length?r.join("; "):"अजून नोंद नाही"}
-function showHs(){const L=LG(),t=L[dk()]||{};HF.forEach(k=>$("#h_"+k).value=t[k]??"");$("#h_note").value=t.note||"";$("#h_goal").value=LS("goal")||10000000;const w=last7().reduce((a,[,v])=>a+(v?+v.rev||0:0),0),g=+$("#h_goal").value||10000000;$("#hsum").textContent="गेल्या ७ दिवसांची कमाई: ₹"+w.toLocaleString("en-IN")+" / ध्येय ₹"+g.toLocaleString("en-IN")+" ("+(w/g*100).toFixed(2)+"%)";$("#hlist").textContent=last7().map(([k,v])=>k+"  "+(v?"ऑर्डर "+(v.orders||0)+" · ग्राहक "+(v.cust||0)+" · ₹"+(v.rev||0)+" · पोस्ट "+(v.posts||0):"—")).join("\n");$("#hs").classList.add("open")}
-$("#hsave").onclick=()=>{const L=LG(),t={};HF.forEach(k=>t[k]=+$("#h_"+k).value||0);t.note=$("#h_note").value.trim();L[dk()]=t;LS("lg",L);LS("goal",+$("#h_goal").value||10000000);showHs()};
-$("#hrev").onclick=()=>{$("#hs").classList.remove("open");go("chat");send("हा माझा गेल्या ७ दिवसांचा खरा हिशोब आहे: "+ledgerTxt()+". ध्येय आठवड्याला ₹"+(LS("goal")||10000000)+". प्रामाणिक आठवड्याचा रिव्ह्यू दे.")};
-$("#hclose").onclick=()=>$("#hs").classList.remove("open");
-const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/^\s*[*-] /gm,"• ").replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener" style="color:#9cc6ff;word-break:break-all">$1</a>');
-async function gstream(model,body,onText){
-  const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+model+":streamGenerateContent?alt=sse",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify(body)});
-  if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.error?.message||("त्रुटी "+r.status))}
-  const rd=r.body.getReader(),dec=new TextDecoder();let buf="";const parts=[];
-  for(;;){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);if(!ln.startsWith("data:"))continue;try{const j=JSON.parse(ln.slice(5));for(const p of(j.candidates?.[0]?.content?.parts||[])){parts.push(p);if(p.text)onText(p.text)}}catch(e){}}}
-  return{role:"model",parts};
-}
-let mt=LS("mt")||[];
-function openTool(u,n){$("#twf").src=u;$("#twn").textContent=n||u;$("#two").href=u;$("#tw").dataset.u=u;$("#tw").classList.add("open")}
-function renderMt(){const b=$("#mtl");b.innerHTML="";mt.forEach((x,i)=>{const a=document.createElement("div");a.className="tl";a.innerHTML="<b>⭐ "+esc(x.n)+"</b><small>"+esc(x.u)+"</small>";a.onclick=()=>openTool(x.u,x.n);const d=document.createElement("button");d.textContent="✕";d.style.cssText="float:right;background:none;border:0;color:#00C6FF;font-size:16px";d.onclick=e=>{e.stopPropagation();mt.splice(i,1);LS("mt",mt);renderMt()};a.prepend(d);b.appendChild(a)})}
-function saveMt(u,n){if(!mt.some(x=>x.u==u)){mt.unshift({u,n:n||u});LS("mt",mt.slice(0,30));renderMt()}}
-const normU=v=>{v=v.trim();if(!v)return"";return/^https?:\/\//i.test(v)?v:"https://"+v};
-$("#tools").insertAdjacentHTML("afterbegin",'<div class="dh"><h2>⭐ माझे टूल्स</h2><p>आवडलेल्या टूलची लिंक पेस्ट करा. ती अ‍ॅपमध्येच उघडेल आणि सेव्ह होईल.</p></div><div class="fs"><input id="lk" placeholder="https://..."><button id="lgo">उघडा</button></div><div id="mtl"></div>');
-$("#lgo").onclick=()=>{const u=normU($("#lk").value);if(!u)return;let n=u;try{n=new URL(u).hostname}catch(e){}saveMt(u,n);openTool(u,n);$("#lk").value=""};
-renderMt();
-$("#tools").addEventListener("click",e=>{const a=e.target.closest("a.tl");if(a){e.preventDefault();openTool(a.href,a.querySelector("b").textContent)}});
-$("#log").addEventListener("click",e=>{const a=e.target.closest("a[href^=http]");if(a&&!a.classList.contains("sp")){e.preventDefault();const url = a.href;if(url.includes("instagram.com")){window.location.href = url.replace("https://", "instagram://");setTimeout(()=>{window.open(url,"_blank")}, 1000);}else{window.open(url,"_blank")}}});
-$("#twx").onclick=()=>{$("#tw").classList.remove("open");$("#twf").src="about:blank"};
-$("#tws").onclick=()=>{const u=$("#tw").dataset.u;if(u)saveMt(u,$("#twn").textContent)};
-$("#twpaste").onclick=()=>{navigator.clipboard.readText().then(t=>{$("#twt").value=t}).catch(()=>{$("#twt").placeholder="पेस्ट परवानगी मिळाली नाही."})};
-$("#twgo").onclick=()=>{const t=$("#twt").value.trim();if(!t)return;const n=$("#twn").textContent;$("#twt").value="";$("#twx").click();go("chat");send("मी '"+n+"' हे टूल वापरलं. हा त्याचा आउटपुट/मजकूर आहे:\n"+t+"\n\nयाचं पुढे काय करायचं? सुधारून दे किंवा गरज असल्यास फाईल बनव.")};
-function dl(f){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([f.content],{type:"text/plain;charset=utf-8"}));a.download=f.filename;a.click()}
-function saveFile(f){const a=LS("ff")||[];a.unshift({filename:f.filename,content:f.content,t:Date.now()});LS("ff",a.slice(0,30))}
-const _rp=renderProf;renderProf=function(){_rp();const L=LS("ff")||[];$("#prof").insertAdjacentHTML("beforeend",'<div class="pc"><b>📁 माझ्या फाईल्स (ऑफलाइन उघडतात)</b><div id="ffl"></div></div>');const b=$("#ffl");if(!L.length){b.innerHTML="<p>अजून फाईल नाही. चॅटमध्ये “याची CSV फाईल बनव” म्हणा.</p>";return}L.forEach(f=>{const x=document.createElement("button");x.className="card mini";x.style.cssText="width:100%;margin-top:8px;min-height:0;flex-direction:row;justify-content:flex-start;padding:10px 12px";x.textContent="⬇️ "+f.filename;x.onclick=()=>dl(f);b.appendChild(x)})};
-
-// ✅ ४ आवाजांची निवड सेव्ह करण्यासाठी
-document.querySelectorAll('.v-btn').forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll('.v-btn').forEach(x => x.style.background = "#11295c");
-    b.style.background = "#2f7bff";
-    S.voiceStyle = b.dataset.style;
-    LS("S", S);
-  };
-});
-
-// ✅ कस्टम स्किल्स ॲड करण्यासाठी
-document.getElementById("addSkillBtn").onclick = () => {
-  const name = document.getElementById("skillName").value.trim();
-  const url = document.getElementById("skillUrl").value.trim();
-  if (!name || !url) return alert("कृपया नाव आणि API URL दोन्ही भरा.");
-  customSkills.push({ name, url });
+window.removeSkill = index => {
+  customSkills.splice(index, 1);
   LS("custom_skills", customSkills);
-  document.getElementById("skillName").value = "";
-  document.getElementById("skillUrl").value = "";
   renderSkills();
 };
 
-// 🔔 नोटिफिकेशन चालू करण्यासाठी
-$("#notifyBtn").onclick = () => {
-  if ("Notification" in window) {
-    Notification.requestPermission().then(perm => {
-      if (perm === "granted") {
-        new Notification("SATURDAY", { body: "नोटिफिकेशन्स चालू झाली! मी तुम्हाला रिमाइंड करत राहीन.", icon: "icon-192.png" });
-        $("#notifyBtn").textContent = "✅ नोटिफिकेशन चालू आहे";
-        $("#notifyBtn").style.background = "#11295c";
-        $("#notifyBtn").style.color = "#fff";
-      } else {
-        alert("कृपया ब्राउझर सेटिंग्जमध्ये नोटिफिकेशनला परवानगी द्या.");
-      }
-    });
-  } else {
-    alert("या ब्राउझरमध्ये नोटिफिकेशन्स सपोर्ट करत नाहीत.");
-  }
-};
+/* ---------- Chips ---------- */
+const CHIPS = [
+  ["🎬 रील बनवा", "fill:माझ्यासाठी या विषयावर ३० सेकंदाची रील बनव: "],
+  ["📲 प्लॅन → कॅलेंडर", "आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव आणि त्यात कामांची यादी टाक"],
+  ["📚 आजचा सारांश", "आजचा ८ मिनिटांचा पुस्तक सारांश दे आणि १ कृती सांग"],
+  ["💰 आजचा टार्गेट", "आजचा कमाईचा टार्गेट आणि त्यासाठी काय करायचं ते सांग"],
+  ["📒 हिशोब", "open:hs"],
+  ["🧩 स्किल्स", "open:set"]
+];
 
-// 📲 होम स्क्रीन शॉर्टकट हँडल करण्यासाठी
-const urlParams = new URLSearchParams(window.location.search);
-if (urlParams.get('action') === 'plan') {
-    setTimeout(() => { go("chat"); send("माझा आजचा प्लॅन आणि टास्क सांग. मला फॉलो-अप विचार."); }, 1000);
+/* ---------- Gemini API ---------- */
+const FUNCS = [];
+const TOOLS = {};
+window.FUNCS = FUNCS;
+window.TOOLS = TOOLS;
+
+async function gem(model, body){
+  if(!key) throw new Error("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  const j = await res.json();
+  if(!res.ok) throw new Error(j.error?.message || ("HTTP " + res.status));
+  return j;
+}
+window.gem = gem;
+
+/* ---------- UI Helpers ---------- */
+function esc(s){
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function mdLite(s){
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\*(.+?)\*/g, "<i>$1</i>")
+    .replace(/`(.+?)`/g, "<code>$1</code>");
+}
+
+/* ---------- Render Chips & Nav ---------- */
+function renderChips(){
+  const el = $("#chips");
+  el.innerHTML = "";
+  CHIPS.forEach(([label, action]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.onclick = () => {
+      if(action.startsWith("fill:")){
+        const ta = $("#in");
+        ta.value = action.slice(5);
+        ta.focus();
+        autoResize(ta);
+      } else if(action === "open:hs"){
+        openLedger();
+      } else if(action === "open:set"){
+        openSet();
+      }
+    };
+    el.appendChild(b);
+  });
+}
+
+const NAV_ITEMS = [
+  ["dash", "🏠", "होम"],
+  ["chat", "💬", "चॅट"],
+  ["tools", "🧰", "टूल्स"],
+  ["prof", "👤", "प्रोफाइल"]
+];
+
+function renderNav(){
+  const nav = $("#tab");
+  nav.innerHTML = "";
+  NAV_ITEMS.forEach(([id, icon, label]) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.dataset.v = id;
+    b.innerHTML = `<span style="font-size:19px">${icon}</span><span>${label}</span>`;
+    b.onclick = () => go(id);
+    nav.appendChild(b);
+  });
+}
+
+function go(v){
+  if(v === "chat"){
+    document.body.dataset.v = "chat";
+  } else {
+    document.body.dataset.v = v;
+  }
+  $$("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if(v === "dash") renderDash();
+  if(v === "tools") renderTools();
+  if(v === "prof") renderProf();
+}
+window.go = go;
+
+/* ---------- Render Dashboard ---------- */
+function renderDash(){
+  const el = $("#dash");
+  const u = window.SATURDAY_USER || {};
+  const call = u.call || name || "बॉस";
+  const self = u.self || name || "तुमचं नाव";
+
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? "शुभ प्रभात" : hour < 17 ? "शुभ दुपार" : "शुभ संध्याकाळ";
+
+  el.innerHTML = `
+    <div class="top">
+      <img src="logo.png" class="logo" alt="SATURDAY" onerror="this.style.display='none'">
+      <div class="hello">${greet}, <b>${esc(self)}</b> 👋</div>
+    </div>
+
+    <div class="orbwrap">
+      <div class="orb2" id="orb2"></div>
+      <div class="wave">${Array.from({length: 9}, () => "<i></i>").join("")}</div>
+    </div>
+
+    <div class="pc">
+      <b>आजचं लक्ष्य</b>
+      <p>${TOPICS[Math.floor(Date.now()/864e5) % 6]} — आजचा सारांश आणि प्लॅन तयार आहे. चॅटमध्ये "आजचा प्लॅन" म्हणा.</p>
+    </div>
+
+    <div class="g2">
+      <button class="card" data-act="chat">
+        <span class="ci">💬</span>
+        <b>चॅट सुरू करा</b>
+        <span class="d">SATURDAY शी बोला</span>
+        <em>चॅट</em>
+      </button>
+      <button class="card" data-act="plan">
+        <span class="ci">📅</span>
+        <b>आजचा प्लॅन</b>
+        <span class="d">सकाळी ७ ते रात्री १०</span>
+        <em>प्लॅन</em>
+      </button>
+      <button class="card" data-act="ledger">
+        <span class="ci">📒</span>
+        <b>आजचा हिशोब</b>
+        <span class="d">ऑर्डर, ग्राहक, कमाई</span>
+        <em>हिशोब</em>
+      </button>
+      <button class="card" data-act="studio">
+        <span class="ci">🎬</span>
+        <b>स्टुडिओ प्रो</b>
+        <span class="d">व्हिडिओ एडिट + AI</span>
+        <em>Pro</em>
+      </button>
+    </div>
+
+    <div class="g3">
+      <button class="card mini" data-act="summary"><b>📚 सारांश</b></button>
+      <button class="card mini" data-act="target"><b>💰 टार्गेट</b></button>
+      <button class="card mini" data-act="reel"><b>🎬 रील</b></button>
+      <button class="card mini" data-act="skills"><b>🧩 स्किल्स</b></button>
+    </div>
+  `;
+
+  el.querySelectorAll("[data-act]").forEach(btn => {
+    btn.onclick = () => {
+      const act = btn.dataset.act;
+      if(act === "chat") go("chat");
+      else if(act === "plan"){ go("chat"); sendQuick("आजचा प्लॅन दे"); }
+      else if(act === "ledger") openLedger();
+      else if(act === "studio"){ if(window.openStudioPro) window.openStudioPro(); }
+      else if(act === "summary"){ go("chat"); sendQuick("आजचा ८ मिनिटांचा पुस्तक सारांश दे"); }
+      else if(act === "target"){ go("chat"); sendQuick("आजचा कमाईचा टार्गेट सांग"); }
+      else if(act === "reel"){ go("chat"); sendQuick("माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव"); }
+      else if(act === "skills") openSet();
+    };
+  });
+}
+
+/* ---------- Render Tools ---------- */
+function renderTools(){
+  const el = $("#tools");
+  el.innerHTML = `
+    <div class="dh"><h2>🧰 टूल्स</h2><p>रोजच्या कामासाठी उपयुक्त साधनं</p></div>
+
+    <div class="fs">
+      <input id="toolUrl" placeholder="https://... लिंक टाका आणि उघडा">
+      <button id="toolGo">उघडा</button>
+    </div>
+
+    <div class="g2">
+      <button class="card" data-tool="weather">
+        <span class="ci">🌤️</span>
+        <b>हवामान</b>
+        <span class="d">${esc(S.city)}</span>
+        <em>पहा</em>
+      </button>
+      <button class="card" data-tool="stocks">
+        <span class="ci">📈</span>
+        <b>स्टॉक्स</b>
+        <span class="d">वॉचलिस्ट</span>
+        <em>पहा</em>
+      </button>
+      <button class="card" data-tool="youtube">
+        <span class="ci">▶️</span>
+        <b>YouTube</b>
+        <span class="d">स्टॅट्स / स्टुडिओ</span>
+        <em>उघडा</em>
+      </button>
+      <button class="card" data-tool="whatsapp">
+        <span class="ci">💬</span>
+        <b>WhatsApp</b>
+        <span class="d">मेसेज लिंक</span>
+        <em>उघडा</em>
+      </button>
+      <button class="card" data-tool="calendar">
+        <span class="ci">📅</span>
+        <b>Calendar</b>
+        <span class="d">Google Calendar</span>
+        <em>उघडा</em>
+      </button>
+      <button class="card" data-tool="gmail">
+        <span class="ci">✉️</span>
+        <b>Gmail</b>
+        <span class="d">ईमेल</span>
+        <em>उघडा</em>
+      </button>
+      <button class="card" data-tool="studio">
+        <span class="ci">🎬</span>
+        <b>Studio Pro</b>
+        <span class="d">व्हिडिओ एडिटर</span>
+        <em>उघडा</em>
+      </button>
+      <button class="card" data-tool="ledger">
+        <span class="ci">📒</span>
+        <b>हिशोब</b>
+        <span class="d">आजची नोंद</span>
+        <em>उघडा</em>
+      </button>
+    </div>
+  `;
+
+  $("#toolGo").onclick = () => {
+    const url = $("#toolUrl").value.trim();
+    if(!url) return;
+    openBrowser(url);
+  };
+
+  el.querySelectorAll("[data-tool]").forEach(btn => {
+    btn.onclick = () => {
+      const t = btn.dataset.tool;
+      if(t === "studio"){ if(window.openStudioPro) window.openStudioPro(); }
+      else if(t === "ledger") openLedger();
+      else if(t === "weather"){ go("chat"); sendQuick("आजचं हवामान सांग"); }
+      else if(t === "stocks"){ go("chat"); sendQuick("आजचे स्टॉक्स अपडेट सांग"); }
+      else if(t === "youtube") openBrowser("https://studio.youtube.com");
+      else if(t === "whatsapp") openBrowser("https://web.whatsapp.com");
+      else if(t === "calendar") openBrowser("https://calendar.google.com");
+      else if(t === "gmail") openBrowser("https://mail.google.com");
+    };
+  });
+}
+
+/* ---------- Render Profile ---------- */
+function renderProf(){
+  const el = $("#prof");
+  const u = window.SATURDAY_USER || {};
+  const self = u.self || name || "Guest";
+  const call = u.call || "बॉस";
+  const id = u.id || "SAT-XXXX";
+  const college = u.college || "—";
+  const sign = u.sign || "—";
+
+  el.innerHTML = `
+    <div class="dh"><h2>👤 प्रोफाइल</h2><p>तुमची माहिती</p></div>
+
+    <div class="pc">
+      <b>${esc(self)}</b>
+      <p>
+        हाक: ${esc(call)}<br>
+        Customer ID: <b>${esc(id)}</b><br>
+        कॉलेज: ${esc(college)}<br>
+        Signature: ${esc(sign)}
+      </p>
+    </div>
+
+    <div class="g2">
+      <button class="card" data-p="edit">
+        <span class="ci">⚙️</span>
+        <b>सेटिंग्ज</b>
+        <span class="d">API Key, आवाज, शहर</span>
+        <em>उघडा</em>
+      </button>
+      <button class="card" data-p="ledger">
+        <span class="ci">📒</span>
+        <b>आजचा हिशोब</b>
+        <span class="d">ऑर्डर व कमाई</span>
+        <em>उघडा</em>
+      </button>
+      <button class="card" data-p="logout">
+        <span class="ci">🚪</span>
+        <b>लॉगआउट</b>
+        <span class="d">प्रोफाइल बंद करा</span>
+        <em>Logout</em>
+      </button>
+    </div>
+
+    <div class="pc">
+      <b>SATURDAY बद्दल</b>
+      <p>Version 3.0 · Premium AI Assistant<br>तुमचा राईट हँड पार्टनर</p>
+    </div>
+  `;
+
+  el.querySelectorAll("[data-p]").forEach(btn => {
+    btn.onclick = () => {
+      const p = btn.dataset.p;
+      if(p === "edit") openSet();
+      else if(p === "ledger") openLedger();
+      else if(p === "logout"){
+        if(window.SATURDAY_AUTH) window.SATURDAY_AUTH.logout();
+        else location.reload();
+      }
+    };
+  });
+}
+
+/* ---------- Chat Log ---------- */
+function addMsg(role, text){
+  const log = $("#log");
+  const div = document.createElement("div");
+  div.className = "m " + (role === "u" ? "u" : "a");
+  if(role === "a"){
+    div.innerHTML = mdLite(text);
+  } else {
+    div.textContent = text;
+  }
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return div;
+}
+
+function addErr(text){
+  const log = $("#log");
+  const div = document.createElement("div");
+  div.className = "m a err";
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+/* ---------- Quick Send ---------- */
+function sendQuick(text){
+  const ta = $("#in");
+  ta.value = text;
+  autoResize(ta);
+  sendMessage();
+}
+
+/* ---------- Send Message ---------- */
+async function sendMessage(){
+  if(busy) return;
+  const ta = $("#in");
+  const text = ta.value.trim();
+  if(!text) return;
+
+  ta.value = "";
+  autoResize(ta);
+  addMsg("u", text);
+  hist.push({ role: "user", text });
+  LS("hist", hist);
+
+  if(!key){
+    addErr("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
+    return;
+  }
+
+  busy = true;
+  const loadDiv = addMsg("a", "… विचार करत आहे…");
+
+  try{
+    const contents = hist.slice(-16).map(m => ({
+      role: m.role === "u" ? "user" : "model",
+      parts: [{ text: m.text }]
+    }));
+
+    const body = {
+      systemInstruction: { parts: [{ text: SYS() }] },
+      contents,
+      tools: FUNCS.length ? [{ functionDeclarations: FUNCS }] : undefined
+    };
+
+    let reply = "";
+    let loop = 0;
+
+    while(loop < 3){
+      loop++;
+      const j = await gem(MODEL, body);
+      const cand = j.candidates?.[0];
+      const parts = cand?.content?.parts || [];
+
+      const fc = parts.find(p => p.functionCall);
+      if(fc){
+        const { name: fnName, args } = fc.functionCall;
+        let fnResult = { error: "unknown tool" };
+        if(TOOLS[fnName]){
+          try{ fnResult = await TOOLS[fnName](args || {}); }
+          catch(e){ fnResult = { error: e.message }; }
+        }
+        contents.push({ role: "model", parts: [{ functionCall: fc.functionCall }] });
+        contents.push({
+          role: "user",
+          parts: [{ functionResponse: { name: fnName, response: fnResult } }]
+        });
+        body.contents = contents;
+        continue;
+      }
+
+      reply = parts.map(p => p.text || "").join("");
+      break;
+    }
+
+    loadDiv.innerHTML = mdLite(reply || "मला उत्तर सापडलं नाही.");
+    hist.push({ role: "a", text: reply });
+    LS("hist", hist);
+
+    if(voiceOn) Spk.push(reply);
+
+  }catch(e){
+    loadDiv.innerHTML = `<span class="err">त्रुटी: ${esc(e.message)}</span>`;
+  }finally{
+    busy = false;
+  }
+}
+
+/* ---------- Speech Recognition ---------- */
+let recog = null;
+let listening = false;
+
+function initRecog(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR) return null;
+  const r = new SR();
+  r.lang = "mr-IN";
+  r.continuous = false;
+  r.interimResults = false;
+  r.onresult = e => {
+    const txt = e.results[0][0].transcript;
+    const ta = $("#in");
+    ta.value = (ta.value ? ta.value + " " : "") + txt;
+    autoResize(ta);
+  };
+  r.onend = () => {
+    listening = false;
+    $("#mic").classList.remove("on");
+  };
+  r.onerror = () => {
+    listening = false;
+    $("#mic").classList.remove("on");
+  };
+  return r;
+}
+
+/* ---------- Textarea Auto Resize ---------- */
+function autoResize(ta){
+  ta.style.height = "auto";
+  ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
+}
+
+/* ---------- Settings Sheet ---------- */
+function openSet(){
+  $("#key").value = key;
+  $("#nm").value = name;
+  $("#md").value = MODEL;
+  $("#s_tts").value = S.ttsModel;
+  $("#s_style").value = S.ttsStyle;
+  $("#s_img").value = S.imgUrl;
+  $("#s_city").value = S.city;
+  $("#s_stocks").value = S.stocks;
+  $("#s_tasks").value = S.tasks;
+  $("#s_cid").value = LS("client_id") || "";
+  renderSkills();
+  $("#memv").textContent = mem.length ? mem.join("\n") : "अजून आठवणी नाहीत.";
+  $$(".v-btn").forEach(b => b.classList.toggle("on", b.dataset.style === S.voiceStyle));
+  $("#set").classList.add("open");
+}
+function closeSet(){ $("#set").classList.remove("open"); }
+
+/* ---------- Ledger Sheet ---------- */
+function openLedger(){
+  const l = getLedger();
+  const today = new Date().toISOString().slice(0, 10);
+  const rec = l.find(x => x.date === today) || {};
+  $("#h_orders").value = rec.orders || "";
+  $("#h_cust").value = rec.cust || "";
+  $("#h_rev").value = rec.rev || "";
+  $("#h_posts").value = rec.posts || "";
+  $("#h_note").value = rec.note || "";
+  $("#h_goal").value = LS("week_goal") || "";
+  $("#hlist").innerHTML = l.slice(-7).reverse().map(e =>
+    `<div style="font-size:12px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--hi-c)">${esc(e.date)} — ऑर्डर ${e.orders||0}, कमाई ₹${e.rev||0}</div>`
+  ).join("");
+  $("#hsum").textContent = "एकूण नोंदी: " + l.length;
+  $("#hs").classList.add("open");
+}
+
+/* ---------- In-App Browser ---------- */
+function openBrowser(url){
+  $("#twn").textContent = url;
+  $("#twf").src = url;
+  $("#two").href = url;
+  $("#tw").classList.add("open");
+}
+
+/* ---------- Stars Background ---------- */
+function initStars(){
+  const c = $("#stars");
+  const ctx = c.getContext("2d");
+  let W, H, stars = [];
+  function resize(){
+    W = c.width = innerWidth;
+    H = c.height = innerHeight;
+    stars = Array.from({length: 70}, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 1.4 + 0.3,
+      a: Math.random() * 0.6 + 0.2,
+      s: Math.random() * 0.3 + 0.05
+    }));
+  }
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    stars.forEach(st => {
+      st.y -= st.s;
+      if(st.y < 0) st.y = H;
+      ctx.beginPath();
+      ctx.arc(st.x, st.y, st.r, 0, 7);
+      ctx.fillStyle = `rgba(180,210,255,${st.a})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  resize();
+  addEventListener("resize", resize);
+  draw();
+}
+
+/* ============================================================
+   EVENT BINDINGS
+   ============================================================ */
+function bindEvents(){
+  // Form submit
+  $("#f").addEventListener("submit", e => {
+    e.preventDefault();
+    sendMessage();
+  });
+
+  // Textarea auto-resize + Enter send
+  $("#in").addEventListener("input", e => autoResize(e.target));
+  $("#in").addEventListener("keydown", e => {
+    if(e.key === "Enter" && !e.shiftKey){
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  // Mic
+  $("#mic").onclick = () => {
+    if(!recog) recog = initRecog();
+    if(!recog){ alert("या ब्राउझरमध्ये व्हॉइस रेकग्निशन उपलब्ध नाही."); return; }
+    if(listening){ recog.stop(); return; }
+    try{
+      recog.start();
+      listening = true;
+      $("#mic").classList.add("on");
+    }catch(e){}
+  };
+
+  // Header buttons
+  $("#wb").onclick = () => {
+    $("#mic").click();
+  };
+  $("#vb").onclick = () => {
+    voiceOn = !voiceOn;
+    LS("voice", voiceOn);
+    $("#vb").classList.toggle("on", voiceOn);
+    if(!voiceOn) Spk.stop();
+  };
+  $("#sb").onclick = openSet;
+
+  // Attachment
+  $("#att").onclick = () => $("#fi").click();
+  $("#fi").onchange = async e => {
+    const f = e.target.files?.[0];
+    if(!f) return;
+    const ta = $("#in");
+    ta.value += `\n[फाइल जोडली: ${f.name}]`;
+    autoResize(ta);
+    e.target.value = "";
+  };
+
+  // Settings buttons
+  $("#save").onclick = () => {
+    key = $("#key").value.trim();
+    name = $("#nm").value.trim();
+    MODEL = $("#md").value.trim() || "gemini-2.5-flash";
+    S.ttsModel = $("#s_tts").value.trim();
+    S.ttsStyle = $("#s_style").value.trim();
+    S.imgUrl = $("#s_img").value.trim();
+    S.city = $("#s_city").value.trim();
+    S.stocks = $("#s_stocks").value.trim();
+    S.tasks = $("#s_tasks").value.trim();
+    LS("key", key);
+    LS("nm", name);
+    LS("model", MODEL);
+    LS("s_tts", S.ttsModel);
+    LS("s_style", S.ttsStyle);
+    LS("s_img", S.imgUrl);
+    LS("s_city", S.city);
+    LS("s_stocks", S.stocks);
+    LS("s_tasks", S.tasks);
+    LS("client_id", $("#s_cid").value.trim());
+    window.MODEL = MODEL;
+    closeSet();
+    $("#subline").textContent = name ? `${name} · SATURDAY v3.0` : "तुमचा राईट हँड पार्टनर";
+  };
+
+  $("#cm").onclick = () => {
+    mem = [];
+    LS("mem", mem);
+    $("#memv").textContent = "आठवणी पुसल्या.";
+  };
+  $("#cc").onclick = () => {
+    hist = [];
+    LS("hist", hist);
+    $("#log").innerHTML = "";
+  };
+  $("#close").onclick = closeSet;
+
+  // Voice style buttons
+  $$(".v-btn").forEach(b => {
+    b.onclick = () => {
+      S.voiceStyle = b.dataset.style;
+      LS("voice_style", S.voiceStyle);
+      $$(".v-btn").forEach(x => x.classList.toggle("on", x === b));
+    };
+  });
+
+  // Custom skills add
+  $("#addSkillBtn").onclick = () => {
+    const n = $("#skillName").value.trim();
+    const u = $("#skillUrl").value.trim();
+    if(!n || !u) return alert("नाव आणि URL दोन्ही भरा");
+    customSkills.push({ name: n, url: u });
+    LS("custom_skills", customSkills);
+    $("#skillName").value = "";
+    $("#skillUrl").value = "";
+    renderSkills();
+  };
+
+  // Notification permission
+  $("#notifyBtn").onclick = async () => {
+    if(!("Notification" in window)) return alert("नोटिफिकेशन उपलब्ध नाही");
+    const p = await Notification.requestPermission();
+    if(p === "granted"){
+      new Notification("SATURDAY", { body: "नोटिफिकेशन चालू झालं!" });
+    }
+  };
+
+  // Google OAuth placeholder
+  $("#gc").onclick = () => {
+    const cid = $("#s_cid").value.trim();
+    if(!cid) return alert("आधी Google Client ID भरा");
+    $("#gst").textContent = "Google OAuth साठी Client ID सेव्ह झाला. (पूर्ण OAuth flow पुढे जोडता येईल)";
+  };
+
+  // In-app browser
+  $("#twx").onclick = () => {
+    $("#tw").classList.remove("open");
+    $("#twf").src = "about:blank";
+  };
+  $("#twpaste").onclick = async () => {
+    try{
+      const t = await navigator.clipboard.readText();
+      $("#twt").value = t;
+    }catch(e){ alert("Clipboard वाचता आला नाही"); }
+  };
+  $("#twgo").onclick = () => {
+    const t = $("#twt").value.trim();
+    if(!t) return;
+    $("#tw").classList.remove("open");
+    go("chat");
+    const ta = $("#in");
+    ta.value = t;
+    autoResize(ta);
+    sendMessage();
+  };
+
+  // Ledger save/review
+  $("#hsave").onclick = () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const l = getLedger();
+    const rec = {
+      date: today,
+      orders: +$("#h_orders").value || 0,
+      cust: +$("#h_cust").value || 0,
+      rev: +$("#h_rev").value || 0,
+      posts: +$("#h_posts").value || 0,
+      note: $("#h_note").value.trim()
+    };
+    const idx = l.findIndex(x => x.date === today);
+    if(idx >= 0) l[idx] = rec; else l.push(rec);
+    LS("ledger", l);
+    LS("week_goal", +$("#h_goal").value || 0);
+    $("#hs").classList.remove("open");
+    alert("✅ हिशोब सेव्ह झाला");
+  };
+  $("#hrev").onclick = () => {
+    $("#hs").classList.remove("open");
+    go("chat");
+    sendQuick("आठवड्याचा हिशोब रिव्ह्यू कर आणि पुढच्या आठवड्याचं ध्येय सांग");
+  };
+  $("#hclose").onclick = () => $("#hs").classList.remove("open");
+
+  // PWA install
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    installPrompt = e;
+    $("#ins").style.display = "block";
+  });
+  $("#ins").onclick = async () => {
+    if(!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt = null;
+    $("#ins").style.display = "none";
+  };
+
+  // Auth login event
+  window.addEventListener("saturday:login", e => {
+    const p = e.detail;
+    name = p.self || p.name || name;
+    $("#subline").textContent = `${name} · SATURDAY v3.0`;
+    renderDash();
+    renderProf();
+  });
+}
+
+/* ---------- Boot ---------- */
+function boot(){
+  renderNav();
+  renderChips();
+  renderDash();
+  renderTools();
+  renderProf();
+  bindEvents();
+  initStars();
+
+  // Set initial nav
+  go("dash");
+
+  // Voice button state
+  $("#vb").classList.toggle("on", voiceOn);
+
+  // Name from storage
+  if(name) $("#subline").textContent = `${name} · SATURDAY v3.0`;
+
+  // Register service worker
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+}
+
+if(document.readyState === "loading"){
+  document.addEventListener("DOMContentLoaded", boot);
+} else {
+  boot();
 }
 </script>
-<script src="theme.js" defer></script>
-<script src="studio-pro.js" defer></script>
-<script src="linkreader.js" defer></script>
-<script src="voice-fix.js" defer></script>
+
+<!-- Add-on Scripts -->
+<script src="studio-pro-patch.js"></script>
+<script src="linkreader.js"></script>
+<script src="auth.js"></script>
+
 </body>
 </html>
