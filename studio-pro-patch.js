@@ -236,6 +236,11 @@ const _rnd={};
 function rnd(seed){if(!_rnd[seed])_rnd[seed]=Math.random();return _rnd[seed];}
 
 function drawVFXItem(fx,t){
+   // drawVFXItem() च्या सुरुवातीला:
+if(window.SPRO_VFX_RENDERERS && window.SPRO_VFX_RENDERERS[type]){
+  window.SPRO_VFX_RENDERERS[type]($g, W, H, t, fx);
+  return;
+}
   if(t<fx.start||t>fx.end)return;
   const local=t-fx.start;
   const type=fx.type||"particle";
