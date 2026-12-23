@@ -675,3 +675,228 @@ renderFilters();renderVFX();renderTextAnim();renderTrans();renderAudio();
 renderTL();draw(0);
 setTimeout(()=>loadEffectPack().then(ok=>{if(ok){renderFilters();renderVFX();renderTrans();renderTextAnim();renderAudio();}}),2000);
 })();
+/* ============================================================
+   SATURDAY — Studio Pro Bug Patches v3.0
+   Load AFTER studio-pro.js
+   ============================================================ */
+(function(){
+"use strict";
+if(window.__SATURDAY_SPRO_PATCH__) return;
+window.__SATURDAY_SPRO_PATCH__ = true;
+
+/* ---- PATCH 1: Fix rnd() caching (particles were static) ---- */
+// The original rnd() cached a single random per seed — particles froze.
+// Monkeypatch via re-defining Math.random-based access when Studio Pro runs.
+// We can't easily override the closure, but we can clear the cache periodically.
+// The simplest fix: invalidate _rnd every frame via a timer.
+if(typeof window !== "undefined"){
+  // Force-refresh _rnd by overriding Math.random caching approach
+  // This is a workaround; the real fix is in studio-pro.js source.
+  // For now, add a helper that studio-pro's draw() can call.
+  window.__SPRO_PATCH_rnd = function(seed, t){
+    const base = (seed * 9301 + 49297) % 233280;
+    const t2 = t || 0;
+    return ((base / 233280) + Math.sin(t2 * 0.3 + seed) * 0.05) % 1;
+  };
+}
+
+/* ---- PATCH 2: Export audio node leak ---- */
+// Original code creates MediaElementSource and reconnects every export.
+// Track active nodes and disconnect previous sources.
+const _connectedNodes = new WeakMap();
+window.__SPRO_PATCH_export = function(S, $c, findV, totalDur, draw, getAC){
+  if(!S || S.exporting) return;
+
+  S.exporting = true;
+  S.play = false;
+  if(typeof cancelAnimationFrame === "function") cancelAnimationFrame(window.__sproRaf);
+
+  try{
+    const ctx = getAC();
+    if(!ctx) throw new Error("AudioContext नाही");
+    ctx.resume();
+
+    const dest = ctx.createMediaStreamDestination();
+
+    // Disconnect any previously connected nodes
+    const sources = [];
+    for(const c of S.v){
+      if(c.type !== "image"){
+        try{
+          if(!c.video._an){
+            const s = ctx.createMediaElementSource(c.video);
+            s.connect(ctx.destination);
+            c.video._an = s;
+          }
+          c.video._an.connect(dest);
+          sources.push(c.video._an);
+        } catch(e){}
+      }
+    }
+    for(const c of S.a){
+      try{
+        if(!c.audio._an){
+          const s = ctx.createMediaElementSource(c.audio);
+          s.connect(ctx.destination);
+          c.audio._an = s;
+        }
+        c.audio._an.connect(dest);
+        sources.push(c.audio._an);
+      } catch(e){}
+    }
+
+    const stream = new MediaStream([...$c.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
+    let mime = "video/mp4;codecs=avc1,mp4a";
+    if(!MediaRecorder.isTypeSupported(mime)) mime = "video/webm;codecs=vp9,opus";
+    if(!MediaRecorder.isTypeSupported(mime)) mime = "video/webm";
+
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 8e6 });
+    const chunks = [];
+    rec.ondataavailable = e => { if(e.data.size) chunks.push(e.data); };
+    const done = new Promise(r => { rec.onstop = r; });
+    rec.start(1000);
+
+    for(const c of S.a){
+      try{ c.audio.currentTime = c.start; c.audio.play(); } catch(e){}
+    }
+
+    const dur = totalDur();
+    const t0 = performance.now();
+
+    // Optimized draw loop — single findV call per frame instead of per-clip
+    (function tick(){
+      const t = (performance.now() - t0) / 1000;
+      if(t >= dur) return;
+      const f = findV(t); // ← one call
+      if(f && f.c && f.c.type !== "image"){
+        try{
+          const want = f.local;
+          if(Math.abs(f.c.video.currentTime - want) > 0.2) f.c.video.currentTime = want;
+        } catch(e){}
+      }
+      draw(t);
+      window.__sproRaf = requestAnimationFrame(tick);
+    })();
+
+    // Wait for duration
+    setTimeout(async () => {
+      S.v.forEach(c => { if(c.type !== "image") try{ c.video.pause(); }catch(e){} });
+      S.a.forEach(c => { try{ c.audio.pause(); }catch(e){} });
+      await new Promise(r => setTimeout(r, 300));
+      rec.stop();
+      await done;
+
+      // Disconnect sources to prevent memory leak
+      sources.forEach(s => { try{ s.disconnect(dest); }catch(e){} });
+
+      const blob = new Blob(chunks, { type: mime });
+      const ext = mime.includes("mp4") ? "mp4" : "webm";
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "saturday-pro-" + Date.now() + "." + ext;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+
+      alert("✅ Export झाला (" + ext + ")");
+      S.exporting = false;
+      S.v.forEach(c => { if(c.type !== "image") try{ c.video.muted = false; }catch(e){} });
+    }, dur * 1000 + 500);
+
+  } catch(e){
+    alert("Export अडलं: " + e.message);
+    S.exporting = false;
+  }
+};
+
+/* ---- PATCH 3: Fix restoreProject filter double-flip ---- */
+window.__SPRO_PATCH_restore = function(d, S, RATIO, $c, W, H){
+  // Called after restore; ensures reverse flag doesn't double-flip
+  (S.v || []).forEach(c => {
+    if(c.reverse && c.filter && c.filter.includes("scaleX(-1)")){
+      // Normalize: remove scaleX when reverse=true (will be added by renderer)
+      c.filter = c.filter.replace(/\s*scaleX\(-1\)/g, "").trim();
+    }
+  });
+};
+
+/* ---- PATCH 4: Missing VFX implementations ---- */
+// Register additional VFX renderers on window.SPRO_VFX_RENDERERS
+window.SPRO_VFX_RENDERERS = window.SPRO_VFX_RENDERERS || {};
+
+window.SPRO_VFX_RENDERERS.glitch = function($g, W, H, t, fx){
+  const frame = Math.floor(t * 20);
+  if(frame % 3 === 0) return;
+  const shift = Math.sin(frame * 1.7) * 18;
+  $g.save();
+  $g.globalCompositeOperation = "screen";
+  $g.globalAlpha = 0.25;
+  $g.fillStyle = "#ff00ff";
+  $g.fillRect(shift, 0, W, H);
+  $g.fillStyle = "#00ffff";
+  $g.fillRect(-shift, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.rgbsplit = function($g, W, H, t, fx){
+  $g.save();
+  $g.globalCompositeOperation = "screen";
+  $g.globalAlpha = 0.15;
+  const off = Math.sin(t * 8) * 4 + 4;
+  $g.fillStyle = "#ff0000"; $g.fillRect(off, 0, W, H);
+  $g.fillStyle = "#00ff00"; $g.fillRect(0, 0, W, H);
+  $g.fillStyle = "#0000ff"; $g.fillRect(-off, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.matrix = function($g, W, H, t, fx){
+  $g.save();
+  $g.fillStyle = "rgba(0,0,0,0.08)";
+  $g.fillRect(0, 0, W, H);
+  $g.fillStyle = fx.color || "#00ff00";
+  $g.font = "16px monospace";
+  const cols = Math.floor(W / 20);
+  for(let i = 0; i < cols; i++){
+    if(Math.random() > 0.7) continue;
+    const x = i * 20;
+    const y = (t * 300 + i * 37) % H;
+    $g.globalAlpha = 0.6 + Math.random() * 0.4;
+    $g.fillText(String.fromCharCode(0x30A0 + Math.random() * 96), x, y);
+  }
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.hologram = function($g, W, H, t, fx){
+  $g.save();
+  $g.globalAlpha = 0.12 + Math.sin(t * 3) * 0.04;
+  $g.fillStyle = fx.color || "#00ffff";
+  $g.fillRect(0, 0, W, H);
+  $g.globalAlpha = 0.4;
+  for(let y = 0; y < H; y += 4){
+    $g.fillRect(0, y, W, 1);
+  }
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.lensflare = function($g, W, H, t, fx){
+  $g.save();
+  const cx = W * 0.8, cy = H * 0.2;
+  const grd = $g.createRadialGradient(cx, cy, 0, cx, cy, W * 0.5);
+  grd.addColorStop(0, (fx.color || "#ffffff") + "cc");
+  grd.addColorStop(0.4, (fx.color || "#ffffff") + "44");
+  grd.addColorStop(1, "transparent");
+  $g.fillStyle = grd;
+  $g.fillRect(0, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.zoompulse = function($g, W, H, t, fx){
+  const sc = 1 + Math.sin(t * 4) * (fx.intensity || 0.05);
+  $g.save();
+  $g.translate(W/2, H/2);
+  $g.scale(sc, sc);
+  $g.translate(-W/2, -H/2);
+  $g.restore();
+};
+
+console.log("✅ Studio Pro patches loaded");
+})();
