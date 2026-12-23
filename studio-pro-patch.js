@@ -676,4 +676,118 @@ setTimeout(() => loadEffectPack().then(ok => { if(ok){ renderFilters(); renderVF
 /* ============================================================
    SATURDAY — Studio Pro VFX Extension Patch
    Registers glitch, matrix, hologram, lensflare, rgbsplit, zoompulse
-   ============================================================
+   ============================================================ */
+(function(){
+"use strict";
+if(window.__SATURDAY_SPRO_VFX_PATCH__) return;
+window.__SATURDAY_SPRO_VFX_PATCH__ = true;
+
+window.SPRO_VFX_RENDERERS = window.SPRO_VFX_RENDERERS || {};
+
+window.SPRO_VFX_RENDERERS.glitch = function($g, W, H, t, fx){
+  const frame = Math.floor(t * 20);
+  if(frame % 3 === 0) return;
+  const shift = Math.sin(frame * 1.7) * 18;
+  $g.save();
+  $g.globalCompositeOperation = "screen";
+  $g.globalAlpha = 0.25;
+  $g.fillStyle = "#ff00ff";
+  $g.fillRect(shift, 0, W, H);
+  $g.fillStyle = "#00ffff";
+  $g.fillRect(-shift, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.rgbsplit = function($g, W, H, t, fx){
+  $g.save();
+  $g.globalCompositeOperation = "screen";
+  $g.globalAlpha = 0.15;
+  const off = Math.sin(t * 8) * 4 + 4;
+  $g.fillStyle = "#ff0000"; $g.fillRect(off, 0, W, H);
+  $g.fillStyle = "#00ff00"; $g.fillRect(0, 0, W, H);
+  $g.fillStyle = "#0000ff"; $g.fillRect(-off, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.chromatic = function($g, W, H, t, fx){
+  $g.save();
+  $g.globalCompositeOperation = "screen";
+  $g.globalAlpha = 0.08;
+  const off = Math.sin(t * 6) * 3;
+  $g.fillStyle = "#ff0000"; $g.fillRect(off, 0, W, H);
+  $g.fillStyle = "#00ff00"; $g.fillRect(0, 0, W, H);
+  $g.fillStyle = "#0000ff"; $g.fillRect(-off, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.matrix = function($g, W, H, t, fx){
+  $g.save();
+  $g.fillStyle = "rgba(0,0,0,0.08)";
+  $g.fillRect(0, 0, W, H);
+  $g.fillStyle = fx.color || "#00ff00";
+  $g.font = "16px monospace";
+  const cols = Math.floor(W / 20);
+  for(let i = 0; i < cols; i++){
+    if(Math.random() > 0.7) continue;
+    const x = i * 20;
+    const y = (t * 300 + i * 37) % H;
+    $g.globalAlpha = 0.6 + Math.random() * 0.4;
+    $g.fillText(String.fromCharCode(0x30A0 + Math.random() * 96), x, y);
+  }
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.hologram = function($g, W, H, t, fx){
+  $g.save();
+  $g.globalAlpha = 0.12 + Math.sin(t * 3) * 0.04;
+  $g.fillStyle = fx.color || "#00ffff";
+  $g.fillRect(0, 0, W, H);
+  $g.globalAlpha = 0.4;
+  for(let y = 0; y < H; y += 4){ $g.fillRect(0, y, W, 1); }
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.lensflare = function($g, W, H, t, fx){
+  $g.save();
+  const cx = W * 0.8, cy = H * 0.2;
+  const grd = $g.createRadialGradient(cx, cy, 0, cx, cy, W * 0.5);
+  grd.addColorStop(0, (fx.color || "#ffffff") + "cc");
+  grd.addColorStop(0.4, (fx.color || "#ffffff") + "44");
+  grd.addColorStop(1, "transparent");
+  $g.fillStyle = grd;
+  $g.fillRect(0, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.lightleak = function($g, W, H, t, fx){
+  $g.save();
+  const grd = $g.createLinearGradient(0, 0, W, H);
+  grd.addColorStop(0, "transparent");
+  grd.addColorStop(0.5, "rgba(255,138,31,0.18)");
+  grd.addColorStop(1, "transparent");
+  $g.fillStyle = grd;
+  $g.fillRect(0, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.neonglow = function($g, W, H, t, fx){
+  $g.save();
+  const grd = $g.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.7);
+  grd.addColorStop(0, "transparent");
+  grd.addColorStop(1, (fx.color || "#ff00ff") + "55");
+  $g.fillStyle = grd;
+  $g.fillRect(0, 0, W, H);
+  $g.restore();
+};
+
+window.SPRO_VFX_RENDERERS.zoompulse = function($g, W, H, t, fx){
+  const sc = 1 + Math.sin(t * 4) * (fx.intensity || 0.05);
+  $g.save();
+  $g.translate(W/2, H/2);
+  $g.scale(sc, sc);
+  $g.translate(-W/2, -H/2);
+  $g.restore();
+};
+
+console.log("✅ Studio Pro VFX Patch loaded");
+})();
