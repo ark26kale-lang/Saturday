@@ -1,0 +1,284 @@
+/* ============================================================
+   SATURDAY — Customer Onboarding & Verification
+   Multi-profile, PIN-locked, localStorage-backed
+   ============================================================ */
+(function(){
+"use strict";
+if(window.__SATURDAY_AUTH__) return;
+window.__SATURDAY_AUTH__ = true;
+
+const KEY = "sat_profiles";
+const ACTIVE = "sat_active";
+const MAX_ATTEMPTS = 3;
+
+const getProfiles = () => { try{return JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){return{}} };
+const saveProfiles = p => localStorage.setItem(KEY, JSON.stringify(p));
+const getActive = () => { try{return localStorage.getItem(ACTIVE)||""}catch(e){return""} };
+const setActive = id => localStorage.setItem(ACTIVE, id);
+
+function genId(){
+  const t = Date.now().toString(36).toUpperCase().slice(-4);
+  const r = Math.random().toString(36).toUpperCase().slice(2,6);
+  return "SAT-"+t+r;
+}
+function hashPin(pin){
+  let h=0; for(let i=0;i<pin.length;i++){ h=((h<<5)-h)+pin.charCodeAt(i); h|=0; }
+  return "P"+Math.abs(h).toString(36);
+}
+
+/* ---------- CSS ---------- */
+const CSS = `
+#satAuth{position:fixed;inset:0;z-index:9999;background:radial-gradient(900px 600px at 50% -10%,rgba(59,130,246,.16),transparent),radial-gradient(700px 500px at 100% 100%,rgba(232,196,124,.10),transparent),#03060f;display:none;align-items:center;justify-content:center;padding:16px;font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;color:#eef4ff;overflow-y:auto}
+#satAuth.open{display:flex}
+#satAuth .card{width:100%;max-width:440px;background:linear-gradient(160deg,rgba(15,26,58,.96),rgba(4,9,24,.98));border:1px solid rgba(232,196,124,.28);border-radius:22px;padding:28px 24px;box-shadow:0 30px 80px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);position:relative;overflow:hidden}
+#satAuth .card::before{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(140deg,#e8c47c,#3b82f6 60%,transparent 80%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7}
+#satAuth .brand{text-align:center;margin-bottom:22px}
+#satAuth .brand h1{font-family:"Cinzel Decorative",serif;font-size:26px;letter-spacing:.08em;background:linear-gradient(90deg,#8fc0ff,#f6d58a 55%,#ffb04d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 8px rgba(232,196,124,.45));margin-bottom:4px}
+#satAuth .brand p{font-size:12px;color:#9fb2d8;letter-spacing:.14em;text-transform:uppercase}
+#satAuth .brand p b{color:#e8c47c}
+#satAuth label{display:block;font-size:11.5px;color:#9fb2d8;margin:12px 0 5px;letter-spacing:.03em;font-weight:600}
+#satAuth label b{color:#ff8a1f;font-weight:700}
+#satAuth input,#satAuth select{width:100%;background:#060e22;color:#eef4ff;border:1px solid rgba(59,130,246,.45);border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+#satAuth input:focus,#satAuth select:focus{outline:0;border-color:#e8c47c;box-shadow:0 0 0 3px rgba(232,196,124,.18)}
+#satAuth .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#satAuth .row.one{grid-template-columns:1fr}
+#satAuth .hint{font-size:11px;color:#7a8fc0;margin-top:5px;line-height:1.4}
+#satAuth button{width:100%;padding:14px;border-radius:12px;border:0;font-family:inherit;font-size:14.5px;font-weight:700;cursor:pointer;margin-top:18px;letter-spacing:.02em;transition:transform .1s,box-shadow .15s}
+#satAuth .pri{background:linear-gradient(135deg,#f6d58a 0%,#e8a03a 45%,#3b82f6 100%);color:#0a0a0f;box-shadow:0 8px 24px rgba(232,164,58,.35)}
+#satAuth .pri:active{transform:scale(.97)}
+#satAuth .ghost{background:transparent;color:#9fb2d8;border:1px solid rgba(255,255,255,.12);margin-top:8px;font-weight:600}
+#satAuth .err{color:#ff8080;font-size:12.5px;margin-top:10px;min-height:16px;font-weight:600}
+#satAuth .ok{color:#4ad08a;font-size:12.5px;margin-top:10px;min-height:16px;font-weight:600}
+#satAuth .step{display:none}#satAuth .step.on{display:block;animation:sin .25s ease both}
+@keyframes sin{from{opacity:0;transform:translateY(8px)}}
+#satAuth .welcome{text-align:center;padding:8px 0 4px}
+#satAuth .welcome .emo{font-size:44px;margin-bottom:8px}
+#satAuth .welcome h2{font-size:20px;color:#f6d58a;margin-bottom:6px}
+#satAuth .welcome p{font-size:13.5px;color:#9fb2d8;line-height:1.6}
+#satAuth .customer-id{background:#060e22;border:1px dashed #e8c47c;border-radius:12px;padding:12px;text-align:center;font-family:ui-monospace,monospace;font-size:16px;color:#f6d58a;letter-spacing:.12em;margin:14px 0;font-weight:700}
+#satAuth .success-check{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#4ad08a,#10b981);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#fff;box-shadow:0 0 40px rgba(74,208,138,.5);animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+`;
+
+/* ---------- HTML ---------- */
+const HTML = `
+<div class="card">
+  <div class="brand"><h1>SATURDAY</h1><p>Premium AI Assistant · <b>v3.0</b></p></div>
+
+  <!-- STEP: SIGNUP -->
+  <div class="step" data-step="signup">
+    <label>तुमचं पूर्ण नाव <b>*</b></label>
+    <input id="su_name" placeholder="उदा. राहुल शर्मा" autocomplete="name">
+    <label>तुम्हाला काय म्हणून हाक मारायचं? <b>*</b></label>
+    <select id="su_call">
+      <option value="बॉस">बॉस (Boss)</option>
+      <option value="सर">सर (Sir)</option>
+      <option value="मॅडम">मॅडम (Madam)</option>
+      <option value="दादा">दादा (Dada)</option>
+      <option value="ताई">ताई (Tai)</option>
+      <option value="तुम्ही">तुम्ही (Respectful)</option>
+    </select>
+    <label>तुम्ही स्वतःला काय म्हणवून घेता? <b>*</b></label>
+    <input id="su_self" placeholder="उदा. राहुल, आरके, रॉकी" autocomplete="nickname">
+    <label>कॉलेजचं नाव</label>
+    <input id="su_college" placeholder="उदा. COEP Pune" autocomplete="organization">
+    <label>Signature / Short Name <b>*</b></label>
+    <input id="su_sign" placeholder="उदा. R.S. / RK" maxlength="8" autocomplete="off">
+    <div class="hint">हे नाव messages, exports, आणि branding मध्ये वापरलं जाईल.</div>
+    <label>मोबाईल नंबर <b>*</b></label>
+    <input id="su_phone" type="tel" placeholder="10 digit mobile" maxlength="10" inputmode="numeric" autocomplete="tel">
+    <label>तुमचा 4-अंकी PIN ठेवा <b>*</b></label>
+    <input id="su_pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="new-password">
+    <div class="hint">हा PIN नंतर SATURDAY उघडण्यासाठी लागेल. लक्षात ठेवा.</div>
+    <div class="err" id="su_err"></div>
+    <button class="pri" id="su_submit">तयार करा →</button>
+  </div>
+
+  <!-- STEP: SUCCESS -->
+  <div class="step" data-step="success">
+    <div class="welcome">
+      <div class="success-check">✓</div>
+      <h2>स्वागत, <span id="wel_name"></span>!</h2>
+      <p>तुमचं SATURDAY प्रोफाइल तयार झालं.</p>
+    </div>
+    <div class="hint" style="text-align:center;margin-top:14px">तुमचा Customer ID</div>
+    <div class="customer-id" id="wel_id">SAT-XXXX</div>
+    <div class="hint" style="text-align:center">हा ID जपून ठेवा. Support साठी लागेल.</div>
+    <button class="pri" id="wel_go">SATURDAY सुरू करा →</button>
+  </div>
+
+  <!-- STEP: LOGIN (PIN) -->
+  <div class="step" data-step="login">
+    <div class="welcome">
+      <h2>परत स्वागत, <span id="li_name"></span></h2>
+      <p id="li_sub">PIN टाका</p>
+    </div>
+    <label>PIN</label>
+    <input id="li_pin" type="password" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="current-password">
+    <div class="err" id="li_err"></div>
+    <button class="pri" id="li_submit">अनलॉक करा</button>
+    <button class="ghost" id="li_switch">दुसरं प्रोफाइल वापरा</button>
+  </div>
+
+  <!-- STEP: PROFILE PICKER -->
+  <div class="step" data-step="picker">
+    <div class="welcome"><h2>प्रोफाइल निवडा</h2><p>कोण वापरणार आहे?</p></div>
+    <div id="pk_list" style="margin-top:12px"></div>
+    <button class="pri" id="pk_new">नवीन प्रोफाइल तयार करा</button>
+  </div>
+</div>
+`;
+
+/* ---------- Inject ---------- */
+const styleEl = document.createElement("style");
+styleEl.textContent = CSS;
+document.head.appendChild(styleEl);
+const wrap = document.createElement("div");
+wrap.id = "satAuth";
+wrap.innerHTML = HTML;
+document.body.appendChild(wrap);
+
+const $ = s => wrap.querySelector(s);
+const $$ = s => Array.from(wrap.querySelectorAll(s));
+const showStep = name => { $$(".step").forEach(el => el.classList.remove("on")); $('[data-step="'+name+'"]').classList.add("on"); };
+
+/* ---------- Public API ---------- */
+const USER = {
+  profile: null,
+  get isLoggedIn(){ return !!this.profile; },
+  get name(){ return this.profile?.self || this.profile?.name || ""; },
+  get call(){ return this.profile?.call || "बॉस"; },
+  get sign(){ return this.profile?.sign || ""; },
+  get college(){ return this.profile?.college || ""; },
+  get phone(){ return this.profile?.phone || ""; },
+  get id(){ return this.profile?.id || ""; }
+};
+window.SATURDAY_USER = USER;
+
+/* ---------- Flow ---------- */
+let currentAttempts = 0;
+
+function openSignup(){
+  showStep("signup");
+  $("#su_err").textContent = "";
+  wrap.classList.add("open");
+}
+
+function openLogin(profile){
+  USER.profile = null;
+  currentAttempts = 0;
+  $("#li_name").textContent = profile.self || profile.name;
+  $("#li_sub").textContent = "Customer ID: " + profile.id;
+  $("#li_err").textContent = "";
+  $("#li_pin").value = "";
+  showStep("login");
+  wrap.classList.add("open");
+  setTimeout(() => $("#li_pin").focus(), 200);
+}
+
+function openPicker(){
+  const profiles = getProfiles();
+  const list = $("#pk_list");
+  const ids = Object.keys(profiles);
+  list.innerHTML = "";
+  if(!ids.length){ openSignup(); return; }
+  ids.forEach(id => {
+    const p = profiles[id];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.style.cssText = "width:100%;background:#060e22;border:1px solid rgba(232,196,124,.35);color:#eef4ff;border-radius:12px;padding:12px 14px;margin-bottom:8px;text-align:left;cursor:pointer;font-family:inherit;display:flex;justify-content:space-between;align-items:center";
+    btn.innerHTML = `<div><b style="color:#f6d58a">${p.self||p.name}</b><div style="font-size:11px;color:#9fb2d8;margin-top:2px">${p.id}</div></div><span style="color:#3b82f6;font-size:20px">→</span>`;
+    btn.onclick = () => openLogin(p);
+    list.appendChild(btn);
+  });
+  showStep("picker");
+  wrap.classList.add("open");
+}
+
+function finishLogin(profile){
+  USER.profile = profile;
+  setActive(profile.id);
+  wrap.classList.remove("open");
+  localStorage.setItem("key", localStorage.getItem("key") || "");
+  localStorage.setItem("nm", profile.self || profile.name);
+  window.dispatchEvent(new CustomEvent("saturday:login", { detail: profile }));
+}
+
+/* ---------- Signup handler ---------- */
+$("#su_submit").onclick = () => {
+  const err = $("#su_err");
+  const name = $("#su_name").value.trim();
+  const call = $("#su_call").value;
+  const self = $("#su_self").value.trim();
+  const college = $("#su_college").value.trim();
+  const sign = $("#su_sign").value.trim();
+  const phone = $("#su_phone").value.trim();
+  const pin = $("#su_pin").value.trim();
+
+  if(!name){ err.textContent = "पूर्ण नाव भरा"; return; }
+  if(!self){ err.textContent = "तुम्ही स्वतःला काय म्हणवता ते भरा"; return; }
+  if(!sign){ err.textContent = "Signature भरा"; return; }
+  if(!/^\d{10}$/.test(phone)){ err.textContent = "१० अंकी मोबाईल नंबर टाका"; return; }
+  if(!/^\d{4,6}$/.test(pin)){ err.textContent = "४-६ अंकी PIN टाका"; return; }
+
+  const id = genId();
+  const profile = { id, name, call, self, college, sign, phone, pinHash: hashPin(pin), createdAt: Date.now() };
+  const profiles = getProfiles();
+  profiles[id] = profile;
+  saveProfiles(profiles);
+
+  $("#wel_name").textContent = self;
+  $("#wel_id").textContent = id;
+  showStep("success");
+  $("#wel_go").onclick = () => finishLogin(profile);
+};
+
+/* ---------- Login handler ---------- */
+function tryLogin(){
+  const err = $("#li_err");
+  const pin = $("#li_pin").value.trim();
+  const activeId = getActive();
+  const profiles = getProfiles();
+  const p = profiles[activeId] || Object.values(profiles)[0];
+  if(!p){ openSignup(); return; }
+  if(hashPin(pin) === p.pinHash){
+    finishLogin(p);
+  } else {
+    currentAttempts++;
+    if(currentAttempts >= MAX_ATTEMPTS){
+      err.textContent = "३ चुकीचे प्रयत्न. कृपया पुन्हा प्रोफाइल निवडा.";
+      setTimeout(() => openPicker(), 1500);
+    } else {
+      err.textContent = "चुकीचा PIN. " + (MAX_ATTEMPTS - currentAttempts) + " प्रयत्न शिल्लक.";
+      $("#li_pin").value = "";
+    }
+  }
+}
+$("#li_submit").onclick = tryLogin;
+$("#li_pin").addEventListener("keydown", e => { if(e.key === "Enter") tryLogin(); });
+$("#li_switch").onclick = openPicker;
+$("#pk_new").onclick = openSignup;
+
+/* ---------- Entry point ---------- */
+window.SATURDAY_AUTH = {
+  open: openPicker,
+  logout: () => { USER.profile = null; localStorage.removeItem(ACTIVE); location.reload(); },
+  current: () => USER.profile,
+  verify: () => { if(!USER.profile){ openPicker(); return false; } return true; }
+};
+
+/* ---------- Auto-start ---------- */
+function boot(){
+  const activeId = getActive();
+  const profiles = getProfiles();
+  if(activeId && profiles[activeId]){
+    openLogin(profiles[activeId]);
+  } else if(Object.keys(profiles).length === 0){
+    openSignup();
+  } else {
+    openPicker();
+  }
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+})();
