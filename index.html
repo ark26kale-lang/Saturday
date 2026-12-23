@@ -15,7 +15,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <script src="theme-pro.js"></script>
-<script src="voice-engine.js"></script>
 <style>
 :root{
   --bg:#05060f; --bg2:#0a1020;
@@ -47,14 +46,11 @@ body{
 }
 #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
 header,.hud,#dash,#tools,#prof,.chips,#log,#ap,form,nav{position:relative;z-index:1}
-
 header{
-  display:flex;align-items:center;gap:12px;
-  padding:12px 16px;
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
   background:rgba(5,6,15,.78);
   backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:0;position:relative;
-  box-shadow:0 8px 30px #000a;
+  border-bottom:0;position:relative;box-shadow:0 8px 30px #000a;
 }
 header::after{
   content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
@@ -84,7 +80,6 @@ h1{
 }
 .ib:active{transform:translateY(2px) scale(.96)}
 .ib.on{background:var(--btn-grad);color:#fff;border-color:transparent}
-
 .hud{position:relative;height:44px;overflow:hidden;flex:none;perspective:160px}
 .grid{
   position:absolute;left:-60%;right:-60%;bottom:0;height:160%;
@@ -98,7 +93,6 @@ h1{
   position:relative;text-align:center;font:12px/44px ui-monospace,monospace;
   color:var(--accent2);letter-spacing:.18em;text-shadow:0 0 8px var(--accent-glow);
 }
-
 .chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{
@@ -109,7 +103,6 @@ h1{
   transition:transform .12s;
 }
 .chips button:active{transform:scale(.96)}
-
 #log{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
 .m{
   max-width:92%;padding:11px 14px;border-radius:16px;
@@ -133,14 +126,12 @@ h1{
   border-radius:10px;padding:4px 10px;font-size:13px;font-family:inherit;cursor:pointer;
 }
 .err{color:#ff8080}
-
 .ap{
   position:relative;z-index:1;padding:6px 14px;font-size:13px;
   color:var(--accent2);background:rgba(0,0,0,.9);min-height:0;
 }
 .ap:empty,body:not([data-v=chat]) .ap{display:none}
 .ap button{background:none;border:0;color:var(--accent2);font-size:15px;margin-left:6px;cursor:pointer}
-
 form{
   display:flex;gap:8px;
   padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
@@ -156,14 +147,11 @@ textarea{
   box-shadow:inset 0 2px 6px var(--sh-c1);
 }
 textarea:focus{outline:0;border-color:var(--accent);box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)}
-.mic,.go,.att{
-  border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex:none;cursor:pointer;
-}
+.mic,.go,.att{border:0;border-radius:50%;width:48px;height:48px;font-size:20px;flex:none;cursor:pointer}
 .mic{background:var(--btn-grad);color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
 .mic.on{background:#ff4d4d;animation:p 1s infinite}
 .go{background:var(--btn-grad);color:#fff;box-shadow:0 6px 18px var(--accent-glow)}
 .att{background:var(--card-grad);color:var(--txt);border:1px solid var(--hi-c);box-shadow:var(--inset-hi)}
-
 nav{
   display:flex;background:rgba(0,0,0,.92);
   border-top:1px solid var(--hi-c);
@@ -178,7 +166,6 @@ nav button{
 }
 nav button .ic{width:22px;height:22px;stroke:currentColor;fill:none}
 nav button.on{color:var(--accent2);text-shadow:0 0 10px var(--accent-glow)}
-
 #dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:14px 16px 24px}
 body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
 body:not([data-v=chat]) .chips,
@@ -188,13 +175,10 @@ body[data-v=dash] .hud,body[data-v=prof] .hud,body[data-v=tools] .hud{display:no
 body[data-v=dash] header .t,body[data-v=dash] header .orb{display:none}
 body[data-v=dash] header{justify-content:flex-end;background:transparent;box-shadow:none;padding-bottom:0}
 body[data-v=dash] header::after{display:none}
-
 .top{text-align:center}
 .logo{width:min(88%,420px);height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 14px var(--accent-glow))}
 .hello{margin-top:8px;font-size:17px;color:var(--txt)}
-.hello b{
-  background:var(--h1-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-}
+.hello b{background:var(--h1-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .orbwrap{display:flex;flex-direction:column;align-items:center;margin:18px 0 8px}
 .orb2{
   position:relative;width:148px;height:148px;border-radius:50%;
@@ -216,20 +200,15 @@ body[data-v=dash] header::after{display:none}
 .wave i:nth-child(3n){animation-delay:-.2s}
 .wave i:nth-child(4n){animation-delay:-.65s}
 @keyframes wv{50%{height:32px}}
-
 .dh{margin:2px 2px 12px}
 .dh h2{font-family:"Cinzel","Mukta",serif;font-size:19px;color:var(--accent2)}
 .dh p{font-size:13px;color:var(--mut);margin-top:2px}
-
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .g3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
 .card{
-  position:relative;text-align:center;
-  color:var(--txt);font-family:inherit;
-  padding:14px 10px 12px;border-radius:16px;
-  border:1px solid var(--hi-c);
-  background:var(--card-grad);
-  box-shadow:var(--sh-3),var(--inset-duo);
+  position:relative;text-align:center;color:var(--txt);font-family:inherit;
+  padding:14px 10px 12px;border-radius:16px;border:1px solid var(--hi-c);
+  background:var(--card-grad);box-shadow:var(--sh-3),var(--inset-duo);
   display:flex;flex-direction:column;gap:8px;align-items:center;
   cursor:pointer;transition:transform .12s;
 }
@@ -258,7 +237,6 @@ body[data-v=dash] header::after{display:none}
 }
 .mini{min-height:82px;justify-content:center}
 .mini b{font-size:12px}
-
 .pc{
   padding:12px 14px;margin:12px 0;border-radius:16px;
   background:var(--card-grad);border:1px solid var(--hi-c);
@@ -266,7 +244,6 @@ body[data-v=dash] header::after{display:none}
 }
 .pc b{color:var(--accent2)}
 .pc p{font-size:14px;margin-top:4px;color:var(--txt);line-height:1.6}
-
 .tl{
   display:block;text-decoration:none;color:var(--txt);
   padding:11px 13px;margin-bottom:10px;border-radius:14px;
@@ -276,7 +253,6 @@ body[data-v=dash] header::after{display:none}
 .tl b{color:var(--accent2);font-size:15px}
 .tl small{display:block;color:var(--mut);font-size:12.5px;margin-top:2px}
 .tl u{color:var(--accent2);font-size:12px;word-break:break-all}
-
 .fs{display:flex;gap:8px;margin:6px 0 14px}
 .fs input{
   flex:1;background:var(--bg);color:var(--txt);
@@ -287,19 +263,12 @@ body[data-v=dash] header::after{display:none}
   background:var(--btn-grad);border:0;border-radius:12px;
   padding:0 16px;font-weight:800;font-family:inherit;color:#fff;cursor:pointer;
 }
-
-/* Settings Sheet */
-#set,#hs{
-  position:fixed;inset:0;background:rgba(0,0,0,.9);
-  display:none;align-items:flex-end;z-index:30;
-}
+#set,#hs{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:flex-end;z-index:30}
 #set.open,#hs.open{display:flex}
 .sheet{
-  background:var(--card-grad);width:100%;
-  border-radius:22px 22px 0 0;
+  background:var(--card-grad);width:100%;border-radius:22px 22px 0 0;
   padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
-  border-top:2px solid var(--accent);
-  box-shadow:0 -12px 40px var(--sh-c2);
+  border-top:2px solid var(--accent);box-shadow:0 -12px 40px var(--sh-c2);
   max-height:90%;overflow-y:auto;
 }
 .sheet h2{font-size:18px;margin-bottom:12px;color:var(--accent2)}
@@ -324,8 +293,6 @@ body[data-v=dash] header::after{display:none}
 }
 .row .pri{background:var(--btn-grad);border:0;color:#fff;font-weight:700}
 #memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
-
-/* In-App Browser */
 #tw{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
 #tw.open{display:flex}
 .twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--hi-c)}
@@ -337,24 +304,18 @@ body[data-v=dash] header::after{display:none}
 #twf{flex:1;border:0;width:100%;background:#fff}
 .twp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid var(--hi-c)}
 .twp textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--hi-c);border-radius:10px;padding:8px;font-family:inherit}
-
-/* Voice Picker Buttons */
 .voice-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
 .v-btn{
-  padding:10px;border-radius:10px;
-  background:var(--card);color:var(--txt);
-  border:1px solid var(--hi-c);font-family:inherit;font-size:13px;
-  cursor:pointer;transition:all .15s;
+  padding:10px;border-radius:10px;background:var(--card);color:var(--txt);
+  border:1px solid var(--hi-c);font-family:inherit;font-size:13px;cursor:pointer;
+  transition:all .15s;
 }
 .v-btn.on{background:var(--btn-grad);color:#fff;border-color:transparent;font-weight:700}
-
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body data-v="dash" data-theme="noir">
-
 <canvas id="stars"></canvas>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
@@ -365,7 +326,6 @@ body[data-v=dash] header::after{display:none}
     </linearGradient>
   </defs>
 </svg>
-
 <header>
   <div class="orb" id="orb"></div>
   <div class="t">
@@ -376,20 +336,13 @@ body[data-v=dash] header::after{display:none}
   <button class="ib" id="vb" aria-label="आवाज चालू/बंद">🔊</button>
   <button class="ib" id="sb" aria-label="सेटिंग्ज">⚙️</button>
 </header>
-
-<div class="hud">
-  <div class="grid"></div>
-  <div class="stat" id="stat">SATURDAY // ONLINE</div>
-</div>
-
+<div class="hud"><div class="grid"></div><div class="stat" id="stat">SATURDAY // ONLINE</div></div>
 <div id="dash"></div>
 <div id="tools"></div>
 <div id="prof"></div>
-
 <div class="chips" id="chips"></div>
 <div id="log"></div>
 <div id="ap" class="ap"></div>
-
 <form id="f">
   <button type="button" class="mic" id="mic" aria-label="बोला">🎤</button>
   <button type="button" class="att" id="att" aria-label="फोटो/फाईल जोडा">📎</button>
@@ -397,77 +350,51 @@ body[data-v=dash] header::after{display:none}
   <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
   <button class="go" aria-label="पाठवा">➤</button>
 </form>
-
 <nav id="tab"></nav>
-
-<!-- SETTINGS SHEET -->
 <div id="set">
   <div class="sheet">
     <h2>⚙️ सेटिंग्ज</h2>
-
-    <label for="key">Gemini API Key (फक्त तुमच्या फोनमध्ये साठवली जाते)</label>
+    <label for="key">Gemini API Key</label>
     <input type="password" id="key" autocomplete="off" placeholder="AIza...">
-
     <label for="nm">तुमचं नाव</label>
     <input type="text" id="nm" placeholder="उदा. राहुल">
-
     <label for="md">AI मॉडेल</label>
     <input type="text" id="md" autocomplete="off">
-
-    <label>🗣️ आवाज निवडा (Voice Selection)</label>
+    <label>🗣️ आवाज निवडा</label>
     <div class="voice-picker">
-      <button type="button" class="v-btn" data-style="dipali">👩 Dipali (Premium)</button>
-      <button type="button" class="v-btn" data-style="swathi">👧 Swathi (Young)</button>
-      <button type="button" class="v-btn" data-style="karan">👨 Karan (Deep)</button>
-      <button type="button" class="v-btn" data-style="chhava">🧔 Chhava (Bold)</button>
+      <button type="button" class="v-btn" data-style="dipali">👩 Dipali</button>
+      <button type="button" class="v-btn" data-style="swathi">👧 Swathi</button>
+      <button type="button" class="v-btn" data-style="karan">👨 Karan</button>
+      <button type="button" class="v-btn" data-style="chhava">🧔 Chhava</button>
     </div>
-
-    <label for="s_tts">आवाजाचं मॉडेल (TTS)</label>
+    <label for="s_tts">आवाजाचं मॉडेल</label>
     <input type="text" id="s_tts" placeholder="gemini-2.5-flash-preview-tts">
-
     <label for="s_style">आवाजाची शैली</label>
     <textarea id="s_style" rows="3"></textarea>
-
-    <label for="s_img">फोटो जनरेशन URL ({p}=वर्णन, {s}=seed)</label>
+    <label for="s_img">फोटो जनरेशन URL</label>
     <input type="text" id="s_img" placeholder="https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}">
-
-    <label for="s_city">शहर (हवामानासाठी)</label>
+    <label for="s_city">शहर</label>
     <input type="text" id="s_city" placeholder="Latur">
-
-    <label for="s_stocks">स्टॉक्स वॉचलिस्ट</label>
+    <label for="s_stocks">स्टॉक्स</label>
     <input type="text" id="s_stocks" placeholder="RELIANCE.NS, TCS.NS">
-
-    <label for="s_tasks">SATURDAY ची कामांची यादी</label>
+    <label for="s_tasks">कामांची यादी</label>
     <textarea id="s_tasks" rows="3"></textarea>
-
     <label for="s_cid">Google OAuth Client ID</label>
     <input type="text" id="s_cid" placeholder="xxxx.apps.googleusercontent.com">
-
-    <div class="row">
-      <button id="gc" type="button">🔗 Google कनेक्ट करा</button>
-    </div>
+    <div class="row"><button id="gc" type="button">🔗 Google कनेक्ट</button></div>
     <div class="sub" id="gst"></div>
-
-    <div class="row">
-      <button id="ins" type="button" style="display:none">📲 अॅप इन्स्टॉल करा</button>
-    </div>
-
-    <label>🧩 SATURDAY ची नवीन स्किल्स (Custom APIs)</label>
+    <div class="row"><button id="ins" type="button" style="display:none">📲 अॅप इन्स्टॉल करा</button></div>
+    <label>🧩 Custom Skills</label>
     <div id="customSkillsList" style="margin-bottom:8px;font-size:12px;color:var(--mut)"></div>
     <div class="row" style="margin-top:0">
-      <input type="text" id="skillName" placeholder="स्किलचं नाव" style="flex:1;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--dark-c);color:var(--txt);font-size:14px">
-      <input type="text" id="skillUrl" placeholder="API URL" style="flex:2;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--dark-c);color:var(--txt);font-size:14px">
+      <input type="text" id="skillName" placeholder="नाव" style="flex:1;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--dark-c);color:var(--txt);font-size:14px">
+      <input type="text" id="skillUrl" placeholder="URL" style="flex:2;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--dark-c);color:var(--txt);font-size:14px">
       <button type="button" id="addSkillBtn" style="background:#25d366;border:0;color:#04230f;font-weight:bold;border-radius:10px;padding:0 15px;cursor:pointer">➕</button>
     </div>
-
     <label>🔔 नोटिफिकेशन्स</label>
-    <div class="row">
-      <button id="notifyBtn" type="button" style="background:#25d366;color:#04230f;border:0;font-weight:700">🔔 नोटिफिकेशन चालू करा</button>
-    </div>
-
-    <label>SATURDAY ला आठवणी</label>
+    <div class="row"><button id="notifyBtn" type="button" style="background:#25d366;color:#04230f;border:0;font-weight:700">🔔 चालू करा</button></div>
+    <label>आठवणी</label>
     <div id="memv"></div>
-
     <div class="row">
       <button class="pri" id="save">सेव्ह करा</button>
       <button id="cm">आठवणी पुसा</button>
@@ -476,8 +403,6 @@ body[data-v=dash] header::after{display:none}
     </div>
   </div>
 </div>
-
-<!-- IN-APP BROWSER -->
 <div id="tw">
   <div class="twb">
     <button id="twx" type="button">✕</button>
@@ -487,44 +412,34 @@ body[data-v=dash] header::after{display:none}
   </div>
   <iframe id="twf" allow="clipboard-read; clipboard-write; microphone; camera" referrerpolicy="no-referrer"></iframe>
   <div class="twp">
-    <div class="sub">काही साइट्स अॅपमध्ये उघडू देत नाहीत. रिकामं दिसलं तर ↗ दाबा.</div>
-    <textarea id="twt" rows="2" placeholder="टूलमधून कॉपी केलेला मजकूर इथे पेस्ट करा"></textarea>
+    <div class="sub">साइट अॅपमध्ये उघडत नसेल तर ↗ दाबा.</div>
+    <textarea id="twt" rows="2" placeholder="कॉपी केलेला मजकूर इथे पेस्ट करा"></textarea>
     <div class="row">
       <button id="twpaste" type="button">📥 पेस्ट</button>
       <button class="pri" id="twgo" type="button">➤ SATURDAY ला पाठवा</button>
     </div>
   </div>
 </div>
-
-<!-- DAILY LEDGER SHEET -->
 <div id="hs">
   <div class="sheet">
     <h2>📒 आजचा हिशोब</h2>
     <div id="hsum"></div>
-
     <label for="h_orders">आजच्या ऑर्डर्स</label>
     <input type="number" inputmode="numeric" id="h_orders">
-
     <label for="h_cust">नवीन ग्राहक</label>
     <input type="number" inputmode="numeric" id="h_cust">
-
     <label for="h_rev">आजची कमाई (₹)</label>
     <input type="number" inputmode="numeric" id="h_rev">
-
-    <label for="h_posts">आजच्या पोस्ट्स / रील्स</label>
+    <label for="h_posts">पोस्ट्स / रील्स</label>
     <input type="number" inputmode="numeric" id="h_posts">
-
     <label for="h_note">नोंद</label>
     <input type="text" id="h_note">
-
     <label for="h_goal">आठवड्याचं ध्येय (₹)</label>
     <input type="number" inputmode="numeric" id="h_goal">
-
     <div id="hlist"></div>
-
     <div class="row">
       <button class="pri" id="hsave" type="button">सेव्ह करा</button>
-      <button id="hrev" type="button">📊 आठवड्याचा रिव्ह्यू</button>
+      <button id="hrev" type="button">📊 रिव्ह्यू</button>
       <button id="hclose" type="button">बंद</button>
     </div>
   </div>
@@ -532,7 +447,7 @@ body[data-v=dash] header::after{display:none}
 
 <script>
 /* ============================================================
-   SATURDAY — Core Application v3.0
+   SATURDAY — Core Application v3.0.1 (HIST FIX + GLOBAL SPK)
    ============================================================ */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -543,18 +458,47 @@ const LS = (k, v) => {
   }catch(e){ return null; }
 };
 
+/* ========== ✅ FIX 1: जुन्या hist entries साफ करा ========== */
+function cleanHist(raw){
+  if(!Array.isArray(raw)) return [];
+  const out = [];
+  for(const m of raw){
+    if(!m || typeof m !== "object") continue;
+    let role = m.role || (m.r === "u" || m.r === "user" ? "user" : "model");
+    if(role === "u" || role === "user") role = "user";
+    else role = "model";
+    let text = "";
+    if(typeof m.text === "string") text = m.text;
+    else if(typeof m.t === "string") text = m.t;
+    else if(typeof m.msg === "string") text = m.msg;
+    else if(typeof m.content === "string") text = m.content;
+    else if(typeof m.parts === "string") text = m.parts;
+    else if(Array.isArray(m.parts)) text = m.parts.map(p => (p && (p.text || p.t)) || "").join("");
+    text = String(text || "").trim();
+    if(!text) continue;
+    out.push({ role, text });
+  }
+  return out;
+}
+
 let key = LS("key") || "";
 let name = LS("nm") || "";
-let mem = LS("mem") || [];
-let hist = LS("hist") || [];
+let mem = Array.isArray(LS("mem")) ? LS("mem") : [];
+let hist = cleanHist(LS("hist") || []);
+LS("hist", hist);   // पुन्हा स्वच्छ स्वरूपात सेव्ह
+
 let voiceOn = LS("voice") !== false;
 let busy = false;
 let MODEL = LS("model") || "gemini-2.5-flash";
 let customSkills = LS("custom_skills") || [];
 let installPrompt = null;
 
-/* ---------- State object used by voice/studio scripts ---------- */
-const S = {
+/* ========== ✅ FIX 2: Global S / Spk / spkId ========== */
+var spkId = 0;
+var audioCtx = null;
+try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
+
+window.S = {
   voice: LS("voice_id") || "mr-IN-AarohiNeural",
   voiceStyle: LS("voice_style") || "dipali",
   tasks: LS("s_tasks") || "",
@@ -564,22 +508,20 @@ const S = {
   ttsModel: LS("s_tts") || "gemini-2.5-flash-preview-tts",
   ttsStyle: LS("s_style") || ""
 };
-window.S = S;
+var S = window.S;
+
 window.MODEL = MODEL;
 
-/* ---------- Speech Engine (Spk) ---------- */
-let spkId = 0;
-let audioCtx = null;
-try{ audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){}
-
-const Spk = {
+window.Spk = {
   q: [],
   generating: false,
   run(){},
   genNext(){},
   push(text){
     if(!voiceOn || !text) return;
-    this.q.push({ t: text, status: "edge" });
+    const clean = String(text).trim();
+    if(!clean) return;
+    this.q.push({ t: clean, status: "edge" });
     if(this.q.length === 1) this.run();
   },
   stop(){
@@ -589,24 +531,18 @@ const Spk = {
     $$("#orb, .orb, .orb2").forEach(el => el.classList.remove("talk"));
   }
 };
-window.Spk = Spk;
+var Spk = window.Spk;
 
-async function gbuf(t){
-  return null;
-}
-window.gbuf = gbuf;
+window.gbuf = async function(t){ return null; };
+var gbuf = window.gbuf;
 
 /* ---------- Topics ---------- */
 const TOPICS = [
-  "सायकॉलॉजी",
-  "कम्युनिकेशन",
-  "मॅनिप्युलेशन (ओळखणं व स्वतःचा बचाव)",
-  "बिझनेस माइंडसेट",
-  "सेल्स",
-  "मार्केटिंग"
+  "सायकॉलॉजी","कम्युनिकेशन","मॅनिप्युलेशन (ओळखणं व स्वतःचा बचाव)",
+  "बिझनेस माइंडसेट","सेल्स","मार्केटिंग"
 ];
 
-/* ---------- Ledger Helper ---------- */
+/* ---------- Ledger ---------- */
 function getLedger(){ return LS("ledger") || []; }
 function ledgerTxt(){
   const l = getLedger();
@@ -632,35 +568,16 @@ const SYS = () => {
 त्यांचं कॉलेज: ${college || "माहीत नाही"}. त्यांचा signature: ${sign || "नाही"}.
 
 तू एक अत्यंत प्रोफेशनल, शिस्तबद्ध आणि स्मार्ट असिस्टंट आहेस.
-बॉसच्या रुटीनचा तू स्वतः फॉलो-अप घेतोस.
-नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको.
-जे खरं आहे तेच सांग; माहीत नसेल तर स्पष्ट सांग. बॉस चुकत असेल तर सरळ सांग.
-
-उत्तराची पद्धत नेहमी:
-पहिली ओळ = थेट उत्तर १ ओळीत.
-नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर).
-शेवटी "आजची कृती:" म्हणून १ कृती.
-उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव.
-
-तुझी कामं:
-(१) रोज ८ मिनिटांचा पुस्तक सारांश + १ कृती; आजचा विषय: ${TOPICS[doy % 6]}.
-(२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक दे.
-    बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा टार्गेट दे आणि रात्री प्रामाणिक फीडबॅक दे.
-(३) YouTube/Instagram साठी कंटेंट, स्क्रिप्ट, शूटिंग प्लॅन दे.
-(४) WhatsApp/Email मेसेजचं उत्तर लिहून दे.
-(५) अॅप बनवून दे.
-
-बॉसचा खरा हिशोब (शेवटचे ७ दिवस):
-${ledgerTxt()}
-
-बॉसची कामांची यादी (tasks): ${S.tasks || "अजून नाही"}.
-तुझ्याकडे टूल्स आहेत: ईमेल, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स.
-गरज असेल तेव्हा वापर.
+नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको.
+उत्तराची पद्धत: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३-४ मुद्दे. शेवटी "आजची कृती:" म्हणून १ कृती.
+आजचा विषय: ${TOPICS[doy % 6]}.
+बॉसचा खरा हिशोब (शेवटचे ७ दिवस): ${ledgerTxt()}
+बॉसची कामांची यादी: ${S.tasks || "अजून नाही"}.
 आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN", {dateStyle:"full", timeStyle:"short"})}.
 बॉसबद्दल आठवणी: ${mem.length ? mem.join("; ") : "अजून काही नाही"}.`;
 
   if (customSkills.length) {
-    sys += `\n\nतुझ्याकडे खालील कस्टम स्किल्स (APIs) उपलब्ध आहेत:\n`;
+    sys += `\n\nकस्टम स्किल्स:\n`;
     customSkills.forEach(s => { sys += `- ${s.name}: ${s.url}\n`; });
   }
   return sys;
@@ -671,7 +588,7 @@ function renderSkills(){
   const el = document.getElementById("customSkillsList");
   if(!el) return;
   if(!customSkills.length){
-    el.innerHTML = "अजून कोणतीही स्किल ॲड केलेली नाही.";
+    el.innerHTML = "अजून कोणतीही स्किल नाही.";
     return;
   }
   el.innerHTML = customSkills.map((s, i) => `
@@ -689,15 +606,15 @@ window.removeSkill = index => {
 
 /* ---------- Chips ---------- */
 const CHIPS = [
-  ["🎬 रील बनवा", "fill:माझ्यासाठी या विषयावर ३० सेकंदाची रील बनव: "],
-  ["📲 प्लॅन → कॅलेंडर", "आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव आणि त्यात कामांची यादी टाक"],
-  ["📚 आजचा सारांश", "आजचा ८ मिनिटांचा पुस्तक सारांश दे आणि १ कृती सांग"],
-  ["💰 आजचा टार्गेट", "आजचा कमाईचा टार्गेट आणि त्यासाठी काय करायचं ते सांग"],
+  ["🎬 रील बनवा", "fill:माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव: "],
+  ["📲 आजचा प्लॅन", "fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन दे"],
+  ["📚 आजचा सारांश", "fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे"],
+  ["💰 आजचा टार्गेट", "fill:आजचा कमाईचा टार्गेट सांग"],
   ["📒 हिशोब", "open:hs"],
   ["🧩 स्किल्स", "open:set"]
 ];
 
-/* ---------- Gemini API ---------- */
+/* ---------- Gemini ---------- */
 const FUNCS = [];
 const TOOLS = {};
 window.FUNCS = FUNCS;
@@ -717,7 +634,7 @@ async function gem(model, body){
 }
 window.gem = gem;
 
-/* ---------- UI Helpers ---------- */
+/* ---------- Helpers ---------- */
 function esc(s){
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
@@ -773,11 +690,7 @@ function renderNav(){
 }
 
 function go(v){
-  if(v === "chat"){
-    document.body.dataset.v = "chat";
-  } else {
-    document.body.dataset.v = v;
-  }
+  document.body.dataset.v = v;
   $$("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   if(v === "dash") renderDash();
   if(v === "tools") renderTools();
@@ -785,13 +698,12 @@ function go(v){
 }
 window.go = go;
 
-/* ---------- Render Dashboard ---------- */
+/* ---------- Dashboard ---------- */
 function renderDash(){
   const el = $("#dash");
   const u = window.SATURDAY_USER || {};
   const call = u.call || name || "बॉस";
   const self = u.self || name || "तुमचं नाव";
-
   const hour = new Date().getHours();
   const greet = hour < 12 ? "शुभ प्रभात" : hour < 17 ? "शुभ दुपार" : "शुभ संध्याकाळ";
 
@@ -800,44 +712,20 @@ function renderDash(){
       <img src="logo.png" class="logo" alt="SATURDAY" onerror="this.style.display='none'">
       <div class="hello">${greet}, <b>${esc(self)}</b> 👋</div>
     </div>
-
     <div class="orbwrap">
       <div class="orb2" id="orb2"></div>
       <div class="wave">${Array.from({length: 9}, () => "<i></i>").join("")}</div>
     </div>
-
     <div class="pc">
       <b>आजचं लक्ष्य</b>
-      <p>${TOPICS[Math.floor(Date.now()/864e5) % 6]} — आजचा सारांश आणि प्लॅन तयार आहे. चॅटमध्ये "आजचा प्लॅन" म्हणा.</p>
+      <p>${TOPICS[Math.floor(Date.now()/864e5) % 6]} — चॅटमध्ये "आजचा प्लॅन" म्हणा.</p>
     </div>
-
     <div class="g2">
-      <button class="card" data-act="chat">
-        <span class="ci">💬</span>
-        <b>चॅट सुरू करा</b>
-        <span class="d">SATURDAY शी बोला</span>
-        <em>चॅट</em>
-      </button>
-      <button class="card" data-act="plan">
-        <span class="ci">📅</span>
-        <b>आजचा प्लॅन</b>
-        <span class="d">सकाळी ७ ते रात्री १०</span>
-        <em>प्लॅन</em>
-      </button>
-      <button class="card" data-act="ledger">
-        <span class="ci">📒</span>
-        <b>आजचा हिशोब</b>
-        <span class="d">ऑर्डर, ग्राहक, कमाई</span>
-        <em>हिशोब</em>
-      </button>
-      <button class="card" data-act="studio">
-        <span class="ci">🎬</span>
-        <b>स्टुडिओ प्रो</b>
-        <span class="d">व्हिडिओ एडिट + AI</span>
-        <em>Pro</em>
-      </button>
+      <button class="card" data-act="chat"><span class="ci">💬</span><b>चॅट</b><span class="d">SATURDAY शी बोला</span><em>चॅट</em></button>
+      <button class="card" data-act="plan"><span class="ci">📅</span><b>आजचा प्लॅन</b><span class="d">सकाळी ७ ते रात्री १०</span><em>प्लॅन</em></button>
+      <button class="card" data-act="ledger"><span class="ci">📒</span><b>हिशोब</b><span class="d">ऑर्डर, कमाई</span><em>हिशोब</em></button>
+      <button class="card" data-act="studio"><span class="ci">🎬</span><b>स्टुडिओ प्रो</b><span class="d">व्हिडिओ एडिट</span><em>Pro</em></button>
     </div>
-
     <div class="g3">
       <button class="card mini" data-act="summary"><b>📚 सारांश</b></button>
       <button class="card mini" data-act="target"><b>💰 टार्गेट</b></button>
@@ -861,66 +749,24 @@ function renderDash(){
   });
 }
 
-/* ---------- Render Tools ---------- */
+/* ---------- Tools ---------- */
 function renderTools(){
   const el = $("#tools");
   el.innerHTML = `
-    <div class="dh"><h2>🧰 टूल्स</h2><p>रोजच्या कामासाठी उपयुक्त साधनं</p></div>
-
+    <div class="dh"><h2>🧰 टूल्स</h2><p>रोजची साधनं</p></div>
     <div class="fs">
-      <input id="toolUrl" placeholder="https://... लिंक टाका आणि उघडा">
+      <input id="toolUrl" placeholder="https://... लिंक टाका">
       <button id="toolGo">उघडा</button>
     </div>
-
     <div class="g2">
-      <button class="card" data-tool="weather">
-        <span class="ci">🌤️</span>
-        <b>हवामान</b>
-        <span class="d">${esc(S.city)}</span>
-        <em>पहा</em>
-      </button>
-      <button class="card" data-tool="stocks">
-        <span class="ci">📈</span>
-        <b>स्टॉक्स</b>
-        <span class="d">वॉचलिस्ट</span>
-        <em>पहा</em>
-      </button>
-      <button class="card" data-tool="youtube">
-        <span class="ci">▶️</span>
-        <b>YouTube</b>
-        <span class="d">स्टॅट्स / स्टुडिओ</span>
-        <em>उघडा</em>
-      </button>
-      <button class="card" data-tool="whatsapp">
-        <span class="ci">💬</span>
-        <b>WhatsApp</b>
-        <span class="d">मेसेज लिंक</span>
-        <em>उघडा</em>
-      </button>
-      <button class="card" data-tool="calendar">
-        <span class="ci">📅</span>
-        <b>Calendar</b>
-        <span class="d">Google Calendar</span>
-        <em>उघडा</em>
-      </button>
-      <button class="card" data-tool="gmail">
-        <span class="ci">✉️</span>
-        <b>Gmail</b>
-        <span class="d">ईमेल</span>
-        <em>उघडा</em>
-      </button>
-      <button class="card" data-tool="studio">
-        <span class="ci">🎬</span>
-        <b>Studio Pro</b>
-        <span class="d">व्हिडिओ एडिटर</span>
-        <em>उघडा</em>
-      </button>
-      <button class="card" data-tool="ledger">
-        <span class="ci">📒</span>
-        <b>हिशोब</b>
-        <span class="d">आजची नोंद</span>
-        <em>उघडा</em>
-      </button>
+      <button class="card" data-tool="weather"><span class="ci">🌤️</span><b>हवामान</b><span class="d">${esc(S.city)}</span><em>पहा</em></button>
+      <button class="card" data-tool="stocks"><span class="ci">📈</span><b>स्टॉक्स</b><span class="d">वॉचलिस्ट</span><em>पहा</em></button>
+      <button class="card" data-tool="youtube"><span class="ci">▶️</span><b>YouTube</b><span class="d">स्टुडिओ</span><em>उघडा</em></button>
+      <button class="card" data-tool="whatsapp"><span class="ci">💬</span><b>WhatsApp</b><span class="d">Web</span><em>उघडा</em></button>
+      <button class="card" data-tool="calendar"><span class="ci">📅</span><b>Calendar</b><span class="d">Google</span><em>उघडा</em></button>
+      <button class="card" data-tool="gmail"><span class="ci">✉️</span><b>Gmail</b><span class="d">ईमेल</span><em>उघडा</em></button>
+      <button class="card" data-tool="studio"><span class="ci">🎬</span><b>Studio Pro</b><span class="d">व्हिडिओ</span><em>उघडा</em></button>
+      <button class="card" data-tool="ledger"><span class="ci">📒</span><b>हिशोब</b><span class="d">आजची नोंद</span><em>उघडा</em></button>
     </div>
   `;
 
@@ -945,7 +791,7 @@ function renderTools(){
   });
 }
 
-/* ---------- Render Profile ---------- */
+/* ---------- Profile ---------- */
 function renderProf(){
   const el = $("#prof");
   const u = window.SATURDAY_USER || {};
@@ -957,7 +803,6 @@ function renderProf(){
 
   el.innerHTML = `
     <div class="dh"><h2>👤 प्रोफाइल</h2><p>तुमची माहिती</p></div>
-
     <div class="pc">
       <b>${esc(self)}</b>
       <p>
@@ -967,31 +812,14 @@ function renderProf(){
         Signature: ${esc(sign)}
       </p>
     </div>
-
     <div class="g2">
-      <button class="card" data-p="edit">
-        <span class="ci">⚙️</span>
-        <b>सेटिंग्ज</b>
-        <span class="d">API Key, आवाज, शहर</span>
-        <em>उघडा</em>
-      </button>
-      <button class="card" data-p="ledger">
-        <span class="ci">📒</span>
-        <b>आजचा हिशोब</b>
-        <span class="d">ऑर्डर व कमाई</span>
-        <em>उघडा</em>
-      </button>
-      <button class="card" data-p="logout">
-        <span class="ci">🚪</span>
-        <b>लॉगआउट</b>
-        <span class="d">प्रोफाइल बंद करा</span>
-        <em>Logout</em>
-      </button>
+      <button class="card" data-p="edit"><span class="ci">⚙️</span><b>सेटिंग्ज</b><span class="d">API Key, आवाज</span><em>उघडा</em></button>
+      <button class="card" data-p="ledger"><span class="ci">📒</span><b>हिशोब</b><span class="d">ऑर्डर व कमाई</span><em>उघडा</em></button>
+      <button class="card" data-p="logout"><span class="ci">🚪</span><b>लॉगआउट</b><span class="d">प्रोफाइल बंद</span><em>Logout</em></button>
     </div>
-
     <div class="pc">
       <b>SATURDAY बद्दल</b>
-      <p>Version 3.0 · Premium AI Assistant<br>तुमचा राईट हँड पार्टनर</p>
+      <p>Version 3.0 · Premium AI Assistant</p>
     </div>
   `;
 
@@ -1008,7 +836,7 @@ function renderProf(){
   });
 }
 
-/* ---------- Chat Log ---------- */
+/* ---------- Chat ---------- */
 function addMsg(role, text){
   const log = $("#log");
   const div = document.createElement("div");
@@ -1032,7 +860,6 @@ function addErr(text){
   log.scrollTop = log.scrollHeight;
 }
 
-/* ---------- Quick Send ---------- */
 function sendQuick(text){
   const ta = $("#in");
   ta.value = text;
@@ -1040,7 +867,7 @@ function sendQuick(text){
   sendMessage();
 }
 
-/* ---------- Send Message ---------- */
+/* ---------- ✅ FIX 3: sendMessage मध्ये safe contents ---------- */
 async function sendMessage(){
   if(busy) return;
   const ta = $("#in");
@@ -1062,16 +889,24 @@ async function sendMessage(){
   const loadDiv = addMsg("a", "… विचार करत आहे…");
 
   try{
-    const contents = hist.slice(-16).map(m => ({
-      role: m.role === "u" ? "user" : "model",
-      parts: [{ text: m.text }]
-    }));
+    /* ✅ SAFE contents — रिकामे entries filter आणि text string confirm */
+    const contents = hist
+      .filter(m => m && typeof m.text === "string" && m.text.trim().length > 0)
+      .slice(-16)
+      .map(m => ({
+        role: (m.role === "user" || m.role === "u") ? "user" : "model",
+        parts: [{ text: String(m.text).trim() }]
+      }));
+
+    if(!contents.length){
+      throw new Error("पाठवण्यासाठी काही मजकूर नाही.");
+    }
 
     const body = {
       systemInstruction: { parts: [{ text: SYS() }] },
-      contents,
-      tools: FUNCS.length ? [{ functionDeclarations: FUNCS }] : undefined
+      contents
     };
+    if(FUNCS.length) body.tools = [{ functionDeclarations: FUNCS }];
 
     let reply = "";
     let loop = 0;
@@ -1099,15 +934,16 @@ async function sendMessage(){
         continue;
       }
 
-      reply = parts.map(p => p.text || "").join("");
+      reply = parts.map(p => p.text || "").join("").trim();
       break;
     }
 
-    loadDiv.innerHTML = mdLite(reply || "मला उत्तर सापडलं नाही.");
-    hist.push({ role: "a", text: reply });
+    if(!reply) reply = "मला उत्तर सापडलं नाही.";
+    loadDiv.innerHTML = mdLite(reply);
+    hist.push({ role: "model", text: reply });
     LS("hist", hist);
 
-    if(voiceOn) Spk.push(reply);
+    if(voiceOn && window.Spk) Spk.push(reply);
 
   }catch(e){
     loadDiv.innerHTML = `<span class="err">त्रुटी: ${esc(e.message)}</span>`;
@@ -1133,24 +969,17 @@ function initRecog(){
     ta.value = (ta.value ? ta.value + " " : "") + txt;
     autoResize(ta);
   };
-  r.onend = () => {
-    listening = false;
-    $("#mic").classList.remove("on");
-  };
-  r.onerror = () => {
-    listening = false;
-    $("#mic").classList.remove("on");
-  };
+  r.onend = () => { listening = false; $("#mic").classList.remove("on"); };
+  r.onerror = () => { listening = false; $("#mic").classList.remove("on"); };
   return r;
 }
 
-/* ---------- Textarea Auto Resize ---------- */
 function autoResize(ta){
   ta.style.height = "auto";
   ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
 }
 
-/* ---------- Settings Sheet ---------- */
+/* ---------- Sheets ---------- */
 function openSet(){
   $("#key").value = key;
   $("#nm").value = name;
@@ -1169,7 +998,6 @@ function openSet(){
 }
 function closeSet(){ $("#set").classList.remove("open"); }
 
-/* ---------- Ledger Sheet ---------- */
 function openLedger(){
   const l = getLedger();
   const today = new Date().toISOString().slice(0, 10);
@@ -1187,7 +1015,6 @@ function openLedger(){
   $("#hs").classList.add("open");
 }
 
-/* ---------- In-App Browser ---------- */
 function openBrowser(url){
   $("#twn").textContent = url;
   $("#twf").src = url;
@@ -1195,7 +1022,7 @@ function openBrowser(url){
   $("#tw").classList.add("open");
 }
 
-/* ---------- Stars Background ---------- */
+/* ---------- Stars ---------- */
 function initStars(){
   const c = $("#stars");
   const ctx = c.getContext("2d");
@@ -1204,10 +1031,8 @@ function initStars(){
     W = c.width = innerWidth;
     H = c.height = innerHeight;
     stars = Array.from({length: 70}, () => ({
-      x: Math.random() * W,
-      y: Math.random() * H,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random() * 0.6 + 0.2,
+      x: Math.random() * W, y: Math.random() * H,
+      r: Math.random() * 1.4 + 0.3, a: Math.random() * 0.6 + 0.2,
       s: Math.random() * 0.3 + 0.05
     }));
   }
@@ -1228,61 +1053,40 @@ function initStars(){
   draw();
 }
 
-/* ============================================================
-   EVENT BINDINGS
-   ============================================================ */
+/* ---------- Events ---------- */
 function bindEvents(){
-  // Form submit
-  $("#f").addEventListener("submit", e => {
-    e.preventDefault();
-    sendMessage();
-  });
-
-  // Textarea auto-resize + Enter send
+  $("#f").addEventListener("submit", e => { e.preventDefault(); sendMessage(); });
   $("#in").addEventListener("input", e => autoResize(e.target));
   $("#in").addEventListener("keydown", e => {
-    if(e.key === "Enter" && !e.shiftKey){
-      e.preventDefault();
-      sendMessage();
-    }
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); }
   });
 
-  // Mic
   $("#mic").onclick = () => {
     if(!recog) recog = initRecog();
-    if(!recog){ alert("या ब्राउझरमध्ये व्हॉइस रेकग्निशन उपलब्ध नाही."); return; }
+    if(!recog){ alert("व्हॉइस रेकग्निशन उपलब्ध नाही."); return; }
     if(listening){ recog.stop(); return; }
-    try{
-      recog.start();
-      listening = true;
-      $("#mic").classList.add("on");
-    }catch(e){}
+    try{ recog.start(); listening = true; $("#mic").classList.add("on"); }catch(e){}
   };
 
-  // Header buttons
-  $("#wb").onclick = () => {
-    $("#mic").click();
-  };
+  $("#wb").onclick = () => $("#mic").click();
   $("#vb").onclick = () => {
     voiceOn = !voiceOn;
     LS("voice", voiceOn);
     $("#vb").classList.toggle("on", voiceOn);
-    if(!voiceOn) Spk.stop();
+    if(!voiceOn && window.Spk) Spk.stop();
   };
   $("#sb").onclick = openSet;
 
-  // Attachment
   $("#att").onclick = () => $("#fi").click();
-  $("#fi").onchange = async e => {
+  $("#fi").onchange = e => {
     const f = e.target.files?.[0];
     if(!f) return;
     const ta = $("#in");
-    ta.value += `\n[फाइल जोडली: ${f.name}]`;
+    ta.value += `\n[फाइल: ${f.name}]`;
     autoResize(ta);
     e.target.value = "";
   };
 
-  // Settings buttons
   $("#save").onclick = () => {
     key = $("#key").value.trim();
     name = $("#nm").value.trim();
@@ -1293,34 +1097,20 @@ function bindEvents(){
     S.city = $("#s_city").value.trim();
     S.stocks = $("#s_stocks").value.trim();
     S.tasks = $("#s_tasks").value.trim();
-    LS("key", key);
-    LS("nm", name);
-    LS("model", MODEL);
-    LS("s_tts", S.ttsModel);
-    LS("s_style", S.ttsStyle);
-    LS("s_img", S.imgUrl);
-    LS("s_city", S.city);
-    LS("s_stocks", S.stocks);
-    LS("s_tasks", S.tasks);
+    LS("key", key); LS("nm", name); LS("model", MODEL);
+    LS("s_tts", S.ttsModel); LS("s_style", S.ttsStyle);
+    LS("s_img", S.imgUrl); LS("s_city", S.city);
+    LS("s_stocks", S.stocks); LS("s_tasks", S.tasks);
     LS("client_id", $("#s_cid").value.trim());
     window.MODEL = MODEL;
     closeSet();
     $("#subline").textContent = name ? `${name} · SATURDAY v3.0` : "तुमचा राईट हँड पार्टनर";
   };
 
-  $("#cm").onclick = () => {
-    mem = [];
-    LS("mem", mem);
-    $("#memv").textContent = "आठवणी पुसल्या.";
-  };
-  $("#cc").onclick = () => {
-    hist = [];
-    LS("hist", hist);
-    $("#log").innerHTML = "";
-  };
+  $("#cm").onclick = () => { mem = []; LS("mem", mem); $("#memv").textContent = "आठवणी पुसल्या."; };
+  $("#cc").onclick = () => { hist = []; LS("hist", hist); $("#log").innerHTML = ""; };
   $("#close").onclick = closeSet;
 
-  // Voice style buttons
   $$(".v-btn").forEach(b => {
     b.onclick = () => {
       S.voiceStyle = b.dataset.style;
@@ -1329,44 +1119,32 @@ function bindEvents(){
     };
   });
 
-  // Custom skills add
   $("#addSkillBtn").onclick = () => {
     const n = $("#skillName").value.trim();
     const u = $("#skillUrl").value.trim();
     if(!n || !u) return alert("नाव आणि URL दोन्ही भरा");
     customSkills.push({ name: n, url: u });
     LS("custom_skills", customSkills);
-    $("#skillName").value = "";
-    $("#skillUrl").value = "";
+    $("#skillName").value = ""; $("#skillUrl").value = "";
     renderSkills();
   };
 
-  // Notification permission
   $("#notifyBtn").onclick = async () => {
     if(!("Notification" in window)) return alert("नोटिफिकेशन उपलब्ध नाही");
     const p = await Notification.requestPermission();
-    if(p === "granted"){
-      new Notification("SATURDAY", { body: "नोटिफिकेशन चालू झालं!" });
-    }
+    if(p === "granted") new Notification("SATURDAY", { body: "नोटिफिकेशन चालू!" });
   };
 
-  // Google OAuth placeholder
   $("#gc").onclick = () => {
     const cid = $("#s_cid").value.trim();
     if(!cid) return alert("आधी Google Client ID भरा");
-    $("#gst").textContent = "Google OAuth साठी Client ID सेव्ह झाला. (पूर्ण OAuth flow पुढे जोडता येईल)";
+    $("#gst").textContent = "Client ID सेव्ह झाला.";
   };
 
-  // In-app browser
-  $("#twx").onclick = () => {
-    $("#tw").classList.remove("open");
-    $("#twf").src = "about:blank";
-  };
+  $("#twx").onclick = () => { $("#tw").classList.remove("open"); $("#twf").src = "about:blank"; };
   $("#twpaste").onclick = async () => {
-    try{
-      const t = await navigator.clipboard.readText();
-      $("#twt").value = t;
-    }catch(e){ alert("Clipboard वाचता आला नाही"); }
+    try{ const t = await navigator.clipboard.readText(); $("#twt").value = t; }
+    catch(e){ alert("Clipboard वाचता आला नाही"); }
   };
   $("#twgo").onclick = () => {
     const t = $("#twt").value.trim();
@@ -1379,7 +1157,6 @@ function bindEvents(){
     sendMessage();
   };
 
-  // Ledger save/review
   $("#hsave").onclick = () => {
     const today = new Date().toISOString().slice(0, 10);
     const l = getLedger();
@@ -1401,11 +1178,10 @@ function bindEvents(){
   $("#hrev").onclick = () => {
     $("#hs").classList.remove("open");
     go("chat");
-    sendQuick("आठवड्याचा हिशोब रिव्ह्यू कर आणि पुढच्या आठवड्याचं ध्येय सांग");
+    sendQuick("आठवड्याचा हिशोब रिव्ह्यू कर");
   };
   $("#hclose").onclick = () => $("#hs").classList.remove("open");
 
-  // PWA install
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     installPrompt = e;
@@ -1418,7 +1194,6 @@ function bindEvents(){
     $("#ins").style.display = "none";
   };
 
-  // Auth login event
   window.addEventListener("saturday:login", e => {
     const p = e.detail;
     name = p.self || p.name || name;
@@ -1437,17 +1212,9 @@ function boot(){
   renderProf();
   bindEvents();
   initStars();
-
-  // Set initial nav
   go("dash");
-
-  // Voice button state
   $("#vb").classList.toggle("on", voiceOn);
-
-  // Name from storage
   if(name) $("#subline").textContent = `${name} · SATURDAY v3.0`;
-
-  // Register service worker
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
@@ -1460,8 +1227,9 @@ if(document.readyState === "loading"){
 }
 </script>
 
-<!-- Add-on Scripts -->
+<!-- ✅ Load order महत्त्वाचा: Core → Studio Pro → Voice → Auth → Link -->
 <script src="studio-pro-patch.js"></script>
+<script src="voice-engine.js"></script>
 <script src="linkreader.js"></script>
 <script src="auth.js"></script>
 
