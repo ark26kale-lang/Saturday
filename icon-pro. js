@@ -16,6 +16,7 @@ const ICONS = {
   "👤": `<svg viewBox="0 0 24 24" ${S}><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
   "👂": `<svg viewBox="0 0 24 24" ${S}><path d="M6 8a6 6 0 0112 0c0 3-2 5-3 6s-2 2-2 4a4 4 0 01-8 0"/><path d="M9 8a3 3 0 016 0"/></svg>`,
   "🔊": `<svg viewBox="0 0 24 24" ${S}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>`,
+  "🔇": `<svg viewBox="0 0 24 24" ${S}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
   "⚙️": `<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`,
   "🎤": `<svg viewBox="0 0 24 24" ${S}><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
   "📎": `<svg viewBox="0 0 24 24" ${S}><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg>`,
@@ -26,7 +27,7 @@ const ICONS = {
   "📚": `<svg viewBox="0 0 24 24" ${S}><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg>`,
   "💰": `<svg viewBox="0 0 24 24" ${S}><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>`,
   "🎯": `<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>`,
-  "🧩": `<svg viewBox="0 0 24 24" ${S}><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 01-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 10-3.214 3.214c.446.166.855.497.925.968a.979.979 0 01-.276.837l-1.61 1.61a2.404 2.404 0 01-1.705.707 2.402 2.402 0 01-1.704-.706l-1.568-1.568a1.026 1.026 0 00-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 11-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 00-.289-.877l-1.568-1.568A2.402 2.402 0 011.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 103.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0112 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 113.237 3.237c-.464.18-.894.527-.967 1.02z"/></svg>`,
+  "🧩": `<svg viewBox="0 0 24 24" ${S}><path d="M19.4 7.8a1 1 0 00-.3-.9l-1.5-1.5a1 1 0 00-1.4 0l-.6.6a2 2 0 01-2.8 0l-.6-.6a1 1 0 00-1.4 0l-1.5 1.5a1 1 0 000 1.4l.6.6a2 2 0 010 2.8l-.6.6a1 1 0 000 1.4l1.5 1.5a1 1 0 001.4 0l.6-.6a2 2 0 012.8 0l.6.6a1 1 0 001.4 0l1.5-1.5a1 1 0 000-1.4l-.6-.6a2 2 0 010-2.8z"/></svg>`,
   "🌤️": `<svg viewBox="0 0 24 24" ${S}><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
   "📈": `<svg viewBox="0 0 24 24" ${S}><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
   "▶️": `<svg viewBox="0 0 24 24" ${S}><polygon points="6 4 20 12 6 20 6 4"/></svg>`,
@@ -37,8 +38,6 @@ const ICONS = {
   "🔔": `<svg viewBox="0 0 24 24" ${S}><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>`,
   "📲": `<svg viewBox="0 0 24 24" ${S}><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>`,
   "🔗": `<svg viewBox="0 0 24 24" ${S}><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>`,
-  "🔊": `<svg viewBox="0 0 24 24" ${S}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg>`,
-  "🔇": `<svg viewBox="0 0 24 24" ${S}><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
   "✕": `<svg viewBox="0 0 24 24" ${S}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
   "➕": `<svg viewBox="0 0 24 24" ${S}><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
   "↗": `<svg viewBox="0 0 24 24" ${S}><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>`,
@@ -46,87 +45,54 @@ const ICONS = {
   "⬇️": `<svg viewBox="0 0 24 24" ${S}><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`,
   "🔤": `<svg viewBox="0 0 24 24" ${S}><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>`,
   "🎵": `<svg viewBox="0 0 24 24" ${S}><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
-  "⬇️": `<svg viewBox="0 0 24 24" ${S}><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`
+  "💾": `<svg viewBox="0 0 24 24" ${S}><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`,
+  "📂": `<svg viewBox="0 0 24 24" ${S}><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>`,
+  "⭐": `<svg viewBox="0 0 24 24" ${S}><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
 };
 
-/* ---------- Replace emoji with SVG ---------- */
-function replaceEmoji(el){
-  if(!el) return;
-  const text = (el.textContent || "").trim();
-  if(!text) return;
-  const svg = ICONS[text];
+function replaceNode(node){
+  const parent = node.parentElement;
+  if(!parent) return;
+  const key = node.nodeValue.trim();
+  const svg = ICONS[key];
   if(!svg) return;
-
-  // Preserve layout size
-  const cs = window.getComputedStyle(el);
-  const fontSize = parseFloat(cs.fontSize) || 18;
-  const size = Math.round(fontSize * 1.15);
-
-  el.innerHTML = svg;
-  el.style.display = "inline-flex";
-  el.style.alignItems = "center";
-  el.style.justifyContent = "center";
-  el.style.width = size + "px";
-  el.style.height = size + "px";
-  el.style.flexShrink = "0";
-
-  const svgEl = el.querySelector("svg");
-  if(svgEl){
-    svgEl.style.width = "100%";
-    svgEl.style.height = "100%";
-    svgEl.style.display = "block";
-  }
+  const span = document.createElement("span");
+  span.className = "sat-svg-ic";
+  span.innerHTML = svg;
+  span.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;flex-shrink:0;vertical-align:middle";
+  const s = span.querySelector("svg");
+  if(s){ s.style.width = "100%"; s.style.height = "100%"; s.style.display = "block"; }
+  parent.replaceChild(span, node);
 }
 
-function scanAndReplace(root){
-  root = root || document.body;
-  if(!root) return;
-  // Find text nodes that contain an emoji matching our map
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+function scan(){
+  if(!document.body) return;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
     acceptNode: node => {
-      if(!node.nodeValue) return NodeFilter.FILTER_REJECT;
-      const t = node.nodeValue.trim();
-      if(!t) return NodeFilter.FILTER_REJECT;
-      return ICONS[t] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      const v = node.nodeValue;
+      if(!v || !v.trim()) return NodeFilter.FILTER_REJECT;
+      return ICONS[v.trim()] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
     }
   });
-  const toReplace = [];
+  const nodes = [];
   let n;
-  while((n = walker.nextNode())) toReplace.push(n);
-
-  toReplace.forEach(node => {
-    const parent = node.parentElement;
-    if(!parent) return;
-    // Wrap in a span so we don't destroy the parent's other content
-    const span = document.createElement("span");
-    span.textContent = node.nodeValue.trim();
-    node.parentNode.replaceChild(span, node);
-    replaceEmoji(span);
-  });
+  while((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(replaceNode);
 }
 
-/* ---------- MutationObserver for dynamic content ---------- */
 let scanTimer = null;
 function scheduleScan(){
   if(scanTimer) return;
-  scanTimer = setTimeout(() => {
-    scanTimer = null;
-    scanAndReplace(document.body);
-  }, 150);
+  scanTimer = setTimeout(() => { scanTimer = null; scan(); }, 200);
 }
 
 function boot(){
-  scanAndReplace(document.body);
+  scan();
   const obs = new MutationObserver(scheduleScan);
   obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+  console.log("[ICON-PRO] SVG icons active");
 }
 
-if(document.readyState === "loading"){
-  document.addEventListener("DOMContentLoaded", boot);
-} else {
-  boot();
-}
-
-window.SAT_ICONS = { replaceEmoji, scanAndReplace, ICONS };
-console.log("[ICON-PRO] SVG icons loaded");
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
 })();
