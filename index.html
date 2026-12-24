@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="mr" data-theme="aurora">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0f">
+<meta name="theme-color" content="#050814">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SATURDAY">
@@ -13,309 +13,136 @@
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overflow:hidden}
-html{background:#0a0a0f}
 body{
-  background:#0a0a0f;
-  color:#f4f4f5;
-  font-family:"Mukta","Inter",system-ui,-apple-system,sans-serif;
   display:flex;flex-direction:column;
   padding-top:env(safe-area-inset-top,0px);
-  -webkit-font-smoothing:antialiased;
-  --bg:#0a0a0f;
-  --bg-elev:#12121a;
-  --bg-card:#16161f;
-  --bg-input:#0e0e15;
-  --border:#22222e;
-  --border-hi:#2e2e3d;
-  --text:#f4f4f5;
-  --text-mut:#a1a1aa;
-  --text-dim:#71717a;
-  --accent:#6366f1;
-  --accent-hi:#818cf8;
-  --accent-lo:#4f46e5;
-  --accent-glow:rgba(99,102,241,.22);
-  --success:#10b981;
-  --error:#ef4444;
-  --radius:14px;
-  --radius-sm:10px;
-  --radius-lg:18px;
+  font-family:"Mukta","Inter",system-ui,sans-serif;
+  color:#f8fafc;
 }
-
-/* ============ ACCENT COLORS ============ */
-body[data-accent="indigo"]{--accent:#6366f1;--accent-hi:#818cf8;--accent-lo:#4f46e5;--accent-glow:rgba(99,102,241,.22)}
-body[data-accent="blue"]{--accent:#3b82f6;--accent-hi:#60a5fa;--accent-lo:#2563eb;--accent-glow:rgba(59,130,246,.22)}
-body[data-accent="violet"]{--accent:#8b5cf6;--accent-hi:#a78bfa;--accent-lo:#7c3aed;--accent-glow:rgba(139,92,246,.22)}
-body[data-accent="pink"]{--accent:#ec4899;--accent-hi:#f472b6;--accent-lo:#db2777;--accent-glow:rgba(236,72,153,.22)}
-body[data-accent="emerald"]{--accent:#10b981;--accent-hi:#34d399;--accent-lo:#059669;--accent-glow:rgba(16,185,129,.22)}
-body[data-accent="amber"]{--accent:#f59e0b;--accent-hi:#fbbf24;--accent-lo:#d97706;--accent-glow:rgba(245,158,11,.22)}
-body[data-accent="red"]{--accent:#ef4444;--accent-hi:#f87171;--accent-lo:#dc2626;--accent-glow:rgba(239,68,68,.22)}
-body[data-accent="cyan"]{--accent:#06b6d4;--accent-hi:#22d3ee;--accent-lo:#0891b2;--accent-glow:rgba(6,182,212,.22)}
-
-/* ============ HEADER ============ */
 header{
-  display:flex;align-items:center;gap:12px;padding:14px 16px;
-  background:rgba(10,10,15,.92);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;padding:12px 14px;
   position:relative;z-index:10;
 }
 .orb{
-  width:38px;height:38px;border-radius:11px;flex:none;
-  background:linear-gradient(135deg,var(--accent-hi),var(--accent) 50%,var(--accent-lo));
-  box-shadow:0 0 20px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.15);
+  width:38px;height:38px;border-radius:12px;flex:none;
   display:flex;align-items:center;justify-content:center;
-  color:#fff;font-weight:800;font-size:15px;
+  color:#fff;font-weight:800;font-size:16px;
   font-family:"Inter",sans-serif;
+  box-shadow:0 0 18px rgba(56,189,248,.35);
 }
 .orb.talk{animation:pulse 1s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 28px var(--accent-glow)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
 header .t{flex:1;min-width:0}
-h1{
-  font-family:"Inter","Mukta",sans-serif;
-  font-size:17px;font-weight:800;letter-spacing:-.02em;
-  color:var(--text);
-}
-.sub{font-size:11.5px;color:var(--text-mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+h1{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.sub{font-size:11.5px;opacity:.72;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{
-  background:var(--bg-card);border:1px solid var(--border);
-  color:var(--text);border-radius:var(--radius-sm);
-  width:38px;height:38px;cursor:pointer;flex:none;
+  width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08);color:#fff;cursor:pointer;flex:none;
   display:inline-flex;align-items:center;justify-content:center;
-  transition:all .15s;
+  transition:transform .12s;
 }
-.ib:active{transform:scale(.95);background:var(--bg-elev)}
-.ib.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 12px var(--accent-glow)}
+.ib:active{transform:scale(.94)}
+.ib.on{background:var(--accent,#38bdf8);border-color:transparent;color:#041018}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 
-/* ============ VIEWS ============ */
-#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:16px 16px 100px}
+#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:14px 14px 96px}
 body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
 #chat{display:none;flex:1;flex-direction:column;min-height:0}
 body[data-v=chat] #chat{display:flex}
 
-/* ============ CHAT ============ */
-#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-.m{
-  max-width:88%;padding:11px 14px;border-radius:16px;
-  line-height:1.55;font-size:15px;white-space:pre-wrap;word-wrap:break-word;
-  animation:msgIn .25s ease both;
-}
-@keyframes msgIn{from{opacity:0;transform:translateY(6px)}}
-.u{
-  align-self:flex-end;
-  background:linear-gradient(135deg,var(--accent),var(--accent-lo));
-  color:#fff;border-bottom-right-radius:5px;
-  box-shadow:0 4px 14px var(--accent-glow);
-  font-weight:500;
-}
-.a{
-  align-self:flex-start;
-  background:var(--bg-card);
-  border:1px solid var(--border);
-  color:var(--text);border-bottom-left-radius:5px;
-}
-.a b{color:var(--accent-hi);font-weight:700}
-.a code{background:var(--bg-input);padding:1px 5px;border-radius:4px;font-size:13px;font-family:ui-monospace,monospace;color:var(--accent-hi)}
-.err{color:var(--error)}
+#log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:90%;padding:11px 14px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
+.u{align-self:flex-end;color:#fff;border-bottom-right-radius:4px}
+.a{align-self:flex-start;border-bottom-left-radius:4px}
+.a b{font-weight:700}
+.err{color:#f87171}
 
-.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 12px;scrollbar-width:none;flex:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none;flex:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{
-  flex:none;background:var(--bg-card);color:var(--text);
-  border:1px solid var(--border);border-radius:20px;
-  padding:7px 14px;font-size:13px;font-family:inherit;font-weight:600;
-  cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;
+  flex:none;border:1px solid rgba(255,255,255,.2);border-radius:20px;
+  padding:7px 13px;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;
+  background:rgba(255,255,255,.08);color:#fff;
 }
-.chips button:active{transform:scale(.96);border-color:var(--accent)}
-.chips button:hover{border-color:var(--border-hi)}
 
 form{
-  display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
-  background:rgba(10,10,15,.92);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-top:1px solid var(--border);align-items:flex-end;
+  display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  align-items:flex-end;position:relative;z-index:5;
 }
 textarea{
-  flex:1;background:var(--bg-input);color:var(--text);
-  border:1px solid var(--border);border-radius:var(--radius);
-  padding:11px 14px;font-size:15px;font-family:inherit;
-  resize:none;max-height:110px;min-height:42px;
-  transition:border-color .15s;
+  flex:1;padding:11px 14px;font-size:15px;font-family:inherit;
+  resize:none;max-height:110px;min-height:42px;color:#fff;
 }
-textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
 .mic,.go,.att{
   border:0;border-radius:50%;width:44px;height:44px;flex:none;cursor:pointer;
-  display:inline-flex;align-items:center;justify-content:center;
-  transition:transform .1s;
+  display:inline-flex;align-items:center;justify-content:center;color:#fff;
 }
-.mic:active,.go:active,.att:active{transform:scale(.93)}
-.mic{background:var(--bg-card);color:var(--accent);border:1px solid var(--border)}
-.mic.on{background:var(--error);color:#fff;border-color:var(--error);animation:pulse 1s infinite}
-.go{background:var(--accent);color:#fff;box-shadow:0 4px 14px var(--accent-glow)}
-.att{background:var(--bg-card);color:var(--text-mut);border:1px solid var(--border)}
 .mic svg,.go svg,.att svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
 
-/* ============ NAV ============ */
-nav{
-  display:flex;background:rgba(10,10,15,.94);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-top:1px solid var(--border);
-  padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
-  position:relative;z-index:10;
-}
+nav{display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));position:relative;z-index:10}
 nav button{
-  flex:1;background:none;border:0;color:var(--text-dim);
+  flex:1;background:none;border:0;color:inherit;opacity:.65;
   font-family:inherit;font-size:10.5px;font-weight:600;
-  display:flex;flex-direction:column;align-items:center;gap:3px;
-  padding:8px 2px;cursor:pointer;transition:color .15s;
-  border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;cursor:pointer;
 }
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9}
-nav button.on{color:var(--accent-hi)}
+nav button.on{opacity:1}
 
-/* ============ DASHBOARD ============ */
-.greet{margin-bottom:18px}
-.greet h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
-.greet h2 span{color:var(--accent-hi)}
-.greet p{font-size:13px;color:var(--text-mut);margin-top:4px}
-
-.hero{
-  background:linear-gradient(160deg,var(--bg-card),var(--bg-elev));
-  border:1px solid var(--border);
-  border-radius:var(--radius-lg);
-  padding:20px;margin-bottom:16px;
-  position:relative;overflow:hidden;
+/* Dashboard base classes (themed by CSS per theme) */
+.dash-hero{margin-bottom:14px}
+.dash-hero .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.75;margin-bottom:5px}
+.dash-hero .topic{font-size:19px;font-weight:800;margin-bottom:4px}
+.dash-hero .desc{font-size:13px;opacity:.78;line-height:1.5}
+.dash-hero .btn{
+  margin-top:12px;border:0;padding:9px 16px;border-radius:12px;
+  font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;
+  background:var(--accent,#38bdf8);color:#041018;
 }
-.hero::before{
-  content:"";position:absolute;top:-40px;right:-40px;
-  width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(circle,var(--accent-glow),transparent 70%);
-  pointer-events:none;
-}
-.hero .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:6px}
-.hero .topic{font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
-.hero .desc{font-size:13px;color:var(--text-mut);line-height:1.5}
-.hero .btn{
-  margin-top:14px;background:var(--accent);color:#fff;border:0;
-  padding:9px 16px;border-radius:10px;font-family:inherit;font-weight:600;
-  font-size:13px;cursor:pointer;box-shadow:0 4px 14px var(--accent-glow);
-}
-
-.section-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin:22px 0 10px}
-
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.action{
-  background:var(--bg-card);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px;
+.dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{
   display:flex;flex-direction:column;gap:8px;
-  cursor:pointer;text-align:left;font-family:inherit;
-  transition:all .15s;color:var(--text);
+  cursor:pointer;font-family:inherit;color:inherit;
 }
-.action:active{transform:scale(.98);background:var(--bg-elev);border-color:var(--border-hi)}
-.action .ic{
-  width:34px;height:34px;border-radius:9px;
-  background:var(--accent-glow);color:var(--accent-hi);
-  display:flex;align-items:center;justify-content:center;
+.card .ic{font-size:22px}
+.card b{font-size:14px;font-weight:700}
+.card span{font-size:12px;opacity:.75;line-height:1.35}
+.card em{
+  margin-top:auto;font-style:normal;font-size:12px;font-weight:700;
+  padding:6px 10px;text-align:center;
 }
-.action .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
-.action b{font-size:14px;font-weight:700;line-height:1.3}
-.action span{font-size:12px;color:var(--text-mut);line-height:1.35}
+.dh{margin-bottom:14px}
+.dh h2{font-size:20px;font-weight:800}
+.dh p{font-size:13px;opacity:.72;margin-top:2px}
+.fs{display:flex;gap:8px;margin-bottom:14px}
+.fs input{flex:1;padding:11px 13px;font-size:14px;font-family:inherit;color:#fff}
+.fs button{padding:0 16px;font-weight:700;font-family:inherit;border:0;cursor:pointer}
+.pc{padding:14px;margin-bottom:10px}
+.pc .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.65;margin-bottom:4px}
+.pc .val{font-size:15px;font-weight:700}
 
-/* ============ TOOLS & PROFILE ============ */
-.dh{margin-bottom:16px}
-.dh h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
-.dh p{font-size:13px;color:var(--text-mut);margin-top:2px}
-
-.fs{display:flex;gap:8px;margin:0 0 16px}
-.fs input{
-  flex:1;background:var(--bg-input);color:var(--text);
-  border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:11px 13px;font-size:14px;font-family:inherit;
-}
-.fs input:focus{outline:0;border-color:var(--accent)}
-.fs button{
-  background:var(--accent);color:#fff;border:0;border-radius:var(--radius-sm);
-  padding:0 18px;font-weight:600;font-family:inherit;font-size:14px;cursor:pointer;
-  box-shadow:0 4px 14px var(--accent-glow);
-}
-
-.pc{
-  background:var(--bg-card);border:1px solid var(--border);
-  border-radius:var(--radius);padding:14px;margin-bottom:12px;
-}
-.pc .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:8px}
-.pc .val{font-size:15px;font-weight:600;color:var(--text)}
-.pc p{font-size:13px;color:var(--text-mut);margin-top:6px;line-height:1.5}
-
-/* ============ SETTINGS SHEET ============ */
-#set,#hs{
-  position:fixed;inset:0;background:rgba(0,0,0,.72);
-  display:none;align-items:flex-end;z-index:30;
-  backdrop-filter:blur(4px);
-}
+#set,#hs{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:flex-end;z-index:30}
 #set.open,#hs.open{display:flex}
-.sheet{
-  background:var(--bg-elev);width:100%;
-  border-radius:22px 22px 0 0;
-  padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));
-  border-top:1px solid var(--border-hi);
-  max-height:90vh;overflow-y:auto;
-}
-.sheet h2{font-size:18px;font-weight:700;margin-bottom:16px}
-.sheet label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin:18px 0 8px}
-.sheet input[type=password],.sheet input[type=text],.sheet input[type=number],.sheet textarea{
-  width:100%;background:var(--bg-input);color:var(--text);
-  border:1px solid var(--border);border-radius:var(--radius-sm);
-  padding:12px 14px;font-size:15px;font-family:inherit;
-}
-.sheet textarea{min-height:70px}
-.sheet input:focus,.sheet textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.sheet{width:100%;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto;color:#fff}
+.sheet h2{font-size:18px;font-weight:800;margin-bottom:12px}
+.sheet label{display:block;font-size:11.5px;font-weight:700;opacity:.7;margin:14px 0 6px}
+.sheet input[type=password],.sheet input[type=text],.sheet textarea{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:#fff}
+.sheet textarea{min-height:68px}
 .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.row button{
-  flex:1;min-width:100px;padding:12px;border-radius:var(--radius-sm);
-  border:1px solid var(--border);background:var(--bg-card);
-  color:var(--text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
-  transition:all .15s;
-}
-.row button:active{transform:scale(.97)}
-.row .pri{background:var(--accent);border:0;color:#fff;box-shadow:0 4px 14px var(--accent-glow)}
+.row button{flex:1;min-width:100px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-weight:700;cursor:pointer}
+.row .pri{background:var(--accent,#38bdf8);border:0;color:#041018}
 
-/* accent picker */
-.accent-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:6px 0 12px}
-.ac-btn{
-  width:100%;aspect-ratio:1;border-radius:10px;border:2px solid transparent;
-  cursor:pointer;padding:0;transition:all .15s;
-}
-.ac-btn.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+.voice-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}
+.v-btn{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.v-btn.on{background:var(--accent,#38bdf8);color:#041018;border-color:transparent}
 
-/* voice picker */
-.voice-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
-.v-btn{
-  padding:11px;border-radius:var(--radius-sm);
-  background:var(--bg-card);color:var(--text);
-  border:1px solid var(--border);font-family:inherit;font-size:13px;
-  font-weight:600;cursor:pointer;transition:all .15s;
-  display:flex;align-items:center;gap:8px;justify-content:center;
-}
-.v-btn.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px var(--accent-glow)}
-
-#memv{font-size:13px;color:var(--text-mut);white-space:pre-wrap;margin-top:6px}
-
-#tw{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
-#tw.open{display:flex}
-.twb{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--border)}
-.twb b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.twb button,.twb a{background:var(--bg-card);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;cursor:pointer}
-#twf{flex:1;border:0;width:100%;background:#fff}
-
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#ttsBadge{position:fixed;top:62px;right:14px;z-index:25;display:none;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:10px;background:rgba(0,0,0,.65);color:#7dd3fc;border:1px solid rgba(125,211,252,.4)}
 </style>
 </head>
-<body data-v="dash" data-accent="indigo">
+<body data-v="dash">
 
 <header>
   <div class="orb" id="orb">S</div>
@@ -323,13 +150,15 @@ nav button.on{color:var(--accent-hi)}
     <h1>SATURDAY</h1>
     <div class="sub" id="subline">तुमचा राईट हँड पार्टनर</div>
   </div>
-  <button class="ib on" id="vb" aria-label="आवाज"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg></button>
-  <button class="ib" id="sb" aria-label="सेटिंग्ज"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+  <button class="ib on" id="vb"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg></button>
+  <button class="ib" id="sb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
 </header>
 
+<div id="ttsBadge"></div>
 <div id="dash"></div>
 <div id="tools"></div>
 <div id="prof"></div>
+
 <div id="chat">
   <div class="chips" id="chips"></div>
   <div id="log"></div>
@@ -347,29 +176,14 @@ nav button.on{color:var(--accent-hi)}
 <div id="set">
   <div class="sheet">
     <h2>सेटिंग्ज</h2>
-
-    <label>Accent Color</label>
-    <div class="accent-picker" id="accentPicker">
-      <button type="button" class="ac-btn" data-accent="indigo" style="background:#6366f1"></button>
-      <button type="button" class="ac-btn" data-accent="blue" style="background:#3b82f6"></button>
-      <button type="button" class="ac-btn" data-accent="violet" style="background:#8b5cf6"></button>
-      <button type="button" class="ac-btn" data-accent="pink" style="background:#ec4899"></button>
-      <button type="button" class="ac-btn" data-accent="emerald" style="background:#10b981"></button>
-      <button type="button" class="ac-btn" data-accent="amber" style="background:#f59e0b"></button>
-      <button type="button" class="ac-btn" data-accent="red" style="background:#ef4444"></button>
-      <button type="button" class="ac-btn" data-accent="cyan" style="background:#06b6d4"></button>
-    </div>
-
     <label for="key">Gemini API Key</label>
     <input type="password" id="key" autocomplete="off" placeholder="AIza...">
-
     <label for="nm">तुमचं नाव</label>
-    <input type="text" id="nm" placeholder="उदा. राहुल">
-
+    <input type="text" id="nm" placeholder="उदा. Commander">
     <label for="md">AI मॉडेल</label>
-    <input type="text" id="md" autocomplete="off">
+    <input type="text" id="md" autocomplete="off" placeholder="gemini-2.0-flash">
 
-    <label>आवाज निवडा</label>
+    <label>आवाज निवडा (Gemini Neural)</label>
     <div class="voice-picker">
       <button type="button" class="v-btn" data-style="dipali">👩 Dipali</button>
       <button type="button" class="v-btn" data-style="swathi">👧 Swathi</button>
@@ -377,16 +191,20 @@ nav button.on{color:var(--accent-hi)}
       <button type="button" class="v-btn" data-style="chhava">🧔 Chhava</button>
     </div>
 
-    <button type="button" id="testVoiceBtn" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--accent);background:var(--accent-glow);color:var(--accent-hi);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 0">🎙️ आवाज टेस्ट करा</button>
+    <label>Voice Engine</label>
+    <div class="voice-picker">
+      <button type="button" class="v-btn" data-vmode="gemini">✨ Gemini Neural</button>
+      <button type="button" class="v-btn" data-vmode="browser">🖥️ Browser</button>
+    </div>
+
+    <button type="button" id="testVoiceBtn" style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-weight:700;cursor:pointer;margin:6px 0">🎙️ आवाज टेस्ट करा</button>
 
     <label for="s_city">शहर</label>
     <input type="text" id="s_city" placeholder="Latur">
-
     <label for="s_tasks">कामांची यादी</label>
     <textarea id="s_tasks" rows="3"></textarea>
-
     <label>आठवणी</label>
-    <div id="memv"></div>
+    <div id="memv" style="font-size:13px;opacity:.8"></div>
 
     <div class="row">
       <button class="pri" id="save">सेव्ह करा</button>
@@ -395,15 +213,6 @@ nav button.on{color:var(--accent-hi)}
       <button id="close">बंद</button>
     </div>
   </div>
-</div>
-
-<div id="tw">
-  <div class="twb">
-    <button id="twx" type="button">✕</button>
-    <b id="twn"></b>
-    <a id="two" target="_blank" rel="noopener">↗</a>
-  </div>
-  <iframe id="twf" allow="clipboard-read; clipboard-write; microphone; camera" referrerpolicy="no-referrer"></iframe>
 </div>
 
 <script>
@@ -416,17 +225,6 @@ const LS = (k, v) => {
   }catch(e){ return null; }
 };
 
-/* ---------- Accent ---------- */
-const ACCENT_KEY = "sat_accent";
-function applyAccent(a){
-  document.body.dataset.accent = a || "indigo";
-  try{ localStorage.setItem(ACCENT_KEY, a); }catch(e){}
-  $$(".ac-btn").forEach(b => b.classList.toggle("on", b.dataset.accent === a));
-}
-applyAccent(LS(ACCENT_KEY) || "indigo");
-$$(".ac-btn").forEach(b => b.onclick = () => applyAccent(b.dataset.accent));
-
-/* ---------- Clean hist ---------- */
 function cleanHist(raw){
   if(!Array.isArray(raw)) return [];
   const out = [];
@@ -434,19 +232,14 @@ function cleanHist(raw){
     if(!m || typeof m !== "object") continue;
     let role = m.role || (m.r === "u" || m.r === "user" ? "user" : "model");
     if(role === "u" || role === "user") role = "user"; else role = "model";
-    let text = "";
-    if(typeof m.text === "string") text = m.text;
-    else if(typeof m.t === "string") text = m.t;
-    else if(typeof m.msg === "string") text = m.msg;
-    else if(typeof m.content === "string") text = m.content;
-    text = String(text || "").trim();
+    let text = typeof m.text === "string" ? m.text : (m.t || m.msg || m.content || "");
+    text = String(text).trim();
     if(!text) continue;
     out.push({ role, text });
   }
   return out;
 }
 
-/* ---------- State ---------- */
 let key = LS("key") || "";
 let name = LS("nm") || "";
 let mem = Array.isArray(LS("mem")) ? LS("mem") : [];
@@ -463,28 +256,6 @@ window.S = {
 };
 var S = window.S;
 window.MODEL = MODEL;
-var spkId = 0;
-window.spkId = spkId;
-
-window.Spk = {
-  q: [],
-  _running: false,
-  run(){},
-  push(text){
-    if(!text) return;
-    const clean = String(text).trim();
-    if(!clean) return;
-    this.q.push({ t: clean });
-    if(this.q.length === 1 && !this._running) this.run();
-  },
-  stop(){
-    spkId++; window.spkId = spkId;
-    this.q = []; this._running = false;
-    try{ speechSynthesis.cancel(); }catch(e){}
-    $$("#orb,.orb").forEach(el => el.classList.remove("talk"));
-  }
-};
-var Spk = window.Spk;
 
 const TOPICS = ["सायकॉलॉजी","कम्युनिकेशन","मॅनिप्युलेशन","बिझनेस माइंडसेट","सेल्स","मार्केटिंग"];
 
@@ -497,7 +268,7 @@ function ledgerTxt(){
 
 const SYS = () => {
   const d = new Date();
-  const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
+  const doy = Math.floor((d - new Date(d.getFullYear(),0,0)) / 864e5);
   const u = window.SATURDAY_USER || {};
   const call = u.call || name || "बॉस";
   const self = u.self || name || "";
@@ -511,23 +282,24 @@ const SYS = () => {
 वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.`;
 };
 
-function esc(s){ return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function mdLite(s){
-  return esc(s)
-    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
-    .replace(/\*(.+?)\*/g, "<i>$1</i>")
-    .replace(/`(.+?)`/g, "<code>$1</code>");
+  return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
 }
 
-/* ---------- Nav ---------- */
-const NAV = [["dash","Home","<path d=\"M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>"],["chat","Chat","<path d=\"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z\"/>"],["tools","Tools","<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16\"/>"],["prof","Profile","<path d=\"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>"]];
+/* Nav */
+const NAV = [
+  ["dash","Home",'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'],
+  ["chat","Chat",'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'],
+  ["tools","Tools",'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>'],
+  ["prof","Profile",'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>']
+];
 function renderNav(){
   const nav = $("#tab");
   nav.innerHTML = "";
-  NAV.forEach(([id, label, svg]) => {
+  NAV.forEach(([id,label,svg]) => {
     const b = document.createElement("button");
-    b.type = "button";
-    b.dataset.v = id;
+    b.type = "button"; b.dataset.v = id;
     b.innerHTML = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${svg}</svg><span>${label}</span>`;
     b.onclick = () => go(id);
     nav.appendChild(b);
@@ -543,33 +315,31 @@ function go(v){
 }
 window.go = go;
 
-/* ---------- Chips ---------- */
+/* Chips */
 const CHIPS = [
-  ["🎬 रील प्लॅन", "fill:माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव: "],
-  ["📲 आजचा प्लॅन", "fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन दे"],
-  ["📚 सारांश", "fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे"],
-  ["💰 टार्गेट", "fill:आजचा कमाईचा टार्गेट सांग"]
+  ["🎬 रील प्लॅन","fill:माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव: "],
+  ["📲 आजचा प्लॅन","fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन दे"],
+  ["📚 सारांश","fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे"],
+  ["💰 टार्गेट","fill:आजचा कमाईचा टार्गेट सांग"]
 ];
 function renderChips(){
   const el = $("#chips");
   if(el.children.length) return;
-  CHIPS.forEach(([label, action]) => {
+  CHIPS.forEach(([label,action]) => {
     const b = document.createElement("button");
-    b.type = "button";
-    b.textContent = label;
+    b.type = "button"; b.textContent = label;
     b.onclick = () => {
       if(action.startsWith("fill:")){
         const ta = $("#in");
         ta.value = action.slice(5);
-        ta.focus();
-        autoResize(ta);
+        ta.focus(); autoResize(ta);
       }
     };
     el.appendChild(b);
   });
 }
 
-/* ---------- Gemini ---------- */
+/* Gemini */
 const MODEL_CHAIN = ["gemini-2.0-flash","gemini-1.5-flash","gemini-1.5-flash-8b","gemini-2.5-flash","gemini-2.0-flash-lite"];
 async function gem(model, body){
   if(!key) throw new Error("आधी सेटिंग्जमध्ये API Key टाका.");
@@ -599,7 +369,7 @@ async function gem(model, body){
 }
 window.gem = gem;
 
-/* ---------- Dashboard ---------- */
+/* Dashboard */
 function renderDash(){
   const el = $("#dash");
   const u = window.SATURDAY_USER || {};
@@ -608,39 +378,36 @@ function renderDash(){
   const greet = hour < 12 ? "शुभ प्रभात" : hour < 17 ? "शुभ दुपार" : "शुभ संध्याकाळ";
   const topic = TOPICS[Math.floor(Date.now()/864e5) % 6];
   el.innerHTML = `
-    <div class="greet">
-      <h2>${greet}, <span>${esc(self)}</span></h2>
-      <p>आजचं लक्ष्य आणि तुमचा प्लॅन तयार आहे</p>
-    </div>
-
-    <div class="hero">
-      <div class="lbl">Today's Focus</div>
+    <div class="dash-hero">
+      <div class="lbl">${greet}, ${esc(self)}</div>
       <div class="topic">${topic}</div>
-      <div class="desc">आजचा ८ मिनिटांचा सारांश आणि प्लॅन तयार आहे. चॅटमध्ये विचारा.</div>
+      <div class="desc">आजचा ८ मिनिटांचा सारांश आणि प्लॅन तयार आहे.</div>
       <button class="btn" data-act="summary">📖 आजचा सारांश</button>
     </div>
-
-    <div class="section-title">Quick Actions</div>
-    <div class="grid">
-      <button class="action" data-act="chat">
-        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    <div class="dash-grid">
+      <button class="card" data-act="chat">
+        <span class="ic">💬</span>
         <b>चॅट सुरू करा</b>
         <span>SATURDAY शी बोला</span>
+        <em>चॅट</em>
       </button>
-      <button class="action" data-act="plan">
-        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+      <button class="card" data-act="plan">
+        <span class="ic">📅</span>
         <b>आजचा प्लॅन</b>
         <span>सकाळी ७ ते रात्री १०</span>
+        <em>प्लॅन</em>
       </button>
-      <button class="action" data-act="ledger">
-        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+      <button class="card" data-act="ledger">
+        <span class="ic">📒</span>
         <b>हिशोब</b>
         <span>ऑर्डर आणि कमाई</span>
+        <em>हिशोब</em>
       </button>
-      <button class="action" data-act="target">
-        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+      <button class="card" data-act="target">
+        <span class="ic">🎯</span>
         <b>कमाई टार्गेट</b>
         <span>आजचं ध्येय</span>
+        <em>टार्गेट</em>
       </button>
     </div>
   `;
@@ -656,7 +423,7 @@ function renderDash(){
   });
 }
 
-/* ---------- Tools ---------- */
+/* Tools */
 function renderTools(){
   const el = $("#tools");
   el.innerHTML = `
@@ -665,78 +432,55 @@ function renderTools(){
       <input id="toolUrl" placeholder="https://... लिंक टाका">
       <button id="toolGo">उघडा</button>
     </div>
-    <div class="grid">
-      <button class="action" data-tool="weather"><div class="ic">🌤️</div><b>हवामान</b><span>${esc(S.city)}</span></button>
-      <button class="action" data-tool="stocks"><div class="ic">📈</div><b>स्टॉक्स</b><span>वॉचलिस्ट</span></button>
-      <button class="action" data-tool="youtube"><div class="ic">▶️</div><b>YouTube</b><span>Studio</span></button>
-      <button class="action" data-tool="whatsapp"><div class="ic">💬</div><b>WhatsApp</b><span>Web</span></button>
-      <button class="action" data-tool="gmail"><div class="ic">✉️</div><b>Gmail</b><span>ईमेल</span></button>
-      <button class="action" data-tool="calendar"><div class="ic">📅</div><b>Calendar</b><span>Google</span></button>
+    <div class="dash-grid">
+      <button class="card" data-tool="weather"><span class="ic">🌤️</span><b>हवामान</b><span>${esc(S.city)}</span><em>पहा</em></button>
+      <button class="card" data-tool="stocks"><span class="ic">📈</span><b>स्टॉक्स</b><span>वॉचलिस्ट</span><em>पहा</em></button>
+      <button class="card" data-tool="youtube"><span class="ic">▶️</span><b>YouTube</b><span>Studio</span><em>उघडा</em></button>
+      <button class="card" data-tool="whatsapp"><span class="ic">💬</span><b>WhatsApp</b><span>Web</span><em>उघडा</em></button>
     </div>
   `;
   $("#toolGo").onclick = () => {
     const url = $("#toolUrl").value.trim();
-    if(url) openBrowser(url);
+    if(url) window.open(url, "_blank");
   };
   el.querySelectorAll("[data-tool]").forEach(btn => {
     btn.onclick = () => {
       const t = btn.dataset.tool;
       if(t === "weather"){ go("chat"); sendQuick("आजचं हवामान सांग"); }
       else if(t === "stocks"){ go("chat"); sendQuick("आजचे स्टॉक्स सांग"); }
-      else if(t === "youtube") openBrowser("https://studio.youtube.com");
-      else if(t === "whatsapp") openBrowser("https://web.whatsapp.com");
-      else if(t === "gmail") openBrowser("https://mail.google.com");
-      else if(t === "calendar") openBrowser("https://calendar.google.com");
+      else if(t === "youtube") window.open("https://studio.youtube.com","_blank");
+      else if(t === "whatsapp") window.open("https://web.whatsapp.com","_blank");
     };
   });
 }
 
-/* ---------- Profile ---------- */
+/* Profile */
 function renderProf(){
   const el = $("#prof");
   const u = window.SATURDAY_USER || {};
   el.innerHTML = `
     <div class="dh"><h2>प्रोफाइल</h2><p>तुमची माहिती</p></div>
-    <div class="pc">
-      <div class="lbl">Name</div>
-      <div class="val">${esc(u.self || name || "Guest")}</div>
-    </div>
-    <div class="pc">
-      <div class="lbl">हाक</div>
-      <div class="val">${esc(u.call || "बॉस")}</div>
-    </div>
-    <div class="pc">
-      <div class="lbl">Customer ID</div>
-      <div class="val">${esc(u.id || "SAT-XXXX")}</div>
-    </div>
-    <div class="pc">
-      <div class="lbl">कॉलेज</div>
-      <div class="val">${esc(u.college || "—")}</div>
-    </div>
-    <div class="grid" style="margin-top:16px">
-      <button class="action" data-p="edit"><div class="ic">⚙️</div><b>सेटिंग्ज</b><span>API key, आवाज</span></button>
-      <button class="action" data-p="logout"><div class="ic">🚪</div><b>लॉगआउट</b><span>प्रोफाइल बंद</span></button>
+    <div class="pc"><div class="lbl">Name</div><div class="val">${esc(u.self || name || "Guest")}</div></div>
+    <div class="pc"><div class="lbl">हाक</div><div class="val">${esc(u.call || "बॉस")}</div></div>
+    <div class="pc"><div class="lbl">Customer ID</div><div class="val">${esc(u.id || "SAT-XXXX")}</div></div>
+    <div class="pc"><div class="lbl">कॉलेज</div><div class="val">${esc(u.college || "—")}</div></div>
+    <div class="row">
+      <button id="profEdit">सेटिंग्ज</button>
+      <button id="profLogout">लॉगआउट</button>
     </div>
   `;
-  el.querySelectorAll("[data-p]").forEach(btn => {
-    btn.onclick = () => {
-      const p = btn.dataset.p;
-      if(p === "edit") openSet();
-      else if(p === "logout"){
-        if(window.SATURDAY_AUTH) window.SATURDAY_AUTH.logout();
-        else location.reload();
-      }
-    };
-  });
+  const editBtn = $("#profEdit");
+  if(editBtn) editBtn.onclick = () => openSet();
+  const logoutBtn = $("#profLogout");
+  if(logoutBtn) logoutBtn.onclick = () => { if(window.SATURDAY_AUTH) window.SATURDAY_AUTH.logout(); else location.reload(); };
 }
 
-/* ---------- Chat ---------- */
+/* Chat */
 function addMsg(role, text){
   const log = $("#log");
   const div = document.createElement("div");
   div.className = "m " + (role === "u" ? "u" : "a");
-  if(role === "a") div.innerHTML = mdLite(text);
-  else div.textContent = text;
+  if(role === "a") div.innerHTML = mdLite(text); else div.textContent = text;
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
   return div;
@@ -757,23 +501,23 @@ async function sendMessage(){
   autoResize(ta);
   addMsg("u", text);
   hist = hist.filter(m => m && typeof m.text === "string" && m.text.trim());
-  hist.push({ role: "user", text });
+  hist.push({ role:"user", text });
   LS("hist", hist);
-  if(!key){ addMsg("a", "आधी सेटिंग्जमध्ये API Key टाका."); return; }
+  if(!key){ addMsg("a","आधी सेटिंग्जमध्ये API Key टाका."); return; }
   busy = true;
-  const loadDiv = addMsg("a", "… विचार करत आहे…");
+  const loadDiv = addMsg("a","… विचार करत आहे…");
   try{
     const contents = hist
       .filter(m => m && typeof m.text === "string" && m.text.trim())
       .slice(-16)
-      .map(m => ({ role: (m.role === "user" || m.role === "u") ? "user" : "model", parts: [{ text: String(m.text).trim() }] }));
+      .map(m => ({ role: (m.role==="user"||m.role==="u")?"user":"model", parts:[{ text:String(m.text).trim() }] }));
     if(!contents.length) throw new Error("काही नाही");
-    const body = { systemInstruction: { parts: [{ text: SYS() }] }, contents };
+    const body = { systemInstruction:{ parts:[{ text:SYS() }] }, contents };
     const j = await gem(MODEL, body);
     const parts = j.candidates?.[0]?.content?.parts || [];
     const reply = parts.map(p => p.text || "").join("").trim() || "उत्तर नाही.";
     loadDiv.innerHTML = mdLite(reply);
-    hist.push({ role: "model", text: reply });
+    hist.push({ role:"model", text: reply });
     LS("hist", hist);
     if(voiceOn && window.SAT_SPEAK) window.SAT_SPEAK(reply);
   }catch(e){
@@ -783,7 +527,7 @@ async function sendMessage(){
   }
 }
 
-/* ---------- Mic ---------- */
+/* Mic */
 let recog = null, listening = false;
 function initRecog(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -805,7 +549,7 @@ function autoResize(ta){
   ta.style.height = Math.min(ta.scrollHeight, 110) + "px";
 }
 
-/* ---------- Sheets ---------- */
+/* Sheets */
 function openSet(){
   $("#key").value = key;
   $("#nm").value = name;
@@ -813,8 +557,10 @@ function openSet(){
   $("#s_city").value = S.city;
   $("#s_tasks").value = S.tasks;
   $("#memv").textContent = mem.length ? mem.join("\n") : "आठवणी नाहीत.";
-  $$(".v-btn").forEach(b => b.classList.toggle("on", b.dataset.style === S.voiceStyle));
-  $$(".ac-btn").forEach(b => b.classList.toggle("on", b.dataset.accent === (LS(ACCENT_KEY) || "indigo")));
+  const style = LS("voice_style") || "dipali";
+  $$(".v-btn[data-style]").forEach(b => b.classList.toggle("on", b.dataset.style === style));
+  const mode = localStorage.getItem("voice_mode") || "gemini";
+  $$(".v-btn[data-vmode]").forEach(b => b.classList.toggle("on", b.dataset.vmode === mode));
   $("#set").classList.add("open");
 }
 function closeSet(){ $("#set").classList.remove("open"); }
@@ -823,17 +569,11 @@ function openLedger(){
   const l = getLedger();
   const today = new Date().toISOString().slice(0,10);
   const rec = l.find(x => x.date === today) || {};
-  const sum = l.reduce((s,x) => s + (x.rev||0), 0);
+  const sum = l.reduce((s,x)=>s+(x.rev||0),0);
   alert(`आज: ऑर्डर ${rec.orders||0}, कमाई ₹${rec.rev||0}\nएकूण: ₹${sum}`);
 }
-function openBrowser(url){
-  $("#twn").textContent = url;
-  $("#twf").src = url;
-  $("#two").href = url;
-  $("#tw").classList.add("open");
-}
 
-/* ---------- Events ---------- */
+/* Events */
 function bindEvents(){
   $("#f").addEventListener("submit", e => { e.preventDefault(); sendMessage(); });
   $("#in").addEventListener("input", e => autoResize(e.target));
@@ -848,7 +588,7 @@ function bindEvents(){
   $("#vb").onclick = () => {
     voiceOn = !voiceOn; LS("voice", voiceOn);
     $("#vb").classList.toggle("on", voiceOn);
-    if(!voiceOn && window.Spk) Spk.stop();
+    if(!voiceOn && window.SAT_STOP) window.SAT_STOP();
   };
   $("#sb").onclick = openSet;
   $("#att").onclick = () => $("#fi").click();
@@ -870,20 +610,26 @@ function bindEvents(){
   $("#cc").onclick = () => { hist = []; LS("hist", hist); $("#log").innerHTML = ""; };
   $("#close").onclick = closeSet;
 
-  $$(".v-btn").forEach(b => {
+  $$(".v-btn[data-style]").forEach(b => {
     b.onclick = () => {
       S.voiceStyle = b.dataset.style;
       LS("voice_style", S.voiceStyle);
-      $$(".v-btn").forEach(x => x.classList.toggle("on", x === b));
+      localStorage.setItem("voice_style", S.voiceStyle);
+      $$(".v-btn[data-style]").forEach(x => x.classList.toggle("on", x === b));
+    };
+  });
+
+  $$(".v-btn[data-vmode]").forEach(b => {
+    b.onclick = () => {
+      localStorage.setItem("voice_mode", b.dataset.vmode);
+      $$(".v-btn[data-vmode]").forEach(x => x.classList.toggle("on", x === b));
     };
   });
 
   $("#testVoiceBtn").onclick = () => {
-    if(window.SAT_SPEAK) window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल आवाज आहे.");
+    if(window.SAT_SPEAK) window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल Gemini Neural आवाज आहे.");
     else alert("Voice script लोड झाला नाही.");
   };
-
-  $("#twx").onclick = () => { $("#tw").classList.remove("open"); $("#twf").src = "about:blank"; };
 
   window.addEventListener("saturday:login", e => {
     const p = e.detail || {};
@@ -893,7 +639,7 @@ function bindEvents(){
   });
 }
 
-/* ---------- Boot ---------- */
+/* Boot */
 function boot(){
   renderNav();
   renderDash();
@@ -906,15 +652,16 @@ function boot(){
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
-  console.log("[SATURDAY] Clean layout ready");
+  console.log("[SATURDAY] Artistic base ready");
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 </script>
 
-<script src="studio-pro-patch.js"></script>
+<script src="theme-artistic.js"></script>
 <script src="voice-gemini.js"></script>
 <script src="icon-pro.js"></script>
+<script src="studio-pro-patch.js"></script>
 <script src="linkreader.js"></script>
 <script src="auth.js"></script>
 
