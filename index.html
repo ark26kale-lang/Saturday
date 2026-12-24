@@ -23,6 +23,8 @@ body{
   font-family:"Mukta","Inter",system-ui,sans-serif;
   color:#f8fafc;
 }
+
+/* Header */
 header{
   display:flex;align-items:center;gap:10px;padding:12px 14px;
   position:relative;z-index:10;
@@ -49,16 +51,35 @@ h1{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .ib.on{background:var(--accent,#38bdf8);border-color:transparent;color:#041018}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 
-#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:14px 14px 96px}
+/* HUD */
+.hud{position:relative;height:32px;overflow:hidden;flex:none;perspective:140px;z-index:1}
+.grid{
+  position:absolute;left:-60%;right:-60%;bottom:0;height:160%;
+  background:linear-gradient(var(--accent,#38bdf8) 1px,transparent 1px) 0 0/100% 12px,
+             linear-gradient(90deg,var(--accent,#38bdf8) 1px,transparent 1px) 0 0/28px 100%;
+  transform:rotateX(64deg);transform-origin:bottom;opacity:.16;
+  animation:g 2.4s linear infinite;
+}
+@keyframes g{to{background-position:0 12px,0 0}}
+.stat{
+  position:relative;text-align:center;font:11px/32px ui-monospace,monospace;
+  color:var(--accent,#38bdf8);letter-spacing:.16em;opacity:.85;
+}
+
+/* Views */
+#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:10px 14px 98px}
 body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
 #chat{display:none;flex:1;flex-direction:column;min-height:0}
 body[data-v=chat] #chat{display:flex}
+body[data-v=dash] .hud,body[data-v=prof] .hud,body[data-v=tools] .hud{display:none}
 
+/* Chat */
 #log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
 .m{max-width:90%;padding:11px 14px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
 .u{align-self:flex-end;color:#fff;border-bottom-right-radius:4px}
 .a{align-self:flex-start;border-bottom-left-radius:4px}
 .a b{font-weight:700}
+.a .sp{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;font-size:12.5px;cursor:pointer}
 .err{color:#f87171}
 
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none;flex:none}
@@ -67,6 +88,7 @@ body[data-v=chat] #chat{display:flex}
   flex:none;border:1px solid rgba(255,255,255,.2);border-radius:20px;
   padding:7px 13px;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;
   background:rgba(255,255,255,.08);color:#fff;
+  display:inline-flex;align-items:center;gap:6px;
 }
 
 form{
@@ -81,8 +103,10 @@ textarea{
   border:0;border-radius:50%;width:44px;height:44px;flex:none;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;color:#fff;
 }
+.mic.on{background:#ef4444!important;color:#fff!important;animation:pulse 1s infinite}
 .mic svg,.go svg,.att svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
 
+/* Nav */
 nav{display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));position:relative;z-index:10}
 nav button{
   flex:1;background:none;border:0;color:inherit;opacity:.65;
@@ -92,8 +116,8 @@ nav button{
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9}
 nav button.on{opacity:1}
 
-/* Dashboard base classes (themed by CSS per theme) */
-.dash-hero{margin-bottom:14px}
+/* Dashboard Hero + Orb */
+.dash-hero{margin-bottom:14px;position:relative;overflow:hidden}
 .dash-hero .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.75;margin-bottom:5px}
 .dash-hero .topic{font-size:19px;font-weight:800;margin-bottom:4px}
 .dash-hero .desc{font-size:13px;opacity:.78;line-height:1.5}
@@ -102,18 +126,42 @@ nav button.on{opacity:1}
   font-family:inherit;font-weight:700;font-size:13px;cursor:pointer;
   background:var(--accent,#38bdf8);color:#041018;
 }
+
+.orbwrap{display:flex;flex-direction:column;align-items:center;margin:12px 0 16px}
+.orb2{
+  position:relative;width:118px;height:118px;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,#fff 0 7%,var(--accent,#38bdf8) 38%,var(--accent2,#c084fc) 72%,#0b1020 100%);
+  box-shadow:0 0 26px var(--accent,#38bdf8),inset 0 0 18px rgba(255,255,255,.35);
+  animation:fl 4s ease-in-out infinite;
+}
+.orb2::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px dashed var(--accent,#38bdf8);opacity:.5;animation:rt 14s linear infinite}
+.orb2.talk{animation:pulse 1s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-5px)}}
+@keyframes rt{to{transform:rotate(360deg)}}
+.wave{display:flex;gap:4px;align-items:center;height:28px;margin-top:12px}
+.wave i{width:4px;height:5px;border-radius:2px;background:var(--accent,#38bdf8);opacity:.6}
+.orb2.talk+.wave i{animation:wv .9s ease-in-out infinite;opacity:1}
+@keyframes wv{50%{height:24px}}
+
+/* Cards */
 .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dash-grid.mini{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .card{
   display:flex;flex-direction:column;gap:8px;
   cursor:pointer;font-family:inherit;color:inherit;
 }
-.card .ic{font-size:22px}
+.card .ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px}
+.card .ic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9}
 .card b{font-size:14px;font-weight:700}
 .card span{font-size:12px;opacity:.75;line-height:1.35}
 .card em{
   margin-top:auto;font-style:normal;font-size:12px;font-weight:700;
   padding:6px 10px;text-align:center;
 }
+.dash-grid.mini .card{padding:10px 6px;align-items:center;text-align:center;min-height:72px;justify-content:center}
+.dash-grid.mini .card b{font-size:11.5px}
+
+/* Headers, Tools, Profile */
 .dh{margin-bottom:14px}
 .dh h2{font-size:20px;font-weight:800}
 .dh p{font-size:13px;opacity:.72;margin-top:2px}
@@ -123,13 +171,15 @@ nav button.on{opacity:1}
 .pc{padding:14px;margin-bottom:10px}
 .pc .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.65;margin-bottom:4px}
 .pc .val{font-size:15px;font-weight:700}
+.pc p{font-size:13px;opacity:.8;margin-top:5px;line-height:1.5}
 
+/* Sheets */
 #set,#hs{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:flex-end;z-index:30}
 #set.open,#hs.open{display:flex}
 .sheet{width:100%;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto;color:#fff}
 .sheet h2{font-size:18px;font-weight:800;margin-bottom:12px}
 .sheet label{display:block;font-size:11.5px;font-weight:700;opacity:.7;margin:14px 0 6px}
-.sheet input[type=password],.sheet input[type=text],.sheet textarea{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:#fff}
+.sheet input[type=password],.sheet input[type=text],.sheet input[type=number],.sheet textarea{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:#fff}
 .sheet textarea{min-height:68px}
 .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .row button{flex:1;min-width:100px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-weight:700;cursor:pointer}
@@ -139,7 +189,17 @@ nav button.on{opacity:1}
 .v-btn{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .v-btn.on{background:var(--accent,#38bdf8);color:#041018;border-color:transparent}
 
-#ttsBadge{position:fixed;top:62px;right:14px;z-index:25;display:none;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:10px;background:rgba(0,0,0,.65);color:#7dd3fc;border:1px solid rgba(125,211,252,.4)}
+/* In-App Browser */
+#tw{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
+#tw.open{display:flex}
+.twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid rgba(255,255,255,.15);background:#0b1020}
+.twb b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff}
+.twb button,.twb a{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:7px 11px;text-decoration:none;font-size:14px;cursor:pointer}
+#twf{flex:1;border:0;width:100%;background:#fff}
+.twp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#0b1020;border-top:1px solid rgba(255,255,255,.15)}
+.twp textarea{width:100%;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:8px;font-family:inherit}
+
+#ttsBadge{position:fixed;top:58px;right:14px;z-index:25;display:none;font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:10px;background:rgba(0,0,0,.65);color:#7dd3fc;border:1px solid rgba(125,211,252,.4)}
 </style>
 </head>
 <body data-v="dash">
@@ -150,9 +210,15 @@ nav button.on{opacity:1}
     <h1>SATURDAY</h1>
     <div class="sub" id="subline">तुमचा राईट हँड पार्टनर</div>
   </div>
-  <button class="ib on" id="vb"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg></button>
-  <button class="ib" id="sb"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+  <button class="ib" id="wb" title="Hey Saturday" aria-label="बोला"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 3-2 5-3 6s-2 2-2 4a4 4 0 01-8 0"/><path d="M9 8a3 3 0 016 0"/></svg></button>
+  <button class="ib on" id="vb" title="आवाज" aria-label="आवाज"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg></button>
+  <button class="ib" id="sb" title="सेटिंग्ज" aria-label="सेटिंग्ज"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
 </header>
+
+<div class="hud">
+  <div class="grid"></div>
+  <div class="stat" id="stat">SATURDAY // ONLINE</div>
+</div>
 
 <div id="ttsBadge"></div>
 <div id="dash"></div>
@@ -163,23 +229,27 @@ nav button.on{opacity:1}
   <div class="chips" id="chips"></div>
   <div id="log"></div>
   <form id="f">
-    <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
-    <button type="button" class="att" id="att"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg></button>
+    <button type="button" class="mic" id="mic" aria-label="बोला"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+    <button type="button" class="att" id="att" aria-label="फाइल"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg></button>
     <input type="file" id="fi" accept="image/*,.pdf,.txt,.csv,.md" hidden>
-    <textarea id="in" rows="1" placeholder="काय सांगायचंय?"></textarea>
+    <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
     <button class="go" aria-label="पाठवा"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
   </form>
 </div>
 
 <nav id="tab"></nav>
 
+<!-- SETTINGS SHEET -->
 <div id="set">
   <div class="sheet">
     <h2>सेटिंग्ज</h2>
+
     <label for="key">Gemini API Key</label>
     <input type="password" id="key" autocomplete="off" placeholder="AIza...">
+
     <label for="nm">तुमचं नाव</label>
     <input type="text" id="nm" placeholder="उदा. Commander">
+
     <label for="md">AI मॉडेल</label>
     <input type="text" id="md" autocomplete="off" placeholder="gemini-2.0-flash">
 
@@ -199,10 +269,36 @@ nav button.on{opacity:1}
 
     <button type="button" id="testVoiceBtn" style="width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-weight:700;cursor:pointer;margin:6px 0">🎙️ आवाज टेस्ट करा</button>
 
-    <label for="s_city">शहर</label>
+    <label for="s_img">फोटो जनरेशन URL ({p}=वर्णन, {s}=seed)</label>
+    <input type="text" id="s_img" placeholder="https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}">
+
+    <label for="s_city">शहर (हवामानासाठी)</label>
     <input type="text" id="s_city" placeholder="Latur">
+
+    <label for="s_stocks">स्टॉक्स वॉचलिस्ट</label>
+    <input type="text" id="s_stocks" placeholder="RELIANCE.NS, TCS.NS">
+
     <label for="s_tasks">कामांची यादी</label>
     <textarea id="s_tasks" rows="3"></textarea>
+
+    <label for="s_cid">Google OAuth Client ID</label>
+    <input type="text" id="s_cid" placeholder="xxxx.apps.googleusercontent.com">
+    <div class="row"><button id="gc" type="button">🔗 Google कनेक्ट करा</button></div>
+    <div class="sub" id="gst" style="font-size:12px;opacity:.75;margin-top:4px"></div>
+
+    <div class="row"><button id="ins" type="button" style="display:none">📲 अॅप इन्स्टॉल करा</button></div>
+
+    <label>🧩 Custom Skills (APIs)</label>
+    <div id="customSkillsList" style="margin-bottom:8px;font-size:12px;opacity:.85"></div>
+    <div class="row" style="margin-top:0">
+      <input type="text" id="skillName" placeholder="स्किलचं नाव" style="flex:1;padding:10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px">
+      <input type="text" id="skillUrl" placeholder="API URL" style="flex:2;padding:10px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:13px">
+      <button type="button" id="addSkillBtn" style="background:#25d366;border:0;color:#04230f;font-weight:800;border-radius:10px;padding:0 14px;cursor:pointer">➕</button>
+    </div>
+
+    <label>🔔 नोटिफिकेशन्स</label>
+    <div class="row"><button id="notifyBtn" type="button" style="background:#25d366;color:#04230f;border:0;font-weight:700">🔔 नोटिफिकेशन चालू करा</button></div>
+
     <label>आठवणी</label>
     <div id="memv" style="font-size:13px;opacity:.8"></div>
 
@@ -215,7 +311,54 @@ nav button.on{opacity:1}
   </div>
 </div>
 
+<!-- IN-APP BROWSER -->
+<div id="tw">
+  <div class="twb">
+    <button id="twx" type="button">✕</button>
+    <b id="twn"></b>
+    <a id="two" target="_blank" rel="noopener">↗</a>
+  </div>
+  <iframe id="twf" allow="clipboard-read; clipboard-write; microphone; camera" referrerpolicy="no-referrer"></iframe>
+  <div class="twp">
+    <div style="font-size:11px;opacity:.7;margin-bottom:6px">साइट अॅपमध्ये उघडत नसेल तर ↗ दाबा. कॉपी केलेला मजकूर खाली पेस्ट करून SATURDAY ला पाठवा.</div>
+    <textarea id="twt" rows="2" placeholder="टूलमधून कॉपी केलेला मजकूर इथे पेस्ट करा"></textarea>
+    <div class="row">
+      <button id="twpaste" type="button">📥 पेस्ट</button>
+      <button class="pri" id="twgo" type="button">➤ SATURDAY ला पाठवा</button>
+    </div>
+  </div>
+</div>
+
+<!-- DAILY LEDGER SHEET -->
+<div id="hs">
+  <div class="sheet">
+    <h2>📒 आजचा हिशोब</h2>
+    <div id="hsum" style="font-size:13px;opacity:.8;margin-bottom:8px"></div>
+    <label for="h_orders">आजच्या ऑर्डर्स</label>
+    <input type="number" inputmode="numeric" id="h_orders">
+    <label for="h_cust">नवीन ग्राहक</label>
+    <input type="number" inputmode="numeric" id="h_cust">
+    <label for="h_rev">आजची कमाई (₹)</label>
+    <input type="number" inputmode="numeric" id="h_rev">
+    <label for="h_posts">आजच्या पोस्ट्स / रील्स</label>
+    <input type="number" inputmode="numeric" id="h_posts">
+    <label for="h_note">नोंद</label>
+    <input type="text" id="h_note">
+    <label for="h_goal">आठवड्याचं ध्येय (₹)</label>
+    <input type="number" inputmode="numeric" id="h_goal">
+    <div id="hlist" style="margin-top:10px"></div>
+    <div class="row">
+      <button class="pri" id="hsave" type="button">सेव्ह करा</button>
+      <button id="hrev" type="button">📊 रिव्ह्यू</button>
+      <button id="hclose" type="button">बंद</button>
+    </div>
+  </div>
+</div>
+
 <script>
+/* ============================================================
+   SATURDAY — Core Application (Full Features + Artistic Themes)
+   ============================================================ */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const LS = (k, v) => {
@@ -225,6 +368,7 @@ const LS = (k, v) => {
   }catch(e){ return null; }
 };
 
+/* ---------- Clean old hist entries ---------- */
 function cleanHist(raw){
   if(!Array.isArray(raw)) return [];
   const out = [];
@@ -233,13 +377,14 @@ function cleanHist(raw){
     let role = m.role || (m.r === "u" || m.r === "user" ? "user" : "model");
     if(role === "u" || role === "user") role = "user"; else role = "model";
     let text = typeof m.text === "string" ? m.text : (m.t || m.msg || m.content || "");
-    text = String(text).trim();
+    text = String(text || "").trim();
     if(!text) continue;
     out.push({ role, text });
   }
   return out;
 }
 
+/* ---------- State ---------- */
 let key = LS("key") || "";
 let name = LS("nm") || "";
 let mem = Array.isArray(LS("mem")) ? LS("mem") : [];
@@ -248,63 +393,225 @@ LS("hist", hist);
 let voiceOn = LS("voice") !== false;
 let busy = false;
 let MODEL = LS("model") || "gemini-2.0-flash";
+let customSkills = Array.isArray(LS("custom_skills")) ? LS("custom_skills") : [];
+let installPrompt = null;
 
 window.S = {
   voiceStyle: LS("voice_style") || "dipali",
   city: LS("s_city") || "Latur",
-  tasks: LS("s_tasks") || ""
+  stocks: LS("s_stocks") || "",
+  tasks: LS("s_tasks") || "",
+  imgUrl: LS("s_img") || "https://image.pollinations.ai/prompt/{p}?width=1024&height=1024&nologo=true&seed={s}",
+  ttsModel: LS("s_tts") || "gemini-2.5-flash-preview-tts",
+  ttsStyle: LS("s_style") || ""
 };
 var S = window.S;
 window.MODEL = MODEL;
 
-const TOPICS = ["सायकॉलॉजी","कम्युनिकेशन","मॅनिप्युलेशन","बिझनेस माइंडसेट","सेल्स","मार्केटिंग"];
+/* ---------- Global Spk ---------- */
+var spkId = 0;
+window.spkId = spkId;
 
+window.Spk = {
+  q: [],
+  _running: false,
+  run(){},
+  push(text){
+    if(!text) return;
+    const clean = String(text).trim();
+    if(!clean) return;
+    this.q.push({ t: clean });
+    if(this.q.length === 1 && !this._running) this.run();
+  },
+  stop(){
+    spkId++; window.spkId = spkId;
+    this.q = []; this._running = false;
+    try{ speechSynthesis.cancel(); }catch(e){}
+    $$("#orb,.orb,.orb2").forEach(el => el.classList.remove("talk"));
+  }
+};
+var Spk = window.Spk;
+
+/* ---------- Topics ---------- */
+const TOPICS = [
+  "सायकॉलॉजी",
+  "कम्युनिकेशन",
+  "मॅनिप्युलेशन (ओळखणं व स्वतःचा बचाव)",
+  "बिझनेस माइंडसेट",
+  "सेल्स",
+  "मार्केटिंग"
+];
+
+/* ---------- Ledger ---------- */
 function getLedger(){ return LS("ledger") || []; }
 function ledgerTxt(){
   const l = getLedger();
   if(!l.length) return "अजून हिशोब नाही";
-  return l.slice(-7).map(e => `${e.date}: ऑर्डर ${e.orders||0}, कमाई ₹${e.rev||0}`).join("\n");
+  return l.slice(-7).map(e =>
+    `${e.date}: ऑर्डर ${e.orders||0}, ग्राहक ${e.cust||0}, कमाई ₹${e.rev||0}, पोस्ट ${e.posts||0}${e.note ? " ("+e.note+")" : ""}`
+  ).join("\n");
 }
+window.ledgerTxt = ledgerTxt;
 
+/* ---------- System Prompt (Full Original) ---------- */
 const SYS = () => {
   const d = new Date();
-  const doy = Math.floor((d - new Date(d.getFullYear(),0,0)) / 864e5);
+  const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
   const u = window.SATURDAY_USER || {};
   const call = u.call || name || "बॉस";
   const self = u.self || name || "";
-  return `तू SATURDAY आहेस, ${call} यांचा AI राईट-हँड पार्टनर.
-युजरचं नाव: ${self || "माहीत नाही"}.
-नेहमी मराठीत बोल. थेट, स्पष्ट, प्रोफेशनल.
-उत्तराची पद्धत: पहिली ओळ = थेट उत्तर. नंतर ३-४ मुद्दे. शेवटी "आजची कृती:".
-आजचा विषय: ${TOPICS[doy % 6]}.
-हिशोब: ${ledgerTxt()}
-कामं: ${S.tasks || "नाही"}.
-वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.`;
+  const sign = u.sign || "";
+  const college = u.college || "";
+
+  let sys = `तू SATURDAY आहेस, ${call} यांचा पर्सनल AI राईट-हँड पार्टनर.
+युजरचं खरं नाव: ${self || "माहीत नाही"}. त्यांना "${call}" म्हणून हाक मार.
+त्यांचं कॉलेज: ${college || "माहीत नाही"}. त्यांचा signature: ${sign || "नाही"}.
+
+तू एक अत्यंत प्रोफेशनल, शिस्तबद्ध आणि स्मार्ट असिस्टंट आहेस.
+बॉसच्या रुटीनचा तू स्वतः फॉलो-अप घेतोस.
+नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको.
+जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. बॉस चुकत असेल तर सरळ सांग.
+
+उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव.
+
+तुझी कामं:
+(१) रोज ८ मिनिटांचा पुस्तक सारांश + १ कृती; आजचा विषय: ${TOPICS[doy % 6]}.
+(२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक दे. बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा टार्गेट दे आणि रात्री प्रामाणिक फीडबॅक दे.
+(३) YouTube/Instagram साठी कंटेंट, स्क्रिप्ट, शूटिंग प्लॅन दे.
+(४) WhatsApp/Email मेसेजचं उत्तर लिहून दे.
+(५) अॅप बनवून दे.
+
+बॉसचा खरा हिशोब (शेवटचे ७ दिवस):
+${ledgerTxt()}
+
+बॉसची कामांची यादी (tasks): ${S.tasks || "अजून नाही"}.
+तुझ्याकडे टूल्स आहेत: ईमेल, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स. गरज असेल तेव्हा वापर.
+आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN", {dateStyle:"full", timeStyle:"short"})}.
+बॉसबद्दल आठवणी: ${mem.length ? mem.join("; ") : "अजून काही नाही"}.`;
+
+  if(customSkills.length){
+    sys += `\n\nतुझ्याकडे खालील कस्टम स्किल्स (APIs) उपलब्ध आहेत:\n`;
+    customSkills.forEach(s => { sys += `- ${s.name}: ${s.url}\n`; });
+  }
+  return sys;
 };
 
-function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
-function mdLite(s){
-  return esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>");
+/* ---------- Custom Skills ---------- */
+function renderSkills(){
+  const el = document.getElementById("customSkillsList");
+  if(!el) return;
+  if(!customSkills.length){
+    el.innerHTML = "अजून कोणतीही स्किल ॲड केलेली नाही.";
+    return;
+  }
+  el.innerHTML = customSkills.map((s, i) => `
+    <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.07);padding:6px 10px;border-radius:8px;margin-top:4px;border:1px solid rgba(255,255,255,.15)">
+      <span>🔹 <b>${esc(s.name)}</b></span>
+      <button onclick="removeSkill(${i})" style="background:none;border:0;color:#ff5757;font-size:16px;cursor:pointer">✕</button>
+    </div>
+  `).join("");
 }
+window.removeSkill = index => {
+  customSkills.splice(index, 1);
+  LS("custom_skills", customSkills);
+  renderSkills();
+};
 
-/* Nav */
-const NAV = [
-  ["dash","Home",'<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'],
-  ["chat","Chat",'<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'],
-  ["tools","Tools",'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>'],
-  ["prof","Profile",'<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>']
+/* ---------- Chips ---------- */
+const CHIPS = [
+  ["🎬 रील बनवा", "fill:माझ्यासाठी या विषयावर ३० सेकंदाची रील बनव: "],
+  ["📲 प्लॅन → कॅलेंडर", "fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव आणि त्यात कामांची यादी टाक"],
+  ["📚 आजचा सारांश", "fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे आणि १ कृती सांग"],
+  ["💰 आजचा टार्गेट", "fill:आजचा कमाईचा टार्गेट आणि त्यासाठी काय करायचं ते सांग"],
+  ["📒 हिशोब", "open:hs"],
+  ["🧩 स्किल्स", "open:set"]
 ];
+
+/* ---------- Gemini with Model Fallback ---------- */
+const FUNCS = [];
+const TOOLS = {};
+window.FUNCS = FUNCS;
+window.TOOLS = TOOLS;
+
+const MODEL_CHAIN = [
+  "gemini-2.0-flash",
+  "gemini-1.5-flash",
+  "gemini-1.5-flash-8b",
+  "gemini-2.5-flash",
+  "gemini-2.0-flash-lite"
+];
+
+async function gem(model, body){
+  if(!key) throw new Error("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
+  const models = [];
+  if(model) models.push(model);
+  for(const m of MODEL_CHAIN){ if(!models.includes(m)) models.push(m); }
+
+  let lastErr = null;
+  for(const m of models){
+    try{
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      const j = await res.json();
+      if(res.ok){
+        if(m !== model){
+          MODEL = m;
+          LS("model", m);
+          window.MODEL = m;
+        }
+        return j;
+      }
+      const msg = j.error?.message || ("HTTP " + res.status);
+      lastErr = new Error(msg);
+      if(!/high demand|overloaded|unavailable|503|429|quota|try again/i.test(msg)) throw lastErr;
+    }catch(e){
+      lastErr = e;
+      if(!/high demand|overloaded|unavailable|503|429|quota|try again|fetch|network|failed/i.test(e.message || "")) throw e;
+    }
+    await new Promise(r => setTimeout(r, 400));
+  }
+  throw lastErr || new Error("सर्व मॉडेल्स फेल झाले.");
+}
+window.gem = gem;
+
+/* ---------- Helpers ---------- */
+function esc(s){
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+function mdLite(s){
+  return esc(s)
+    .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
+    .replace(/\*(.+?)\*/g, "<i>$1</i>")
+    .replace(/`(.+?)`/g, "<code>$1</code>");
+}
+window.esc = esc;
+window.mdLite = mdLite;
+
+/* ---------- Nav ---------- */
+const NAV_ITEMS = [
+  ["dash", "Home", '<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'],
+  ["chat", "Chat", '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'],
+  ["tools", "Tools", '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/>'],
+  ["prof", "Profile", '<path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>']
+];
+
 function renderNav(){
   const nav = $("#tab");
   nav.innerHTML = "";
-  NAV.forEach(([id,label,svg]) => {
+  NAV_ITEMS.forEach(([id, label, svg]) => {
     const b = document.createElement("button");
-    b.type = "button"; b.dataset.v = id;
+    b.type = "button";
+    b.dataset.v = id;
     b.innerHTML = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${svg}</svg><span>${label}</span>`;
     b.onclick = () => go(id);
     nav.appendChild(b);
   });
 }
+
 function go(v){
   document.body.dataset.v = v;
   $$("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
@@ -315,61 +622,30 @@ function go(v){
 }
 window.go = go;
 
-/* Chips */
-const CHIPS = [
-  ["🎬 रील प्लॅन","fill:माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव: "],
-  ["📲 आजचा प्लॅन","fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन दे"],
-  ["📚 सारांश","fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे"],
-  ["💰 टार्गेट","fill:आजचा कमाईचा टार्गेट सांग"]
-];
 function renderChips(){
   const el = $("#chips");
-  if(el.children.length) return;
-  CHIPS.forEach(([label,action]) => {
+  el.innerHTML = "";
+  CHIPS.forEach(([label, action]) => {
     const b = document.createElement("button");
-    b.type = "button"; b.textContent = label;
+    b.type = "button";
+    b.textContent = label;
     b.onclick = () => {
       if(action.startsWith("fill:")){
         const ta = $("#in");
         ta.value = action.slice(5);
-        ta.focus(); autoResize(ta);
+        ta.focus();
+        autoResize(ta);
+      } else if(action === "open:hs"){
+        openLedger();
+      } else if(action === "open:set"){
+        openSet();
       }
     };
     el.appendChild(b);
   });
 }
 
-/* Gemini */
-const MODEL_CHAIN = ["gemini-2.0-flash","gemini-1.5-flash","gemini-1.5-flash-8b","gemini-2.5-flash","gemini-2.0-flash-lite"];
-async function gem(model, body){
-  if(!key) throw new Error("आधी सेटिंग्जमध्ये API Key टाका.");
-  const models = [];
-  if(model) models.push(model);
-  for(const m of MODEL_CHAIN){ if(!models.includes(m)) models.push(m); }
-  let lastErr = null;
-  for(const m of models){
-    try{
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
-      const res = await fetch(url, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body) });
-      const j = await res.json();
-      if(res.ok){
-        if(m !== model){ MODEL = m; LS("model", m); window.MODEL = m; }
-        return j;
-      }
-      const msg = j.error?.message || ("HTTP "+res.status);
-      lastErr = new Error(msg);
-      if(!/high demand|overloaded|unavailable|503|429|quota/i.test(msg)) throw lastErr;
-    }catch(e){
-      lastErr = e;
-      if(!/high demand|overloaded|unavailable|503|429|quota|fetch|network/i.test(e.message||"")) throw e;
-    }
-    await new Promise(r => setTimeout(r, 400));
-  }
-  throw lastErr;
-}
-window.gem = gem;
-
-/* Dashboard */
+/* ---------- Dashboard (Restored Orb + HUD + Mini Cards + Studio Pro) ---------- */
 function renderDash(){
   const el = $("#dash");
   const u = window.SATURDAY_USER || {};
@@ -377,114 +653,198 @@ function renderDash(){
   const hour = new Date().getHours();
   const greet = hour < 12 ? "शुभ प्रभात" : hour < 17 ? "शुभ दुपार" : "शुभ संध्याकाळ";
   const topic = TOPICS[Math.floor(Date.now()/864e5) % 6];
+
   el.innerHTML = `
     <div class="dash-hero">
       <div class="lbl">${greet}, ${esc(self)}</div>
+      <div class="orbwrap">
+        <div class="orb2" id="orb2"></div>
+        <div class="wave">${Array.from({length: 9}, () => "<i></i>").join("")}</div>
+      </div>
       <div class="topic">${topic}</div>
-      <div class="desc">आजचा ८ मिनिटांचा सारांश आणि प्लॅन तयार आहे.</div>
+      <div class="desc">आजचा ८ मिनिटांचा सारांश आणि प्लॅन तयार आहे. चॅटमध्ये विचारा.</div>
       <button class="btn" data-act="summary">📖 आजचा सारांश</button>
     </div>
+
     <div class="dash-grid">
       <button class="card" data-act="chat">
-        <span class="ic">💬</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></span>
         <b>चॅट सुरू करा</b>
         <span>SATURDAY शी बोला</span>
         <em>चॅट</em>
       </button>
       <button class="card" data-act="plan">
-        <span class="ic">📅</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
         <b>आजचा प्लॅन</b>
         <span>सकाळी ७ ते रात्री १०</span>
         <em>प्लॅन</em>
       </button>
       <button class="card" data-act="ledger">
-        <span class="ic">📒</span>
+        <span class="ic"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></span>
         <b>हिशोब</b>
         <span>ऑर्डर आणि कमाई</span>
         <em>हिशोब</em>
       </button>
-      <button class="card" data-act="target">
-        <span class="ic">🎯</span>
-        <b>कमाई टार्गेट</b>
-        <span>आजचं ध्येय</span>
-        <em>टार्गेट</em>
+      <button class="card" data-act="studio">
+        <span class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg></span>
+        <b>स्टुडिओ प्रो</b>
+        <span>व्हिडिओ एडिट + AI</span>
+        <em>Pro</em>
       </button>
     </div>
+
+    <div class="dash-grid mini">
+      <button class="card mini" data-act="summary"><b>📚 सारांश</b></button>
+      <button class="card mini" data-act="target"><b>💰 टार्गेट</b></button>
+      <button class="card mini" data-act="reel"><b>🎬 रील</b></button>
+      <button class="card mini" data-act="skills"><b>🧩 स्किल्स</b></button>
+    </div>
   `;
+
   el.querySelectorAll("[data-act]").forEach(btn => {
     btn.onclick = () => {
       const act = btn.dataset.act;
       if(act === "chat") go("chat");
       else if(act === "plan"){ go("chat"); sendQuick("आजचा प्लॅन दे"); }
       else if(act === "ledger") openLedger();
+      else if(act === "studio"){ if(window.openStudioPro) window.openStudioPro(); }
       else if(act === "summary"){ go("chat"); sendQuick("आजचा ८ मिनिटांचा पुस्तक सारांश दे"); }
       else if(act === "target"){ go("chat"); sendQuick("आजचा कमाईचा टार्गेट सांग"); }
+      else if(act === "reel"){ go("chat"); sendQuick("माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव"); }
+      else if(act === "skills") openSet();
     };
   });
 }
 
-/* Tools */
+/* ---------- Tools (Restored All 8) ---------- */
 function renderTools(){
   const el = $("#tools");
   el.innerHTML = `
-    <div class="dh"><h2>टूल्स</h2><p>रोजची साधनं</p></div>
+    <div class="dh"><h2>🧰 टूल्स</h2><p>रोजच्या कामासाठी उपयुक्त साधनं</p></div>
     <div class="fs">
-      <input id="toolUrl" placeholder="https://... लिंक टाका">
+      <input id="toolUrl" placeholder="https://... लिंक टाका आणि उघडा">
       <button id="toolGo">उघडा</button>
     </div>
     <div class="dash-grid">
-      <button class="card" data-tool="weather"><span class="ic">🌤️</span><b>हवामान</b><span>${esc(S.city)}</span><em>पहा</em></button>
-      <button class="card" data-tool="stocks"><span class="ic">📈</span><b>स्टॉक्स</b><span>वॉचलिस्ट</span><em>पहा</em></button>
-      <button class="card" data-tool="youtube"><span class="ic">▶️</span><b>YouTube</b><span>Studio</span><em>उघडा</em></button>
-      <button class="card" data-tool="whatsapp"><span class="ic">💬</span><b>WhatsApp</b><span>Web</span><em>उघडा</em></button>
+      <button class="card" data-tool="weather">
+        <span class="ic">🌤️</span><b>हवामान</b><span>${esc(S.city)}</span><em>पहा</em>
+      </button>
+      <button class="card" data-tool="stocks">
+        <span class="ic">📈</span><b>स्टॉक्स</b><span>वॉचलिस्ट</span><em>पहा</em>
+      </button>
+      <button class="card" data-tool="youtube">
+        <span class="ic">▶️</span><b>YouTube</b><span>स्टॅट्स / स्टुडिओ</span><em>उघडा</em>
+      </button>
+      <button class="card" data-tool="whatsapp">
+        <span class="ic">💬</span><b>WhatsApp</b><span>मेसेज लिंक</span><em>उघडा</em>
+      </button>
+      <button class="card" data-tool="calendar">
+        <span class="ic">📅</span><b>Calendar</b><span>Google Calendar</span><em>उघडा</em>
+      </button>
+      <button class="card" data-tool="gmail">
+        <span class="ic">✉️</span><b>Gmail</b><span>ईमेल</span><em>उघडा</em>
+      </button>
+      <button class="card" data-tool="studio">
+        <span class="ic">🎬</span><b>Studio Pro</b><span>व्हिडिओ एडिटर</span><em>उघडा</em>
+      </button>
+      <button class="card" data-tool="ledger">
+        <span class="ic">📒</span><b>हिशोब</b><span>आजची नोंद</span><em>उघडा</em>
+      </button>
     </div>
   `;
+
   $("#toolGo").onclick = () => {
     const url = $("#toolUrl").value.trim();
-    if(url) window.open(url, "_blank");
+    if(!url) return;
+    openBrowser(url);
   };
+
   el.querySelectorAll("[data-tool]").forEach(btn => {
     btn.onclick = () => {
       const t = btn.dataset.tool;
-      if(t === "weather"){ go("chat"); sendQuick("आजचं हवामान सांग"); }
-      else if(t === "stocks"){ go("chat"); sendQuick("आजचे स्टॉक्स सांग"); }
-      else if(t === "youtube") window.open("https://studio.youtube.com","_blank");
-      else if(t === "whatsapp") window.open("https://web.whatsapp.com","_blank");
+      if(t === "studio"){ if(window.openStudioPro) window.openStudioPro(); }
+      else if(t === "ledger") openLedger();
+      else if(t === "weather"){ go("chat"); sendQuick("आजचं हवामान सांग"); }
+      else if(t === "stocks"){ go("chat"); sendQuick("आजचे स्टॉक्स अपडेट सांग"); }
+      else if(t === "youtube") openBrowser("https://studio.youtube.com");
+      else if(t === "whatsapp") openBrowser("https://web.whatsapp.com");
+      else if(t === "calendar") openBrowser("https://calendar.google.com");
+      else if(t === "gmail") openBrowser("https://mail.google.com");
     };
   });
 }
 
-/* Profile */
+/* ---------- Profile ---------- */
 function renderProf(){
   const el = $("#prof");
   const u = window.SATURDAY_USER || {};
+  const self = u.self || name || "Guest";
+  const call = u.call || "बॉस";
+  const id = u.id || "SAT-XXXX";
+  const college = u.college || "—";
+  const sign = u.sign || "—";
+
   el.innerHTML = `
-    <div class="dh"><h2>प्रोफाइल</h2><p>तुमची माहिती</p></div>
-    <div class="pc"><div class="lbl">Name</div><div class="val">${esc(u.self || name || "Guest")}</div></div>
-    <div class="pc"><div class="lbl">हाक</div><div class="val">${esc(u.call || "बॉस")}</div></div>
-    <div class="pc"><div class="lbl">Customer ID</div><div class="val">${esc(u.id || "SAT-XXXX")}</div></div>
-    <div class="pc"><div class="lbl">कॉलेज</div><div class="val">${esc(u.college || "—")}</div></div>
-    <div class="row">
-      <button id="profEdit">सेटिंग्ज</button>
-      <button id="profLogout">लॉगआउट</button>
+    <div class="dh"><h2>👤 प्रोफाइल</h2><p>तुमची माहिती</p></div>
+    <div class="pc">
+      <div class="lbl">User</div>
+      <div class="val">${esc(self)}</div>
+      <p>
+        हाक: ${esc(call)}<br>
+        Customer ID: <b>${esc(id)}</b><br>
+        कॉलेज: ${esc(college)}<br>
+        Signature: ${esc(sign)}
+      </p>
+    </div>
+    <div class="dash-grid">
+      <button class="card" data-p="edit"><span class="ic">⚙️</span><b>सेटिंग्ज</b><span>API Key, आवाज, थीम</span><em>उघडा</em></button>
+      <button class="card" data-p="ledger"><span class="ic">📒</span><b>आजचा हिशोब</b><span>ऑर्डर व कमाई</span><em>उघडा</em></button>
+      <button class="card" data-p="logout"><span class="ic">🚪</span><b>लॉगआउट</b><span>प्रोफाइल बंद करा</span><em>Logout</em></button>
+    </div>
+    <div class="pc" style="margin-top:12px">
+      <div class="lbl">SATURDAY</div>
+      <p>Version 8.0 · Premium AI Assistant<br>तुमचा राईट हँड पार्टनर</p>
     </div>
   `;
-  const editBtn = $("#profEdit");
-  if(editBtn) editBtn.onclick = () => openSet();
-  const logoutBtn = $("#profLogout");
-  if(logoutBtn) logoutBtn.onclick = () => { if(window.SATURDAY_AUTH) window.SATURDAY_AUTH.logout(); else location.reload(); };
+
+  el.querySelectorAll("[data-p]").forEach(btn => {
+    btn.onclick = () => {
+      const p = btn.dataset.p;
+      if(p === "edit") openSet();
+      else if(p === "ledger") openLedger();
+      else if(p === "logout"){
+        if(window.SATURDAY_AUTH) window.SATURDAY_AUTH.logout();
+        else location.reload();
+      }
+    };
+  });
 }
 
-/* Chat */
+/* ---------- Chat ---------- */
 function addMsg(role, text){
   const log = $("#log");
   const div = document.createElement("div");
   div.className = "m " + (role === "u" ? "u" : "a");
-  if(role === "a") div.innerHTML = mdLite(text); else div.textContent = text;
+  if(role === "a"){
+    div.innerHTML = mdLite(text);
+  } else {
+    div.textContent = text;
+  }
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
   return div;
 }
+window.addMsg = addMsg;
+
+function addErr(text){
+  const log = $("#log");
+  const div = document.createElement("div");
+  div.className = "m a err";
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
 function sendQuick(text){
   const ta = $("#in");
   ta.value = text;
@@ -497,66 +857,129 @@ async function sendMessage(){
   const ta = $("#in");
   const text = ta.value.trim();
   if(!text) return;
+
   ta.value = "";
   autoResize(ta);
   addMsg("u", text);
-  hist = hist.filter(m => m && typeof m.text === "string" && m.text.trim());
-  hist.push({ role:"user", text });
+
+  hist = hist.filter(m => m && typeof m.text === "string" && m.text.trim().length > 0);
+  hist.push({ role: "user", text });
   LS("hist", hist);
-  if(!key){ addMsg("a","आधी सेटिंग्जमध्ये API Key टाका."); return; }
+
+  if(!key){
+    addErr("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
+    return;
+  }
+
   busy = true;
-  const loadDiv = addMsg("a","… विचार करत आहे…");
+  const loadDiv = addMsg("a", "… विचार करत आहे…");
+
   try{
     const contents = hist
-      .filter(m => m && typeof m.text === "string" && m.text.trim())
+      .filter(m => m && typeof m.text === "string" && m.text.trim().length > 0)
       .slice(-16)
-      .map(m => ({ role: (m.role==="user"||m.role==="u")?"user":"model", parts:[{ text:String(m.text).trim() }] }));
-    if(!contents.length) throw new Error("काही नाही");
-    const body = { systemInstruction:{ parts:[{ text:SYS() }] }, contents };
-    const j = await gem(MODEL, body);
-    const parts = j.candidates?.[0]?.content?.parts || [];
-    const reply = parts.map(p => p.text || "").join("").trim() || "उत्तर नाही.";
+      .map(m => ({
+        role: (m.role === "user" || m.role === "u") ? "user" : "model",
+        parts: [{ text: String(m.text).trim() }]
+      }));
+
+    if(!contents.length) throw new Error("पाठवण्यासाठी काही नाही.");
+
+    const body = {
+      systemInstruction: { parts: [{ text: SYS() }] },
+      contents
+    };
+    if(FUNCS.length) body.tools = [{ functionDeclarations: FUNCS }];
+
+    let reply = "";
+    let loop = 0;
+
+    while(loop < 3){
+      loop++;
+      const j = await gem(MODEL, body);
+      const cand = j.candidates?.[0];
+      const parts = cand?.content?.parts || [];
+
+      const fc = parts.find(p => p.functionCall);
+      if(fc){
+        const { name: fnName, args } = fc.functionCall;
+        let fnResult = { error: "unknown tool" };
+        if(TOOLS[fnName]){
+          try{ fnResult = await TOOLS[fnName](args || {}); }
+          catch(e){ fnResult = { error: e.message }; }
+        }
+        contents.push({ role: "model", parts: [{ functionCall: fc.functionCall }] });
+        contents.push({
+          role: "user",
+          parts: [{ functionResponse: { name: fnName, response: fnResult } }]
+        });
+        body.contents = contents;
+        continue;
+      }
+
+      reply = parts.map(p => p.text || "").join("").trim();
+      break;
+    }
+
+    if(!reply) reply = "मला उत्तर सापडलं नाही.";
     loadDiv.innerHTML = mdLite(reply);
-    hist.push({ role:"model", text: reply });
+    hist.push({ role: "model", text: reply });
     LS("hist", hist);
-    if(voiceOn && window.SAT_SPEAK) window.SAT_SPEAK(reply);
+
+    if(voiceOn && window.Spk) Spk.push(reply);
+
   }catch(e){
-    loadDiv.innerHTML = `<span class="err">त्रुटी: ${esc(e.message)}</span>`;
+    const msg = e.message || "त्रुटी";
+    const friendly = /high demand|overloaded|unavailable|503|429|quota/i.test(msg)
+      ? "सध्या AI सर्व्हरवर जास्त लोड आहे. कृपया १० सेकंद थांबून पुन्हा प्रयत्न करा."
+      : "त्रुटी: " + msg;
+    loadDiv.innerHTML = `<span class="err">${esc(friendly)}</span>`;
+    if(voiceOn && window.Spk) Spk.push(friendly);
   }finally{
     busy = false;
   }
 }
 
-/* Mic */
-let recog = null, listening = false;
+/* ---------- Speech Recognition ---------- */
+let recog = null;
+let listening = false;
+
 function initRecog(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR) return null;
   const r = new SR();
-  r.lang = "mr-IN"; r.continuous = false;
+  r.lang = "mr-IN";
+  r.continuous = false;
+  r.interimResults = false;
   r.onresult = e => {
+    const txt = e.results[0][0].transcript;
     const ta = $("#in");
-    ta.value = (ta.value ? ta.value + " " : "") + e.results[0][0].transcript;
+    ta.value = (ta.value ? ta.value + " " : "") + txt;
     autoResize(ta);
   };
   r.onend = () => { listening = false; $("#mic").classList.remove("on"); };
   r.onerror = () => { listening = false; $("#mic").classList.remove("on"); };
   return r;
 }
+
 function autoResize(ta){
   if(!ta) return;
   ta.style.height = "auto";
-  ta.style.height = Math.min(ta.scrollHeight, 110) + "px";
+  ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
 }
 
-/* Sheets */
+/* ---------- Settings Sheet ---------- */
 function openSet(){
   $("#key").value = key;
   $("#nm").value = name;
   $("#md").value = MODEL;
+  $("#s_img").value = S.imgUrl;
   $("#s_city").value = S.city;
+  $("#s_stocks").value = S.stocks;
   $("#s_tasks").value = S.tasks;
-  $("#memv").textContent = mem.length ? mem.join("\n") : "आठवणी नाहीत.";
+  $("#s_cid").value = LS("client_id") || "";
+  renderSkills();
+  $("#memv").textContent = mem.length ? mem.join("\n") : "अजून आठवणी नाहीत.";
   const style = LS("voice_style") || "dipali";
   $$(".v-btn[data-style]").forEach(b => b.classList.toggle("on", b.dataset.style === style));
   const mode = localStorage.getItem("voice_mode") || "gemini";
@@ -565,48 +988,86 @@ function openSet(){
 }
 function closeSet(){ $("#set").classList.remove("open"); }
 
+/* ---------- Full Ledger Sheet ---------- */
 function openLedger(){
   const l = getLedger();
-  const today = new Date().toISOString().slice(0,10);
+  const today = new Date().toISOString().slice(0, 10);
   const rec = l.find(x => x.date === today) || {};
-  const sum = l.reduce((s,x)=>s+(x.rev||0),0);
-  alert(`आज: ऑर्डर ${rec.orders||0}, कमाई ₹${rec.rev||0}\nएकूण: ₹${sum}`);
+  $("#h_orders").value = rec.orders || "";
+  $("#h_cust").value = rec.cust || "";
+  $("#h_rev").value = rec.rev || "";
+  $("#h_posts").value = rec.posts || "";
+  $("#h_note").value = rec.note || "";
+  $("#h_goal").value = LS("week_goal") || "";
+  $("#hlist").innerHTML = l.slice(-7).reverse().map(e =>
+    `<div style="font-size:12px;opacity:.78;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.12)">${esc(e.date)} — ऑर्डर ${e.orders||0}, ग्राहक ${e.cust||0}, कमाई ₹${e.rev||0}, पोस्ट ${e.posts||0}${e.note ? " ("+esc(e.note)+")" : ""}</div>`
+  ).join("");
+  $("#hsum").textContent = "एकूण नोंदी: " + l.length;
+  $("#hs").classList.add("open");
 }
 
-/* Events */
+/* ---------- In-App Browser ---------- */
+function openBrowser(url){
+  $("#twn").textContent = url;
+  $("#twf").src = url;
+  $("#two").href = url;
+  $("#tw").classList.add("open");
+}
+
+/* ---------- Events ---------- */
 function bindEvents(){
   $("#f").addEventListener("submit", e => { e.preventDefault(); sendMessage(); });
   $("#in").addEventListener("input", e => autoResize(e.target));
-  $("#in").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); } });
+  $("#in").addEventListener("keydown", e => {
+    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); }
+  });
 
   $("#mic").onclick = () => {
     if(!recog) recog = initRecog();
-    if(!recog){ alert("व्हॉइस रेकग्निशन नाही."); return; }
+    if(!recog){ alert("व्हॉइस रेकग्निशन उपलब्ध नाही."); return; }
     if(listening){ recog.stop(); return; }
     try{ recog.start(); listening = true; $("#mic").classList.add("on"); }catch(e){}
   };
+
+  $("#wb").onclick = () => $("#mic").click();
   $("#vb").onclick = () => {
-    voiceOn = !voiceOn; LS("voice", voiceOn);
+    voiceOn = !voiceOn;
+    LS("voice", voiceOn);
     $("#vb").classList.toggle("on", voiceOn);
     if(!voiceOn && window.SAT_STOP) window.SAT_STOP();
+    else if(!voiceOn && window.Spk) Spk.stop();
   };
   $("#sb").onclick = openSet;
+
   $("#att").onclick = () => $("#fi").click();
+  $("#fi").onchange = e => {
+    const f = e.target.files?.[0];
+    if(!f) return;
+    const ta = $("#in");
+    ta.value += `\n[फाइल: ${f.name}]`;
+    autoResize(ta);
+    e.target.value = "";
+  };
 
   $("#save").onclick = () => {
     key = $("#key").value.trim();
     name = $("#nm").value.trim();
     MODEL = $("#md").value.trim() || "gemini-2.0-flash";
+    S.imgUrl = $("#s_img").value.trim();
     S.city = $("#s_city").value.trim();
+    S.stocks = $("#s_stocks").value.trim();
     S.tasks = $("#s_tasks").value.trim();
     LS("key", key); LS("nm", name); LS("model", MODEL);
-    LS("s_city", S.city); LS("s_tasks", S.tasks);
+    LS("s_img", S.imgUrl); LS("s_city", S.city);
+    LS("s_stocks", S.stocks); LS("s_tasks", S.tasks);
+    LS("client_id", $("#s_cid").value.trim());
     window.MODEL = MODEL;
     closeSet();
     $("#subline").textContent = name ? `${name} · SATURDAY` : "तुमचा राईट हँड पार्टनर";
     renderDash();
   };
-  $("#cm").onclick = () => { mem = []; LS("mem", mem); $("#memv").textContent = "पुसल्या."; };
+
+  $("#cm").onclick = () => { mem = []; LS("mem", mem); $("#memv").textContent = "आठवणी पुसल्या."; };
   $("#cc").onclick = () => { hist = []; LS("hist", hist); $("#log").innerHTML = ""; };
   $("#close").onclick = closeSet;
 
@@ -626,25 +1087,115 @@ function bindEvents(){
     };
   });
 
-  $("#testVoiceBtn").onclick = () => {
-    if(window.SAT_SPEAK) window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल Gemini Neural आवाज आहे.");
-    else alert("Voice script लोड झाला नाही.");
+  $("#addSkillBtn").onclick = () => {
+    const n = $("#skillName").value.trim();
+    const u = $("#skillUrl").value.trim();
+    if(!n || !u) return alert("नाव आणि URL दोन्ही भरा");
+    customSkills.push({ name: n, url: u });
+    LS("custom_skills", customSkills);
+    $("#skillName").value = "";
+    $("#skillUrl").value = "";
+    renderSkills();
   };
 
+  $("#notifyBtn").onclick = async () => {
+    if(!("Notification" in window)) return alert("नोटिफिकेशन उपलब्ध नाही");
+    const p = await Notification.requestPermission();
+    if(p === "granted") new Notification("SATURDAY", { body: "नोटिफिकेशन चालू झालं!" });
+  };
+
+  $("#gc").onclick = () => {
+    const cid = $("#s_cid").value.trim();
+    if(!cid) return alert("आधी Google Client ID भरा");
+    $("#gst").textContent = "Google OAuth साठी Client ID सेव्ह झाला.";
+  };
+
+  $("#testVoiceBtn").onclick = () => {
+    if(window.SAT_SPEAK){
+      window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल Gemini Neural आवाज आहे.");
+    } else {
+      alert("Voice script लोड झाला नाही.");
+    }
+  };
+
+  /* In-app browser */
+  $("#twx").onclick = () => {
+    $("#tw").classList.remove("open");
+    $("#twf").src = "about:blank";
+  };
+  $("#twpaste").onclick = async () => {
+    try{
+      const t = await navigator.clipboard.readText();
+      $("#twt").value = t;
+    }catch(e){ alert("Clipboard वाचता आला नाही"); }
+  };
+  $("#twgo").onclick = () => {
+    const t = $("#twt").value.trim();
+    if(!t) return;
+    $("#tw").classList.remove("open");
+    go("chat");
+    const ta = $("#in");
+    ta.value = t;
+    autoResize(ta);
+    sendMessage();
+  };
+
+  /* Ledger */
+  $("#hsave").onclick = () => {
+    const today = new Date().toISOString().slice(0, 10);
+    const l = getLedger();
+    const rec = {
+      date: today,
+      orders: +$("#h_orders").value || 0,
+      cust: +$("#h_cust").value || 0,
+      rev: +$("#h_rev").value || 0,
+      posts: +$("#h_posts").value || 0,
+      note: $("#h_note").value.trim()
+    };
+    const idx = l.findIndex(x => x.date === today);
+    if(idx >= 0) l[idx] = rec; else l.push(rec);
+    LS("ledger", l);
+    LS("week_goal", +$("#h_goal").value || 0);
+    $("#hs").classList.remove("open");
+    alert("✅ हिशोब सेव्ह झाला");
+  };
+  $("#hrev").onclick = () => {
+    $("#hs").classList.remove("open");
+    go("chat");
+    sendQuick("आठवड्याचा हिशोब रिव्ह्यू कर आणि पुढच्या आठवड्याचं ध्येय सांग");
+  };
+  $("#hclose").onclick = () => $("#hs").classList.remove("open");
+
+  /* PWA Install */
+  window.addEventListener("beforeinstallprompt", e => {
+    e.preventDefault();
+    installPrompt = e;
+    $("#ins").style.display = "block";
+  });
+  $("#ins").onclick = async () => {
+    if(!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt = null;
+    $("#ins").style.display = "none";
+  };
+
+  /* Auth login event */
   window.addEventListener("saturday:login", e => {
     const p = e.detail || {};
     name = p.self || p.name || name;
     $("#subline").textContent = name ? `${name} · SATURDAY` : "तुमचा राईट हँड पार्टनर";
-    renderDash(); renderProf();
+    renderDash();
+    renderProf();
   });
 }
 
-/* Boot */
+/* ---------- Boot ---------- */
 function boot(){
   renderNav();
   renderDash();
   renderTools();
   renderProf();
+  renderChips();
   bindEvents();
   go("dash");
   $("#vb").classList.toggle("on", voiceOn);
@@ -652,12 +1203,13 @@ function boot(){
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
-  console.log("[SATURDAY] Artistic base ready");
+  console.log("[BOOT] SATURDAY v8.0 Full Features + Artistic Themes ready");
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 </script>
 
+<!-- Load order: Themes → Voice → Icons → Studio → Link → Auth -->
 <script src="theme-artistic.js"></script>
 <script src="voice-gemini.js"></script>
 <script src="icon-pro.js"></script>
