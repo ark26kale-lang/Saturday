@@ -1,8 +1,19 @@
-lconst C = "saturday-v25";
-const SHELL = [
-  "/","/index.html","/manifest.json",
-  "/logo.png","/icon-192.png","/icon-512.png",
-  "/voice-pro.js","/studio-pro-patch.js",
-  "/linkreader.js","/auth.js"
-];
-// ... उर्वरित कोड आधीच्या प्रमाणेच ठेवा
+const C = "saturday-v99";
+self.addEventListener("install", e => {
+  self.skipWaiting();
+});
+self.addEventListener("activate", e => {
+  e.waitUntil(
+    caches.keys().then(keys => Promise.all(keys.map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+      .then(() => self.clients.matchAll({ type: "window" }))
+      .then(clients => clients.forEach(c => c.navigate(c.url)))
+  );
+});
+self.addEventListener("fetch", e => {
+  if(e.request.method !== "GET") return;
+  if(e.request.headers.get("range")) return;
+  e.respondWith(
+    fetch(e.request, { cache: "no-store" }).catch(() => caches.match(e.request))
+  );
+});
