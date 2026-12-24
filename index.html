@@ -1,484 +1,363 @@
 <!DOCTYPE html>
-<html lang="mr" data-theme="noir">
+<html lang="mr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#05070f">
+<meta name="theme-color" content="#0a0a0f">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="SATURDAY">
-<title>SATURDAY — तुमचा राईट हँड पार्टनर</title>
+<title>SATURDAY</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-maskable-192.png">
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Cinzel:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* ============ BASE ============ */
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
-html{background:#05070f;transition:background-color .25s ease}
+html,body{height:100%;overflow:hidden}
+html{background:#0a0a0f}
 body{
-  background:transparent;
-  color:var(--txt,#eef4ff);
-  font-family:"Mukta","Noto Sans Devanagari",system-ui,sans-serif;
+  background:#0a0a0f;
+  color:#f4f4f5;
+  font-family:"Mukta","Inter",system-ui,-apple-system,sans-serif;
   display:flex;flex-direction:column;
   padding-top:env(safe-area-inset-top,0px);
-  overflow:hidden;
-  transition:color .25s ease;
+  -webkit-font-smoothing:antialiased;
+  --bg:#0a0a0f;
+  --bg-elev:#12121a;
+  --bg-card:#16161f;
+  --bg-input:#0e0e15;
+  --border:#22222e;
+  --border-hi:#2e2e3d;
+  --text:#f4f4f5;
+  --text-mut:#a1a1aa;
+  --text-dim:#71717a;
+  --accent:#6366f1;
+  --accent-hi:#818cf8;
+  --accent-lo:#4f46e5;
+  --accent-glow:rgba(99,102,241,.22);
+  --success:#10b981;
+  --error:#ef4444;
+  --radius:14px;
+  --radius-sm:10px;
+  --radius-lg:18px;
 }
 
-/* ============ 8 THEMES — INLINE (guaranteed work) ============ */
-html[data-theme="noir"]{
-  --bg:#05070f;--bg2:#0a1020;--card:#0e1628;--card-hi:#1a2742;--card-lo:#060a18;
-  --accent:#3b82f6;--accent2:#8fc0ff;--accent-dark:#1e40af;
-  --accent-glow:rgba(59,130,246,.28);
-  --txt:#eef4ff;--mut:#7a8fc0;
-  --blue:#8fc0ff;--sky:#8fc0ff;--org:#3b82f6;--gold:#f6d58a;
-  --hi-c:rgba(143,192,255,.28);--dark-c:rgba(0,4,12,.65);
-  --sh-c1:rgba(0,4,12,.75);--sh-c2:rgba(0,4,12,.92);
-  --h1-grad:linear-gradient(90deg,#8fc0ff,#3b82f6 45%,#eef4ff);
-}
-html[data-theme="empire"]{
-  --bg:#080604;--bg2:#16120a;--card:#211a0d;--card-hi:#3d3020;--card-lo:#0f0a04;
-  --accent:#e8c47c;--accent2:#f6d58a;--accent-dark:#a67c3a;
-  --accent-glow:rgba(232,196,124,.26);
-  --txt:#fff5d6;--mut:#b8a070;
-  --blue:#e8c47c;--sky:#e8c47c;--org:#e8a03a;--gold:#f6d58a;
-  --hi-c:rgba(246,213,138,.34);--dark-c:rgba(8,6,4,.70);
-  --sh-c1:rgba(8,6,4,.78);--sh-c2:rgba(8,6,4,.94);
-  --h1-grad:linear-gradient(90deg,#f6d58a,#e8a03a 45%,#fff5d6);
-}
-html[data-theme="verdant"]{
-  --bg:#030f0a;--bg2:#081a12;--card:#0b2418;--card-hi:#153828;--card-lo:#04140c;
-  --accent:#10b981;--accent2:#6ee7b7;--accent-dark:#047857;
-  --accent-glow:rgba(16,185,129,.26);
-  --txt:#e6fff5;--mut:#7ab89a;
-  --blue:#6ee7b7;--sky:#6ee7b7;--org:#10b981;--gold:#f0d878;
-  --hi-c:rgba(110,231,183,.30);--dark-c:rgba(2,8,5,.68);
-  --sh-c1:rgba(2,8,5,.76);--sh-c2:rgba(2,8,5,.92);
-  --h1-grad:linear-gradient(90deg,#6ee7b7,#10b981 45%,#e6fff5);
-}
-html[data-theme="solar"]{
-  --bg:#0d0705;--bg2:#1e100c;--card:#2a1610;--card-hi:#45261c;--card-lo:#150a06;
-  --accent:#ff6b35;--accent2:#ffb08a;--accent-dark:#c24415;
-  --accent-glow:rgba(255,107,53,.28);
-  --txt:#ffefe6;--mut:#b88a80;
-  --blue:#ffb08a;--sky:#ffb08a;--org:#ff6b35;--gold:#ffd166;
-  --hi-c:rgba(255,176,138,.30);--dark-c:rgba(12,6,4,.68);
-  --sh-c1:rgba(12,6,4,.76);--sh-c2:rgba(12,6,4,.92);
-  --h1-grad:linear-gradient(90deg,#ffb08a,#ff6b35 45%,#ffefe6);
-}
-html[data-theme="crimson"]{
-  --bg:#0a0303;--bg2:#1a0606;--card:#26090a;--card-hi:#400e0f;--card-lo:#140404;
-  --accent:#ef4444;--accent2:#fca5a5;--accent-dark:#991b1b;
-  --accent-glow:rgba(239,68,68,.28);
-  --txt:#fff1f1;--mut:#c08888;
-  --blue:#fca5a5;--sky:#fca5a5;--org:#ef4444;--gold:#ffd166;
-  --hi-c:rgba(252,165,165,.30);--dark-c:rgba(8,2,2,.70);
-  --sh-c1:rgba(8,2,2,.78);--sh-c2:rgba(8,2,2,.94);
-  --h1-grad:linear-gradient(90deg,#fca5a5,#ef4444 45%,#fff1f1);
-}
-html[data-theme="amethyst"]{
-  --bg:#0a0412;--bg2:#140828;--card:#1c0f38;--card-hi:#2a1752;--card-lo:#0f0720;
-  --accent:#a855f7;--accent2:#d8b4fe;--accent-dark:#7c3aed;
-  --accent-glow:rgba(168,85,247,.28);
-  --txt:#f5ebff;--mut:#b69ade;
-  --blue:#d8b4fe;--sky:#d8b4fe;--org:#a855f7;--gold:#e0c8ff;
-  --hi-c:rgba(216,180,254,.30);--dark-c:rgba(6,2,10,.70);
-  --sh-c1:rgba(6,2,10,.78);--sh-c2:rgba(6,2,10,.94);
-  --h1-grad:linear-gradient(90deg,#d8b4fe,#a855f7 45%,#f5ebff);
-}
-html[data-theme="arctic"]{
-  --bg:#04141a;--bg2:#082228;--card:#0b3038;--card-hi:#124552;--card-lo:#051a20;
-  --accent:#06b6d4;--accent2:#67e8f9;--accent-dark:#0891b2;
-  --accent-glow:rgba(6,182,212,.28);
-  --txt:#ecfeff;--mut:#7ab4c4;
-  --blue:#67e8f9;--sky:#67e8f9;--org:#06b6d4;--gold:#a5f3fc;
-  --hi-c:rgba(103,232,249,.30);--dark-c:rgba(2,10,14,.70);
-  --sh-c1:rgba(2,10,14,.78);--sh-c2:rgba(2,10,14,.94);
-  --h1-grad:linear-gradient(90deg,#67e8f9,#06b6d4 45%,#ecfeff);
-}
-html[data-theme="obsidian"]{
-  --bg:#0a0a0a;--bg2:#141414;--card:#1a1a1a;--card-hi:#2a2a2a;--card-lo:#0a0a0a;
-  --accent:#e4e4e7;--accent2:#ffffff;--accent-dark:#a1a1aa;
-  --accent-glow:rgba(228,228,231,.18);
-  --txt:#f4f4f5;--mut:#a1a1aa;
-  --blue:#e4e4e7;--sky:#e4e4e7;--org:#e4e4e7;--gold:#fafafa;
-  --hi-c:rgba(255,255,255,.20);--dark-c:rgba(0,0,0,.75);
-  --sh-c1:rgba(0,0,0,.80);--sh-c2:rgba(0,0,0,.95);
-  --h1-grad:linear-gradient(90deg,#ffffff,#e4e4e7 45%,#a1a1aa);
-}
+/* ============ ACCENT COLORS ============ */
+body[data-accent="indigo"]{--accent:#6366f1;--accent-hi:#818cf8;--accent-lo:#4f46e5;--accent-glow:rgba(99,102,241,.22)}
+body[data-accent="blue"]{--accent:#3b82f6;--accent-hi:#60a5fa;--accent-lo:#2563eb;--accent-glow:rgba(59,130,246,.22)}
+body[data-accent="violet"]{--accent:#8b5cf6;--accent-hi:#a78bfa;--accent-lo:#7c3aed;--accent-glow:rgba(139,92,246,.22)}
+body[data-accent="pink"]{--accent:#ec4899;--accent-hi:#f472b6;--accent-lo:#db2777;--accent-glow:rgba(236,72,153,.22)}
+body[data-accent="emerald"]{--accent:#10b981;--accent-hi:#34d399;--accent-lo:#059669;--accent-glow:rgba(16,185,129,.22)}
+body[data-accent="amber"]{--accent:#f59e0b;--accent-hi:#fbbf24;--accent-lo:#d97706;--accent-glow:rgba(245,158,11,.22)}
+body[data-accent="red"]{--accent:#ef4444;--accent-hi:#f87171;--accent-lo:#dc2626;--accent-glow:rgba(239,68,68,.22)}
+body[data-accent="cyan"]{--accent:#06b6d4;--accent-hi:#22d3ee;--accent-lo:#0891b2;--accent-glow:rgba(6,182,212,.22)}
 
-/* ============ APPLY THEME ============ */
-html[data-theme]{
-  background:
-    radial-gradient(900px 520px at 85% -8%,var(--accent-glow),transparent),
-    radial-gradient(700px 420px at -10% 105%,var(--accent-glow),transparent),
-    var(--bg) !important;
-  color:var(--txt);
-}
-body{background:transparent !important}
-
-/* ============ COMPONENTS ============ */
-#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
-header,.hud,#dash,#tools,#prof,.chips,#log,#ap,form,nav{position:relative;z-index:1}
-
+/* ============ HEADER ============ */
 header{
-  display:flex;align-items:center;gap:12px;padding:12px 16px;
-  background:rgba(0,0,0,.72);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:0;position:relative;box-shadow:0 8px 30px #000a;
-}
-header::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-  background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent),transparent);
+  display:flex;align-items:center;gap:12px;padding:14px 16px;
+  background:rgba(10,10,15,.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  position:relative;z-index:10;
 }
 .orb{
-  width:46px;height:46px;border-radius:50%;flex:none;
-  background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--accent2) 22%,var(--accent) 45%,var(--accent-dark) 70%,var(--bg) 100%);
-  box-shadow:0 0 24px var(--accent-glow),0 0 48px var(--accent-glow),inset 0 0 20px rgba(255,255,255,.35);
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(135deg,var(--accent-hi),var(--accent) 50%,var(--accent-lo));
+  box-shadow:0 0 20px var(--accent-glow),inset 0 1px 0 rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:800;font-size:15px;
+  font-family:"Inter",sans-serif;
 }
-.orb.talk{animation:p 1s ease-in-out infinite}
-@keyframes p{50%{transform:scale(1.16);box-shadow:0 0 28px var(--accent)}}
+.orb.talk{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);box-shadow:0 0 28px var(--accent-glow)}}
 header .t{flex:1;min-width:0}
 h1{
-  font-family:"Cinzel Decorative","Cinzel",serif;
-  font-size:22px;letter-spacing:.06em;font-weight:900;
-  background:var(--h1-grad);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 10px var(--accent-glow));
+  font-family:"Inter","Mukta",sans-serif;
+  font-size:17px;font-weight:800;letter-spacing:-.02em;
+  color:var(--text);
 }
-.sub{font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{font-size:11.5px;color:var(--text-mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{
-  background:linear-gradient(160deg,var(--card-hi),var(--card) 45%,var(--card-lo));
-  border:1px solid var(--hi-c);color:var(--txt);
-  border-radius:12px;width:42px;height:42px;cursor:pointer;
-  box-shadow:inset 0 1px 0 var(--hi-c),0 4px 12px var(--sh-c1);
-  transition:transform .12s;flex:none;
+  background:var(--bg-card);border:1px solid var(--border);
+  color:var(--text);border-radius:var(--radius-sm);
+  width:38px;height:38px;cursor:pointer;flex:none;
   display:inline-flex;align-items:center;justify-content:center;
+  transition:all .15s;
 }
-.ib:active{transform:translateY(2px) scale(.96)}
-.ib.on{
-  background:linear-gradient(180deg,var(--accent2),var(--accent) 45%,var(--accent-dark));
-  color:#fff;border-color:transparent;
-}
-.ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.ib:active{transform:scale(.95);background:var(--bg-elev)}
+.ib.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 12px var(--accent-glow)}
+.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 
-.hud{position:relative;height:44px;overflow:hidden;flex:none;perspective:160px}
-.grid{
-  position:absolute;left:-60%;right:-60%;bottom:0;height:160%;
-  background:linear-gradient(var(--accent) 1px,transparent 1px) 0 0/100% 14px,
-             linear-gradient(90deg,var(--accent) 1px,transparent 1px) 0 0/30px 100%;
-  transform:rotateX(64deg);transform-origin:bottom;opacity:.22;
-  animation:g 2s linear infinite;
-}
-@keyframes g{to{background-position:0 14px,0 0}}
-.stat{
-  position:relative;text-align:center;font:12px/44px ui-monospace,monospace;
-  color:var(--accent2);letter-spacing:.18em;text-shadow:0 0 8px var(--accent-glow);
-}
+/* ============ VIEWS ============ */
+#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:16px 16px 100px}
+body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
+#chat{display:none;flex:1;flex-direction:column;min-height:0}
+body[data-v=chat] #chat{display:flex}
 
-.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;flex:none;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{
-  flex:none;
-  background:linear-gradient(160deg,var(--card-hi),var(--card) 45%,var(--card-lo));
-  color:var(--txt);border:1px solid var(--hi-c);border-radius:20px;padding:8px 14px;
-  font-size:13.5px;font-family:inherit;font-weight:600;cursor:pointer;
-  box-shadow:inset 0 1px 0 var(--hi-c),0 2px 12px var(--sh-c1);
-  transition:transform .12s;
-}
-.chips button:active{transform:scale(.96)}
-
-#log{flex:1;overflow-y:auto;padding:10px 14px;display:flex;flex-direction:column;gap:10px}
+/* ============ CHAT ============ */
+#log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
 .m{
-  max-width:92%;padding:11px 14px;border-radius:16px;
-  line-height:1.6;font-size:15.5px;white-space:pre-wrap;word-wrap:break-word;
-  animation:in .3s ease both;box-shadow:0 6px 22px #00000055;
+  max-width:88%;padding:11px 14px;border-radius:16px;
+  line-height:1.55;font-size:15px;white-space:pre-wrap;word-wrap:break-word;
+  animation:msgIn .25s ease both;
 }
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}}
 .u{
   align-self:flex-end;
-  background:linear-gradient(180deg,var(--accent2),var(--accent) 45%,var(--accent-dark));
-  color:#fff;border-bottom-right-radius:4px;
-  box-shadow:0 6px 18px var(--accent-glow);
+  background:linear-gradient(135deg,var(--accent),var(--accent-lo));
+  color:#fff;border-bottom-right-radius:5px;
+  box-shadow:0 4px 14px var(--accent-glow);
+  font-weight:500;
 }
 .a{
   align-self:flex-start;
-  background:linear-gradient(160deg,var(--card-hi),var(--card) 45%,var(--card-lo));
-  color:var(--txt);border:1px solid var(--hi-c);border-left:3px solid var(--accent);
-  border-bottom-left-radius:4px;
+  background:var(--bg-card);
+  border:1px solid var(--border);
+  color:var(--text);border-bottom-left-radius:5px;
 }
-.a b{color:var(--accent2)}
-.err{color:#ff8080}
+.a b{color:var(--accent-hi);font-weight:700}
+.a code{background:var(--bg-input);padding:1px 5px;border-radius:4px;font-size:13px;font-family:ui-monospace,monospace;color:var(--accent-hi)}
+.err{color:var(--error)}
+
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 12px;scrollbar-width:none;flex:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{
+  flex:none;background:var(--bg-card);color:var(--text);
+  border:1px solid var(--border);border-radius:20px;
+  padding:7px 14px;font-size:13px;font-family:inherit;font-weight:600;
+  cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px;
+}
+.chips button:active{transform:scale(.96);border-color:var(--accent)}
+.chips button:hover{border-color:var(--border-hi)}
 
 form{
-  display:flex;gap:8px;
-  padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
-  background:rgba(0,0,0,.86);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-top:1px solid var(--hi-c);align-items:flex-end;
+  display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));
+  background:rgba(10,10,15,.92);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);align-items:flex-end;
 }
 textarea{
-  flex:1;background:var(--bg);color:var(--txt);
-  border:1px solid var(--dark-c);border-radius:14px;
-  padding:11px 14px;font-size:16px;font-family:inherit;
-  resize:none;max-height:120px;min-height:44px;
-  box-shadow:inset 0 2px 6px var(--sh-c1);
+  flex:1;background:var(--bg-input);color:var(--text);
+  border:1px solid var(--border);border-radius:var(--radius);
+  padding:11px 14px;font-size:15px;font-family:inherit;
+  resize:none;max-height:110px;min-height:42px;
+  transition:border-color .15s;
 }
-textarea:focus{outline:0;border-color:var(--accent);box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)}
+textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
 .mic,.go,.att{
-  border:0;border-radius:50%;width:48px;height:48px;flex:none;cursor:pointer;
+  border:0;border-radius:50%;width:44px;height:44px;flex:none;cursor:pointer;
   display:inline-flex;align-items:center;justify-content:center;
+  transition:transform .1s;
 }
-.mic{
-  background:linear-gradient(180deg,var(--accent2),var(--accent) 45%,var(--accent-dark));
-  color:#fff;box-shadow:0 6px 18px var(--accent-glow);
-}
-.mic.on{background:#ff4d4d;animation:p 1s infinite}
-.go{
-  background:linear-gradient(180deg,var(--accent2),var(--accent) 45%,var(--accent-dark));
-  color:#fff;box-shadow:0 6px 18px var(--accent-glow);
-}
-.att{
-  background:linear-gradient(160deg,var(--card-hi),var(--card) 45%,var(--card-lo));
-  color:var(--txt);border:1px solid var(--hi-c);
-  box-shadow:inset 0 1px 0 var(--hi-c);
-}
-.mic svg,.go svg,.att svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
+.mic:active,.go:active,.att:active{transform:scale(.93)}
+.mic{background:var(--bg-card);color:var(--accent);border:1px solid var(--border)}
+.mic.on{background:var(--error);color:#fff;border-color:var(--error);animation:pulse 1s infinite}
+.go{background:var(--accent);color:#fff;box-shadow:0 4px 14px var(--accent-glow)}
+.att{background:var(--bg-card);color:var(--text-mut);border:1px solid var(--border)}
+.mic svg,.go svg,.att svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
 
+/* ============ NAV ============ */
 nav{
-  display:flex;background:rgba(0,0,0,.92);
-  border-top:1px solid var(--hi-c);
+  display:flex;background:rgba(10,10,15,.94);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
   padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));
-  box-shadow:0 -8px 28px var(--sh-c2);z-index:2;
+  position:relative;z-index:10;
 }
 nav button{
-  flex:1;background:none;border:0;color:var(--mut);
-  font-family:inherit;font-size:11.5px;
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:6px 2px;cursor:pointer;transition:color .15s;
+  flex:1;background:none;border:0;color:var(--text-dim);
+  font-family:inherit;font-size:10.5px;font-weight:600;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  padding:8px 2px;cursor:pointer;transition:color .15s;
+  border-radius:10px;
 }
-nav button .ic{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8}
-nav button.on{color:var(--accent2);text-shadow:0 0 10px var(--accent-glow)}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9}
+nav button.on{color:var(--accent-hi)}
 
-#dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:14px 16px 24px}
-body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
-body:not([data-v=chat]) .chips,body:not([data-v=chat]) #log,body:not([data-v=chat]) form{display:none}
-body[data-v=dash] .hud,body[data-v=prof] .hud,body[data-v=tools] .hud{display:none}
-body[data-v=dash] header .t,body[data-v=dash] header .orb{display:none}
-body[data-v=dash] header{justify-content:flex-end;background:transparent;box-shadow:none;padding-bottom:0}
-body[data-v=dash] header::after{display:none}
+/* ============ DASHBOARD ============ */
+.greet{margin-bottom:18px}
+.greet h2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.greet h2 span{color:var(--accent-hi)}
+.greet p{font-size:13px;color:var(--text-mut);margin-top:4px}
 
-.top{text-align:center}
-.logo{width:min(88%,420px);height:auto;mix-blend-mode:screen;filter:drop-shadow(0 0 14px var(--accent-glow))}
-.hello{margin-top:8px;font-size:17px;color:var(--txt)}
-.hello b{background:var(--h1-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.orbwrap{display:flex;flex-direction:column;align-items:center;margin:18px 0 8px}
-.orb2{
-  position:relative;width:148px;height:148px;border-radius:50%;
-  background:radial-gradient(circle at 38% 32%,#fff 0 7%,var(--accent2) 18%,var(--accent) 38%,var(--accent-dark) 62%,var(--bg2) 86%,var(--bg) 100%);
-  box-shadow:0 0 30px var(--accent-glow),0 0 64px var(--accent-glow),inset 0 0 28px rgba(255,255,255,.35);
-  animation:fl 4s ease-in-out infinite;
+.hero{
+  background:linear-gradient(160deg,var(--bg-card),var(--bg-elev));
+  border:1px solid var(--border);
+  border-radius:var(--radius-lg);
+  padding:20px;margin-bottom:16px;
+  position:relative;overflow:hidden;
 }
-.orb2::before{content:"";position:absolute;inset:-13px;border-radius:50%;border:2px dashed var(--accent2);opacity:.6;animation:rt 14s linear infinite}
-.orb2.talk{animation:p 1s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-6px)}}
-@keyframes rt{to{transform:rotate(360deg)}}
-.wave{display:flex;gap:5px;align-items:center;height:36px;margin-top:18px}
-.wave i{width:5px;height:6px;border-radius:3px;background:linear-gradient(180deg,var(--accent2),var(--accent));opacity:.65}
-.orb2.talk+.wave i{animation:wv .9s ease-in-out infinite;opacity:1}
-@keyframes wv{50%{height:32px}}
-
-.dh{margin:2px 2px 12px}
-.dh h2{font-family:"Cinzel","Mukta",serif;font-size:19px;color:var(--accent2)}
-.dh p{font-size:13px;color:var(--mut);margin-top:2px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
-.g3{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
-.card{
-  position:relative;text-align:center;color:var(--txt);font-family:inherit;
-  padding:14px 10px 12px;border-radius:16px;border:1px solid var(--hi-c);
-  background:linear-gradient(160deg,var(--card-hi),var(--card) 45%,var(--card-lo));
-  box-shadow:0 8px 26px var(--sh-c2),inset 0 1px 0 var(--hi-c);
-  display:flex;flex-direction:column;gap:8px;align-items:center;
-  cursor:pointer;transition:transform .12s;
+.hero::before{
+  content:"";position:absolute;top:-40px;right:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent-glow),transparent 70%);
+  pointer-events:none;
 }
-.card:active{transform:scale(.97)}
-.card::before,.card::after{content:"✦";position:absolute;color:var(--accent2);font-size:13px;text-shadow:0 0 8px var(--accent-glow)}
-.card::before{top:-7px;left:-5px}
-.card::after{bottom:-7px;right:-5px}
-.ci{font-size:23px;color:var(--accent2);display:inline-flex;align-items:center;justify-content:center;min-height:28px}
-.card b{font-size:14px;color:var(--txt)}
-.card span.d{font-size:12px;color:var(--mut);line-height:1.4}
-.card em{
-  margin-top:auto;font-style:normal;font-size:12.5px;color:#fff;
-  background:var(--accent);border-radius:10px;padding:6px 8px;
-  text-align:center;width:100%;font-weight:700;
+.hero .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:6px}
+.hero .topic{font-size:17px;font-weight:700;color:var(--text);margin-bottom:4px}
+.hero .desc{font-size:13px;color:var(--text-mut);line-height:1.5}
+.hero .btn{
+  margin-top:14px;background:var(--accent);color:#fff;border:0;
+  padding:9px 16px;border-radius:10px;font-family:inherit;font-weight:600;
+  font-size:13px;cursor:pointer;box-shadow:0 4px 14px var(--accent-glow);
+}
+
+.section-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin:22px 0 10px}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.action{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;
+  display:flex;flex-direction:column;gap:8px;
+  cursor:pointer;text-align:left;font-family:inherit;
+  transition:all .15s;color:var(--text);
+}
+.action:active{transform:scale(.98);background:var(--bg-elev);border-color:var(--border-hi)}
+.action .ic{
+  width:34px;height:34px;border-radius:9px;
+  background:var(--accent-glow);color:var(--accent-hi);
+  display:flex;align-items:center;justify-content:center;
+}
+.action .ic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.action b{font-size:14px;font-weight:700;line-height:1.3}
+.action span{font-size:12px;color:var(--text-mut);line-height:1.35}
+
+/* ============ TOOLS & PROFILE ============ */
+.dh{margin-bottom:16px}
+.dh h2{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.dh p{font-size:13px;color:var(--text-mut);margin-top:2px}
+
+.fs{display:flex;gap:8px;margin:0 0 16px}
+.fs input{
+  flex:1;background:var(--bg-input);color:var(--text);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:11px 13px;font-size:14px;font-family:inherit;
+}
+.fs input:focus{outline:0;border-color:var(--accent)}
+.fs button{
+  background:var(--accent);color:#fff;border:0;border-radius:var(--radius-sm);
+  padding:0 18px;font-weight:600;font-family:inherit;font-size:14px;cursor:pointer;
   box-shadow:0 4px 14px var(--accent-glow);
 }
-.mini{min-height:82px;justify-content:center}
-.mini b{font-size:12px}
 
 .pc{
-  padding:12px 14px;margin:12px 0;border-radius:16px;
-  background:linear-gradient(160deg,var(--card-hi),var(--card) 45%,var(--card-lo));
-  border:1px solid var(--hi-c);box-shadow:0 8px 26px var(--sh-c2),inset 0 1px 0 var(--hi-c);
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:14px;margin-bottom:12px;
 }
-.pc b{color:var(--accent2)}
-.pc p{font-size:14px;margin-top:4px;color:var(--txt);line-height:1.6}
+.pc .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-dim);margin-bottom:8px}
+.pc .val{font-size:15px;font-weight:600;color:var(--text)}
+.pc p{font-size:13px;color:var(--text-mut);margin-top:6px;line-height:1.5}
 
-.fs{display:flex;gap:8px;margin:6px 0 14px}
-.fs input{
-  flex:1;background:var(--bg);color:var(--txt);
-  border:1px solid var(--dark-c);border-radius:12px;
-  padding:11px;font-size:15px;font-family:inherit;
+/* ============ SETTINGS SHEET ============ */
+#set,#hs{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);
+  display:none;align-items:flex-end;z-index:30;
+  backdrop-filter:blur(4px);
 }
-.fs button{
-  background:linear-gradient(180deg,var(--accent2),var(--accent) 45%,var(--accent-dark));
-  border:0;border-radius:12px;padding:0 16px;font-weight:800;font-family:inherit;color:#fff;cursor:pointer;
-}
-
-#set,#hs{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:flex-end;z-index:30}
 #set.open,#hs.open{display:flex}
 .sheet{
-  background:linear-gradient(160deg,var(--card-hi),var(--card) 45%,var(--card-lo));
-  width:100%;border-radius:22px 22px 0 0;
-  padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));
-  border-top:2px solid var(--accent);box-shadow:0 -12px 40px var(--sh-c2);
-  max-height:90%;overflow-y:auto;
+  background:var(--bg-elev);width:100%;
+  border-radius:22px 22px 0 0;
+  padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px));
+  border-top:1px solid var(--border-hi);
+  max-height:90vh;overflow-y:auto;
 }
-.sheet h2{font-size:18px;margin-bottom:12px;color:var(--accent2)}
-.sheet label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 5px;font-weight:600}
+.sheet h2{font-size:18px;font-weight:700;margin-bottom:16px}
+.sheet label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin:18px 0 8px}
 .sheet input[type=password],.sheet input[type=text],.sheet input[type=number],.sheet textarea{
-  width:100%;background:var(--bg);color:var(--txt);
-  border:1px solid var(--dark-c);border-radius:12px;
-  padding:11px 13px;font-size:15px;font-family:inherit;
-  box-shadow:inset 0 2px 6px var(--sh-c1);
+  width:100%;background:var(--bg-input);color:var(--text);
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  padding:12px 14px;font-size:15px;font-family:inherit;
 }
 .sheet textarea{min-height:70px}
-.sheet input:focus,.sheet textarea:focus{outline:0;border-color:var(--accent);box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)}
-.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sheet input:focus,.sheet textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .row button{
-  flex:1;min-width:110px;padding:12px;border-radius:12px;
-  border:1px solid var(--hi-c);background:var(--card);
-  color:var(--txt);font-family:inherit;font-size:14px;cursor:pointer;
-  box-shadow:inset 0 1px 0 var(--hi-c);
-}
-.row .pri{
-  background:linear-gradient(180deg,var(--accent2),var(--accent) 45%,var(--accent-dark));
-  border:0;color:#fff;font-weight:700;
-}
-#memv{font-size:13px;color:var(--mut);white-space:pre-wrap;margin-top:6px}
-
-/* ============ THEME PICKER (inline in settings) ============ */
-.theme-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
-.th-btn{
-  position:relative;height:62px;border-radius:14px;border:2px solid transparent;
-  cursor:pointer;padding:0;overflow:hidden;
-  box-shadow:inset 0 2px 4px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.55);
-  transition:transform .12s;
-}
-.th-btn:active{transform:translateY(2px) scale(.96)}
-.th-btn.on{
-  border-color:#fff;
-  box-shadow:0 0 0 3px rgba(255,255,255,.3),inset 0 2px 4px rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.7);
-}
-.th-btn::after{
-  content:attr(data-label);position:absolute;bottom:3px;left:0;right:0;
-  text-align:center;font-size:8.5px;font-weight:800;color:#fff;
-  text-shadow:0 1px 2px #000,0 0 6px #000;letter-spacing:.06em;
-}
-.th-btn::before{
-  content:attr(data-desc);position:absolute;top:4px;left:0;right:0;
-  text-align:center;font-size:7.5px;font-weight:600;color:rgba(255,255,255,.75);
-  text-shadow:0 1px 2px #000;letter-spacing:.04em;
-}
-.th-noir{background:radial-gradient(circle at 30% 25%,#8fc0ff,#3b82f6 55%,#05070f)}
-.th-empire{background:radial-gradient(circle at 30% 25%,#f6d58a,#e8a03a 55%,#080604)}
-.th-verdant{background:radial-gradient(circle at 30% 25%,#6ee7b7,#10b981 55%,#030f0a)}
-.th-solar{background:radial-gradient(circle at 30% 25%,#ffb08a,#ff6b35 55%,#0d0705)}
-.th-crimson{background:radial-gradient(circle at 30% 25%,#fca5a5,#ef4444 55%,#0a0303)}
-.th-amethyst{background:radial-gradient(circle at 30% 25%,#d8b4fe,#a855f7 55%,#0a0412)}
-.th-arctic{background:radial-gradient(circle at 30% 25%,#67e8f9,#06b6d4 55%,#04141a)}
-.th-obsidian{background:radial-gradient(circle at 30% 25%,#ffffff,#888888 55%,#0a0a0a)}
-
-.voice-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
-.v-btn{
-  padding:10px;border-radius:10px;background:var(--card);color:var(--txt);
-  border:1px solid var(--hi-c);font-family:inherit;font-size:13px;cursor:pointer;
+  flex:1;min-width:100px;padding:12px;border-radius:var(--radius-sm);
+  border:1px solid var(--border);background:var(--bg-card);
+  color:var(--text);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;
   transition:all .15s;
 }
-.v-btn.on{
-  background:linear-gradient(180deg,var(--accent2),var(--accent) 45%,var(--accent-dark));
-  color:#fff;border-color:transparent;font-weight:700;
+.row button:active{transform:scale(.97)}
+.row .pri{background:var(--accent);border:0;color:#fff;box-shadow:0 4px 14px var(--accent-glow)}
+
+/* accent picker */
+.accent-picker{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:6px 0 12px}
+.ac-btn{
+  width:100%;aspect-ratio:1;border-radius:10px;border:2px solid transparent;
+  cursor:pointer;padding:0;transition:all .15s;
 }
+.ac-btn.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.2)}
+
+/* voice picker */
+.voice-picker{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 12px}
+.v-btn{
+  padding:11px;border-radius:var(--radius-sm);
+  background:var(--bg-card);color:var(--text);
+  border:1px solid var(--border);font-family:inherit;font-size:13px;
+  font-weight:600;cursor:pointer;transition:all .15s;
+  display:flex;align-items:center;gap:8px;justify-content:center;
+}
+.v-btn.on{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px var(--accent-glow)}
+
+#memv{font-size:13px;color:var(--text-mut);white-space:pre-wrap;margin-top:6px}
 
 #tw{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
 #tw.open{display:flex}
-.twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid var(--hi-c)}
+.twb{display:flex;gap:8px;align-items:center;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;border-bottom:1px solid var(--border)}
 .twb b{flex:1;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.twb button,.twb a{background:var(--card);border:1px solid var(--hi-c);color:#fff;border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;cursor:pointer}
+.twb button,.twb a{background:var(--bg-card);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:8px 12px;text-decoration:none;font-size:15px;cursor:pointer}
 #twf{flex:1;border:0;width:100%;background:#fff}
-.twp{padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#000;border-top:1px solid var(--hi-c)}
-.twp textarea{width:100%;background:var(--bg);color:var(--txt);border:1px solid var(--hi-c);border-radius:10px;padding:8px;font-family:inherit}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body data-v="dash">
-
-<canvas id="stars"></canvas>
+<body data-v="dash" data-accent="indigo">
 
 <header>
-  <div class="orb" id="orb"></div>
+  <div class="orb" id="orb">S</div>
   <div class="t">
     <h1>SATURDAY</h1>
     <div class="sub" id="subline">तुमचा राईट हँड पार्टनर</div>
   </div>
-  <button class="ib" id="wb" aria-label="बोला">👂</button>
-  <button class="ib on" id="vb" aria-label="आवाज">🔊</button>
-  <button class="ib" id="sb" aria-label="सेटिंग्ज">⚙️</button>
+  <button class="ib on" id="vb" aria-label="आवाज"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg></button>
+  <button class="ib" id="sb" aria-label="सेटिंग्ज"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
 </header>
-
-<div class="hud">
-  <div class="grid"></div>
-  <div class="stat" id="stat">SATURDAY // ONLINE</div>
-</div>
 
 <div id="dash"></div>
 <div id="tools"></div>
 <div id="prof"></div>
-
-<div class="chips" id="chips"></div>
-<div id="log"></div>
-<div id="ap" class="ap"></div>
-
-<form id="f">
-  <button type="button" class="mic" id="mic" aria-label="बोला">🎤</button>
-  <button type="button" class="att" id="att" aria-label="फाइल">📎</button>
-  <input type="file" id="fi" accept="image/*,.pdf,.txt,.csv,.md" hidden>
-  <textarea id="in" rows="1" placeholder="बॉस, काय सांगायचंय?"></textarea>
-  <button class="go" aria-label="पाठवा">➤</button>
-</form>
+<div id="chat">
+  <div class="chips" id="chips"></div>
+  <div id="log"></div>
+  <form id="f">
+    <button type="button" class="mic" id="mic"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg></button>
+    <button type="button" class="att" id="att"><svg viewBox="0 0 24 24"><path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/></svg></button>
+    <input type="file" id="fi" accept="image/*,.pdf,.txt,.csv,.md" hidden>
+    <textarea id="in" rows="1" placeholder="काय सांगायचंय?"></textarea>
+    <button class="go" aria-label="पाठवा"><svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+  </form>
+</div>
 
 <nav id="tab"></nav>
 
-<!-- SETTINGS SHEET — THEME PICKER INLINE! -->
 <div id="set">
   <div class="sheet">
-    <h2>⚙️ सेटिंग्ज</h2>
+    <h2>सेटिंग्ज</h2>
 
-    <label>🎨 थीम — 8 Professional Collections</label>
-    <div class="theme-picker" id="themePicker">
-      <button type="button" class="th-btn th-noir on" data-th="noir" data-label="NOIR" data-desc="CORPORATE"></button>
-      <button type="button" class="th-btn th-empire" data-th="empire" data-label="EMPIRE" data-desc="LUXURY"></button>
-      <button type="button" class="th-btn th-verdant" data-th="verdant" data-label="VERDANT" data-desc="WEALTH"></button>
-      <button type="button" class="th-btn th-solar" data-th="solar" data-label="SOLAR" data-desc="ENERGY"></button>
-      <button type="button" class="th-btn th-crimson" data-th="crimson" data-label="CRIMSON" data-desc="POWER"></button>
-      <button type="button" class="th-btn th-amethyst" data-th="amethyst" data-label="AMETHYST" data-desc="CREATIVE"></button>
-      <button type="button" class="th-btn th-arctic" data-th="arctic" data-label="ARCTIC" data-desc="TECH"></button>
-      <button type="button" class="th-btn th-obsidian" data-th="obsidian" data-label="OBSIDIAN" data-desc="MINIMAL"></button>
+    <label>Accent Color</label>
+    <div class="accent-picker" id="accentPicker">
+      <button type="button" class="ac-btn" data-accent="indigo" style="background:#6366f1"></button>
+      <button type="button" class="ac-btn" data-accent="blue" style="background:#3b82f6"></button>
+      <button type="button" class="ac-btn" data-accent="violet" style="background:#8b5cf6"></button>
+      <button type="button" class="ac-btn" data-accent="pink" style="background:#ec4899"></button>
+      <button type="button" class="ac-btn" data-accent="emerald" style="background:#10b981"></button>
+      <button type="button" class="ac-btn" data-accent="amber" style="background:#f59e0b"></button>
+      <button type="button" class="ac-btn" data-accent="red" style="background:#ef4444"></button>
+      <button type="button" class="ac-btn" data-accent="cyan" style="background:#06b6d4"></button>
     </div>
 
     <label for="key">Gemini API Key</label>
@@ -490,7 +369,7 @@ body[data-v=dash] header::after{display:none}
     <label for="md">AI मॉडेल</label>
     <input type="text" id="md" autocomplete="off">
 
-    <label>🗣️ आवाज निवडा</label>
+    <label>आवाज निवडा</label>
     <div class="voice-picker">
       <button type="button" class="v-btn" data-style="dipali">👩 Dipali</button>
       <button type="button" class="v-btn" data-style="swathi">👧 Swathi</button>
@@ -498,9 +377,7 @@ body[data-v=dash] header::after{display:none}
       <button type="button" class="v-btn" data-style="chhava">🧔 Chhava</button>
     </div>
 
-    <div class="row">
-      <button type="button" id="testVoiceBtn" style="background:linear-gradient(135deg,#3b82f6,#1e40af);color:#fff;border:0;font-weight:700">🎙️ प्रोफेशनल व्हॉइस टेस्ट</button>
-    </div>
+    <button type="button" id="testVoiceBtn" style="width:100%;padding:12px;border-radius:10px;border:1px solid var(--accent);background:var(--accent-glow);color:var(--accent-hi);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;margin:8px 0">🎙️ आवाज टेस्ट करा</button>
 
     <label for="s_city">शहर</label>
     <input type="text" id="s_city" placeholder="Latur">
@@ -520,7 +397,6 @@ body[data-v=dash] header::after{display:none}
   </div>
 </div>
 
-<!-- IN-APP BROWSER -->
 <div id="tw">
   <div class="twb">
     <button id="twx" type="button">✕</button>
@@ -528,44 +404,9 @@ body[data-v=dash] header::after{display:none}
     <a id="two" target="_blank" rel="noopener">↗</a>
   </div>
   <iframe id="twf" allow="clipboard-read; clipboard-write; microphone; camera" referrerpolicy="no-referrer"></iframe>
-  <div class="twp">
-    <div class="sub">साइट उघडत नसेल तर ↗ दाबा.</div>
-    <textarea id="twt" rows="2" placeholder="कॉपी केलेला मजकूर इथे पेस्ट करा"></textarea>
-    <div class="row">
-      <button id="twpaste" type="button">📥 पेस्ट</button>
-      <button class="pri" id="twgo" type="button">➤ SATURDAY ला पाठवा</button>
-    </div>
-  </div>
-</div>
-
-<!-- LEDGER -->
-<div id="hs">
-  <div class="sheet">
-    <h2>📒 आजचा हिशोब</h2>
-    <div id="hsum"></div>
-    <label for="h_orders">ऑर्डर्स</label>
-    <input type="number" inputmode="numeric" id="h_orders">
-    <label for="h_cust">ग्राहक</label>
-    <input type="number" inputmode="numeric" id="h_cust">
-    <label for="h_rev">कमाई (₹)</label>
-    <input type="number" inputmode="numeric" id="h_rev">
-    <label for="h_posts">पोस्ट्स</label>
-    <input type="number" inputmode="numeric" id="h_posts">
-    <label for="h_note">नोंद</label>
-    <input type="text" id="h_note">
-    <label for="h_goal">आठवड्याचं ध्येय (₹)</label>
-    <input type="number" inputmode="numeric" id="h_goal">
-    <div id="hlist"></div>
-    <div class="row">
-      <button class="pri" id="hsave" type="button">सेव्ह</button>
-      <button id="hrev" type="button">📊 रिव्ह्यू</button>
-      <button id="hclose" type="button">बंद</button>
-    </div>
-  </div>
 </div>
 
 <script>
-/* ============ CORE APP ============ */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const LS = (k, v) => {
@@ -575,30 +416,24 @@ const LS = (k, v) => {
   }catch(e){ return null; }
 };
 
-/* ============ THEME SWITCHER (inline) ============ */
-const THEME_KEY = "sat_theme";
-function applyTheme(id){
-  if(!id) id = "noir";
-  document.documentElement.setAttribute("data-theme", id);
-  try{ localStorage.setItem(THEME_KEY, id); }catch(e){}
-  $$(".th-btn").forEach(b => b.classList.toggle("on", b.dataset.th === id));
-  console.log("[THEME] applied:", id);
+/* ---------- Accent ---------- */
+const ACCENT_KEY = "sat_accent";
+function applyAccent(a){
+  document.body.dataset.accent = a || "indigo";
+  try{ localStorage.setItem(ACCENT_KEY, a); }catch(e){}
+  $$(".ac-btn").forEach(b => b.classList.toggle("on", b.dataset.accent === a));
 }
-applyTheme(LS(THEME_KEY) || "noir");
+applyAccent(LS(ACCENT_KEY) || "indigo");
+$$(".ac-btn").forEach(b => b.onclick = () => applyAccent(b.dataset.accent));
 
-$$(".th-btn").forEach(btn => {
-  btn.addEventListener("click", () => applyTheme(btn.dataset.th));
-});
-
-/* ============ CLEAN HIST ============ */
+/* ---------- Clean hist ---------- */
 function cleanHist(raw){
   if(!Array.isArray(raw)) return [];
   const out = [];
   for(const m of raw){
     if(!m || typeof m !== "object") continue;
     let role = m.role || (m.r === "u" || m.r === "user" ? "user" : "model");
-    if(role === "u" || role === "user") role = "user";
-    else role = "model";
+    if(role === "u" || role === "user") role = "user"; else role = "model";
     let text = "";
     if(typeof m.text === "string") text = m.text;
     else if(typeof m.t === "string") text = m.t;
@@ -611,7 +446,7 @@ function cleanHist(raw){
   return out;
 }
 
-/* ============ STATE ============ */
+/* ---------- State ---------- */
 let key = LS("key") || "";
 let name = LS("nm") || "";
 let mem = Array.isArray(LS("mem")) ? LS("mem") : [];
@@ -643,30 +478,23 @@ window.Spk = {
     if(this.q.length === 1 && !this._running) this.run();
   },
   stop(){
-    spkId++;
-    window.spkId = spkId;
-    this.q = [];
-    this._running = false;
+    spkId++; window.spkId = spkId;
+    this.q = []; this._running = false;
     try{ speechSynthesis.cancel(); }catch(e){}
-    $$("#orb,.orb,.orb2").forEach(el => el.classList.remove("talk"));
+    $$("#orb,.orb").forEach(el => el.classList.remove("talk"));
   }
 };
 var Spk = window.Spk;
 
-/* ============ TOPICS ============ */
 const TOPICS = ["सायकॉलॉजी","कम्युनिकेशन","मॅनिप्युलेशन","बिझनेस माइंडसेट","सेल्स","मार्केटिंग"];
 
-/* ============ LEDGER ============ */
 function getLedger(){ return LS("ledger") || []; }
 function ledgerTxt(){
   const l = getLedger();
   if(!l.length) return "अजून हिशोब नाही";
-  return l.slice(-7).map(e =>
-    `${e.date}: ऑर्डर ${e.orders||0}, कमाई ₹${e.rev||0}`
-  ).join("\n");
+  return l.slice(-7).map(e => `${e.date}: ऑर्डर ${e.orders||0}, कमाई ₹${e.rev||0}`).join("\n");
 }
 
-/* ============ SYSTEM ============ */
 const SYS = () => {
   const d = new Date();
   const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
@@ -683,7 +511,6 @@ const SYS = () => {
 वेळ: ${d.toLocaleString("mr-IN",{dateStyle:"full",timeStyle:"short"})}.`;
 };
 
-/* ============ HELPERS ============ */
 function esc(s){ return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function mdLite(s){
   return esc(s)
@@ -692,16 +519,16 @@ function mdLite(s){
     .replace(/`(.+?)`/g, "<code>$1</code>");
 }
 
-/* ============ NAV ============ */
-const NAV_ITEMS = [["dash","🏠","होम"],["chat","💬","चॅट"],["tools","🧰","टूल्स"],["prof","👤","प्रोफाइल"]];
+/* ---------- Nav ---------- */
+const NAV = [["dash","Home","<path d=\"M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z\"/><polyline points=\"9 22 9 12 15 12 15 22\"/>"],["chat","Chat","<path d=\"M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z\"/>"],["tools","Tools","<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16\"/>"],["prof","Profile","<path d=\"M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>"]];
 function renderNav(){
   const nav = $("#tab");
   nav.innerHTML = "";
-  NAV_ITEMS.forEach(([id, icon, label]) => {
+  NAV.forEach(([id, label, svg]) => {
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.v = id;
-    b.innerHTML = `<span style="font-size:19px">${icon}</span><span>${label}</span>`;
+    b.innerHTML = `<svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${svg}</svg><span>${label}</span>`;
     b.onclick = () => go(id);
     nav.appendChild(b);
   });
@@ -712,20 +539,20 @@ function go(v){
   if(v === "dash") renderDash();
   if(v === "tools") renderTools();
   if(v === "prof") renderProf();
+  if(v === "chat") renderChips();
 }
 window.go = go;
 
-/* ============ CHIPS ============ */
+/* ---------- Chips ---------- */
 const CHIPS = [
-  ["🎬 रील बनवा", "fill:माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव: "],
+  ["🎬 रील प्लॅन", "fill:माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव: "],
   ["📲 आजचा प्लॅन", "fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन दे"],
   ["📚 सारांश", "fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे"],
-  ["💰 टार्गेट", "fill:आजचा कमाईचा टार्गेट सांग"],
-  ["📒 हिशोब", "open:hs"]
+  ["💰 टार्गेट", "fill:आजचा कमाईचा टार्गेट सांग"]
 ];
 function renderChips(){
   const el = $("#chips");
-  el.innerHTML = "";
+  if(el.children.length) return;
   CHIPS.forEach(([label, action]) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -736,13 +563,13 @@ function renderChips(){
         ta.value = action.slice(5);
         ta.focus();
         autoResize(ta);
-      } else if(action === "open:hs") openLedger();
+      }
     };
     el.appendChild(b);
   });
 }
 
-/* ============ GEMINI ============ */
+/* ---------- Gemini ---------- */
 const MODEL_CHAIN = ["gemini-2.0-flash","gemini-1.5-flash","gemini-1.5-flash-8b","gemini-2.5-flash","gemini-2.0-flash-lite"];
 async function gem(model, body){
   if(!key) throw new Error("आधी सेटिंग्जमध्ये API Key टाका.");
@@ -753,10 +580,7 @@ async function gem(model, body){
   for(const m of models){
     try{
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
-      const res = await fetch(url, {
-        method: "POST", headers: {"Content-Type":"application/json"},
-        body: JSON.stringify(body)
-      });
+      const res = await fetch(url, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body) });
       const j = await res.json();
       if(res.ok){
         if(m !== model){ MODEL = m; LS("model", m); window.MODEL = m; }
@@ -775,37 +599,49 @@ async function gem(model, body){
 }
 window.gem = gem;
 
-/* ============ DASHBOARD ============ */
+/* ---------- Dashboard ---------- */
 function renderDash(){
   const el = $("#dash");
   const u = window.SATURDAY_USER || {};
-  const self = u.self || name || "तुमचं नाव";
+  const self = u.self || name || "Commander";
   const hour = new Date().getHours();
   const greet = hour < 12 ? "शुभ प्रभात" : hour < 17 ? "शुभ दुपार" : "शुभ संध्याकाळ";
+  const topic = TOPICS[Math.floor(Date.now()/864e5) % 6];
   el.innerHTML = `
-    <div class="top">
-      <img src="logo.png" class="logo" alt="SATURDAY" onerror="this.style.display='none'">
-      <div class="hello">${greet}, <b>${esc(self)}</b> 👋</div>
+    <div class="greet">
+      <h2>${greet}, <span>${esc(self)}</span></h2>
+      <p>आजचं लक्ष्य आणि तुमचा प्लॅन तयार आहे</p>
     </div>
-    <div class="orbwrap">
-      <div class="orb2" id="orb2"></div>
-      <div class="wave">${Array.from({length:9},()=>"<i></i>").join("")}</div>
+
+    <div class="hero">
+      <div class="lbl">Today's Focus</div>
+      <div class="topic">${topic}</div>
+      <div class="desc">आजचा ८ मिनिटांचा सारांश आणि प्लॅन तयार आहे. चॅटमध्ये विचारा.</div>
+      <button class="btn" data-act="summary">📖 आजचा सारांश</button>
     </div>
-    <div class="pc">
-      <b>आजचं लक्ष्य</b>
-      <p>${TOPICS[Math.floor(Date.now()/864e5) % 6]} — चॅटमध्ये "आजचा प्लॅन" म्हणा.</p>
-    </div>
-    <div class="g2">
-      <button class="card" data-act="chat"><span class="ci">💬</span><b>चॅट</b><span class="d">SATURDAY शी बोला</span><em>चॅट</em></button>
-      <button class="card" data-act="plan"><span class="ci">📅</span><b>प्लॅन</b><span class="d">सकाळी ७ ते रात्री १०</span><em>प्लॅन</em></button>
-      <button class="card" data-act="ledger"><span class="ci">📒</span><b>हिशोब</b><span class="d">ऑर्डर, कमाई</span><em>हिशोब</em></button>
-      <button class="card" data-act="studio"><span class="ci">🎬</span><b>स्टुडिओ</b><span class="d">व्हिडिओ एडिट</span><em>Pro</em></button>
-    </div>
-    <div class="g3">
-      <button class="card mini" data-act="summary"><b>📚 सारांश</b></button>
-      <button class="card mini" data-act="target"><b>💰 टार्गेट</b></button>
-      <button class="card mini" data-act="reel"><b>🎬 रील</b></button>
-      <button class="card mini" data-act="settings"><b>⚙️ सेटिंग</b></button>
+
+    <div class="section-title">Quick Actions</div>
+    <div class="grid">
+      <button class="action" data-act="chat">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <b>चॅट सुरू करा</b>
+        <span>SATURDAY शी बोला</span>
+      </button>
+      <button class="action" data-act="plan">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <b>आजचा प्लॅन</b>
+        <span>सकाळी ७ ते रात्री १०</span>
+      </button>
+      <button class="action" data-act="ledger">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/><path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/></svg></div>
+        <b>हिशोब</b>
+        <span>ऑर्डर आणि कमाई</span>
+      </button>
+      <button class="action" data-act="target">
+        <div class="ic"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+        <b>कमाई टार्गेट</b>
+        <span>आजचं ध्येय</span>
+      </button>
     </div>
   `;
   el.querySelectorAll("[data-act]").forEach(btn => {
@@ -814,31 +650,28 @@ function renderDash(){
       if(act === "chat") go("chat");
       else if(act === "plan"){ go("chat"); sendQuick("आजचा प्लॅन दे"); }
       else if(act === "ledger") openLedger();
-      else if(act === "studio"){ if(window.openStudioPro) window.openStudioPro(); }
-      else if(act === "summary"){ go("chat"); sendQuick("आजचा सारांश दे"); }
-      else if(act === "target"){ go("chat"); sendQuick("आजचा टार्गेट सांग"); }
-      else if(act === "reel"){ go("chat"); sendQuick("३० सेकंदाची रील प्लॅन बनव"); }
-      else if(act === "settings") openSet();
+      else if(act === "summary"){ go("chat"); sendQuick("आजचा ८ मिनिटांचा पुस्तक सारांश दे"); }
+      else if(act === "target"){ go("chat"); sendQuick("आजचा कमाईचा टार्गेट सांग"); }
     };
   });
 }
 
-/* ============ TOOLS ============ */
+/* ---------- Tools ---------- */
 function renderTools(){
   const el = $("#tools");
   el.innerHTML = `
-    <div class="dh"><h2>🧰 टूल्स</h2><p>रोजची साधनं</p></div>
+    <div class="dh"><h2>टूल्स</h2><p>रोजची साधनं</p></div>
     <div class="fs">
       <input id="toolUrl" placeholder="https://... लिंक टाका">
       <button id="toolGo">उघडा</button>
     </div>
-    <div class="g2">
-      <button class="card" data-tool="weather"><span class="ci">🌤️</span><b>हवामान</b><span class="d">${esc(S.city)}</span><em>पहा</em></button>
-      <button class="card" data-tool="stocks"><span class="ci">📈</span><b>स्टॉक्स</b><span class="d">वॉचलिस्ट</span><em>पहा</em></button>
-      <button class="card" data-tool="youtube"><span class="ci">▶️</span><b>YouTube</b><span class="d">स्टुडिओ</span><em>उघडा</em></button>
-      <button class="card" data-tool="whatsapp"><span class="ci">💬</span><b>WhatsApp</b><span class="d">Web</span><em>उघडा</em></button>
-      <button class="card" data-tool="calendar"><span class="ci">📅</span><b>Calendar</b><span class="d">Google</span><em>उघडा</em></button>
-      <button class="card" data-tool="gmail"><span class="ci">✉️</span><b>Gmail</b><span class="d">ईमेल</span><em>उघडा</em></button>
+    <div class="grid">
+      <button class="action" data-tool="weather"><div class="ic">🌤️</div><b>हवामान</b><span>${esc(S.city)}</span></button>
+      <button class="action" data-tool="stocks"><div class="ic">📈</div><b>स्टॉक्स</b><span>वॉचलिस्ट</span></button>
+      <button class="action" data-tool="youtube"><div class="ic">▶️</div><b>YouTube</b><span>Studio</span></button>
+      <button class="action" data-tool="whatsapp"><div class="ic">💬</div><b>WhatsApp</b><span>Web</span></button>
+      <button class="action" data-tool="gmail"><div class="ic">✉️</div><b>Gmail</b><span>ईमेल</span></button>
+      <button class="action" data-tool="calendar"><div class="ic">📅</div><b>Calendar</b><span>Google</span></button>
     </div>
   `;
   $("#toolGo").onclick = () => {
@@ -852,42 +685,43 @@ function renderTools(){
       else if(t === "stocks"){ go("chat"); sendQuick("आजचे स्टॉक्स सांग"); }
       else if(t === "youtube") openBrowser("https://studio.youtube.com");
       else if(t === "whatsapp") openBrowser("https://web.whatsapp.com");
-      else if(t === "calendar") openBrowser("https://calendar.google.com");
       else if(t === "gmail") openBrowser("https://mail.google.com");
+      else if(t === "calendar") openBrowser("https://calendar.google.com");
     };
   });
 }
 
-/* ============ PROFILE ============ */
+/* ---------- Profile ---------- */
 function renderProf(){
   const el = $("#prof");
   const u = window.SATURDAY_USER || {};
   el.innerHTML = `
-    <div class="dh"><h2>👤 प्रोफाइल</h2><p>तुमची माहिती</p></div>
+    <div class="dh"><h2>प्रोफाइल</h2><p>तुमची माहिती</p></div>
     <div class="pc">
-      <b>${esc(u.self || name || "Guest")}</b>
-      <p>
-        हाक: ${esc(u.call || "बॉस")}<br>
-        ID: <b>${esc(u.id || "SAT-XXXX")}</b><br>
-        कॉलेज: ${esc(u.college || "—")}<br>
-        Sign: ${esc(u.sign || "—")}
-      </p>
-    </div>
-    <div class="g2">
-      <button class="card" data-p="edit"><span class="ci">⚙️</span><b>सेटिंग्ज</b><span class="d">API Key, थीम</span><em>उघडा</em></button>
-      <button class="card" data-p="ledger"><span class="ci">📒</span><b>हिशोब</b><span class="d">ऑर्डर</span><em>उघडा</em></button>
-      <button class="card" data-p="logout"><span class="ci">🚪</span><b>लॉगआउट</b><span class="d">प्रोफाइल बंद</span><em>Logout</em></button>
+      <div class="lbl">Name</div>
+      <div class="val">${esc(u.self || name || "Guest")}</div>
     </div>
     <div class="pc">
-      <b>SATURDAY</b>
-      <p>Version 5.0 · Premium AI Assistant</p>
+      <div class="lbl">हाक</div>
+      <div class="val">${esc(u.call || "बॉस")}</div>
+    </div>
+    <div class="pc">
+      <div class="lbl">Customer ID</div>
+      <div class="val">${esc(u.id || "SAT-XXXX")}</div>
+    </div>
+    <div class="pc">
+      <div class="lbl">कॉलेज</div>
+      <div class="val">${esc(u.college || "—")}</div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <button class="action" data-p="edit"><div class="ic">⚙️</div><b>सेटिंग्ज</b><span>API key, आवाज</span></button>
+      <button class="action" data-p="logout"><div class="ic">🚪</div><b>लॉगआउट</b><span>प्रोफाइल बंद</span></button>
     </div>
   `;
   el.querySelectorAll("[data-p]").forEach(btn => {
     btn.onclick = () => {
       const p = btn.dataset.p;
       if(p === "edit") openSet();
-      else if(p === "ledger") openLedger();
       else if(p === "logout"){
         if(window.SATURDAY_AUTH) window.SATURDAY_AUTH.logout();
         else location.reload();
@@ -896,7 +730,7 @@ function renderProf(){
   });
 }
 
-/* ============ CHAT ============ */
+/* ---------- Chat ---------- */
 function addMsg(role, text){
   const log = $("#log");
   const div = document.createElement("div");
@@ -932,15 +766,9 @@ async function sendMessage(){
     const contents = hist
       .filter(m => m && typeof m.text === "string" && m.text.trim())
       .slice(-16)
-      .map(m => ({
-        role: (m.role === "user" || m.role === "u") ? "user" : "model",
-        parts: [{ text: String(m.text).trim() }]
-      }));
+      .map(m => ({ role: (m.role === "user" || m.role === "u") ? "user" : "model", parts: [{ text: String(m.text).trim() }] }));
     if(!contents.length) throw new Error("काही नाही");
-    const body = {
-      systemInstruction: { parts: [{ text: SYS() }] },
-      contents
-    };
+    const body = { systemInstruction: { parts: [{ text: SYS() }] }, contents };
     const j = await gem(MODEL, body);
     const parts = j.candidates?.[0]?.content?.parts || [];
     const reply = parts.map(p => p.text || "").join("").trim() || "उत्तर नाही.";
@@ -955,14 +783,13 @@ async function sendMessage(){
   }
 }
 
-/* ============ MIC ============ */
+/* ---------- Mic ---------- */
 let recog = null, listening = false;
 function initRecog(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR) return null;
   const r = new SR();
-  r.lang = "mr-IN";
-  r.continuous = false;
+  r.lang = "mr-IN"; r.continuous = false;
   r.onresult = e => {
     const ta = $("#in");
     ta.value = (ta.value ? ta.value + " " : "") + e.results[0][0].transcript;
@@ -975,10 +802,10 @@ function initRecog(){
 function autoResize(ta){
   if(!ta) return;
   ta.style.height = "auto";
-  ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
+  ta.style.height = Math.min(ta.scrollHeight, 110) + "px";
 }
 
-/* ============ SHEETS ============ */
+/* ---------- Sheets ---------- */
 function openSet(){
   $("#key").value = key;
   $("#nm").value = name;
@@ -987,26 +814,17 @@ function openSet(){
   $("#s_tasks").value = S.tasks;
   $("#memv").textContent = mem.length ? mem.join("\n") : "आठवणी नाहीत.";
   $$(".v-btn").forEach(b => b.classList.toggle("on", b.dataset.style === S.voiceStyle));
-  $$(".th-btn").forEach(b => b.classList.toggle("on", b.dataset.th === (LS(THEME_KEY) || "noir")));
+  $$(".ac-btn").forEach(b => b.classList.toggle("on", b.dataset.accent === (LS(ACCENT_KEY) || "indigo")));
   $("#set").classList.add("open");
 }
 function closeSet(){ $("#set").classList.remove("open"); }
 
 function openLedger(){
   const l = getLedger();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date().toISOString().slice(0,10);
   const rec = l.find(x => x.date === today) || {};
-  $("#h_orders").value = rec.orders || "";
-  $("#h_cust").value = rec.cust || "";
-  $("#h_rev").value = rec.rev || "";
-  $("#h_posts").value = rec.posts || "";
-  $("#h_note").value = rec.note || "";
-  $("#h_goal").value = LS("week_goal") || "";
-  $("#hlist").innerHTML = l.slice(-7).reverse().map(e =>
-    `<div style="font-size:12px;color:var(--mut);padding:4px 0;border-bottom:1px solid var(--hi-c)">${esc(e.date)} — ₹${e.rev||0}</div>`
-  ).join("");
-  $("#hsum").textContent = "एकूण: " + l.length;
-  $("#hs").classList.add("open");
+  const sum = l.reduce((s,x) => s + (x.rev||0), 0);
+  alert(`आज: ऑर्डर ${rec.orders||0}, कमाई ₹${rec.rev||0}\nएकूण: ₹${sum}`);
 }
 function openBrowser(url){
   $("#twn").textContent = url;
@@ -1015,39 +833,11 @@ function openBrowser(url){
   $("#tw").classList.add("open");
 }
 
-/* ============ STARS ============ */
-function initStars(){
-  const c = $("#stars");
-  if(!c) return;
-  const ctx = c.getContext("2d");
-  let W, H, stars = [];
-  function resize(){
-    W = c.width = innerWidth;
-    H = c.height = innerHeight;
-    stars = Array.from({length:50}, () => ({
-      x: Math.random()*W, y: Math.random()*H,
-      r: Math.random()*1.3+0.2, a: Math.random()*0.5+0.15, s: Math.random()*0.25+0.05
-    }));
-  }
-  function draw(){
-    ctx.clearRect(0,0,W,H);
-    stars.forEach(st => {
-      st.y -= st.s; if(st.y < 0) st.y = H;
-      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,7);
-      ctx.fillStyle = `rgba(180,210,255,${st.a})`; ctx.fill();
-    });
-    requestAnimationFrame(draw);
-  }
-  resize(); addEventListener("resize", resize); draw();
-}
-
-/* ============ BIND ============ */
+/* ---------- Events ---------- */
 function bindEvents(){
   $("#f").addEventListener("submit", e => { e.preventDefault(); sendMessage(); });
   $("#in").addEventListener("input", e => autoResize(e.target));
-  $("#in").addEventListener("keydown", e => {
-    if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); }
-  });
+  $("#in").addEventListener("keydown", e => { if(e.key === "Enter" && !e.shiftKey){ e.preventDefault(); sendMessage(); } });
 
   $("#mic").onclick = () => {
     if(!recog) recog = initRecog();
@@ -1055,7 +845,6 @@ function bindEvents(){
     if(listening){ recog.stop(); return; }
     try{ recog.start(); listening = true; $("#mic").classList.add("on"); }catch(e){}
   };
-  $("#wb").onclick = () => $("#mic").click();
   $("#vb").onclick = () => {
     voiceOn = !voiceOn; LS("voice", voiceOn);
     $("#vb").classList.toggle("on", voiceOn);
@@ -1075,6 +864,7 @@ function bindEvents(){
     window.MODEL = MODEL;
     closeSet();
     $("#subline").textContent = name ? `${name} · SATURDAY` : "तुमचा राईट हँड पार्टनर";
+    renderDash();
   };
   $("#cm").onclick = () => { mem = []; LS("mem", mem); $("#memv").textContent = "पुसल्या."; };
   $("#cc").onclick = () => { hist = []; LS("hist", hist); $("#log").innerHTML = ""; };
@@ -1089,86 +879,44 @@ function bindEvents(){
   });
 
   $("#testVoiceBtn").onclick = () => {
-    console.log("[TEST] Voice test clicked");
-    if(window.SAT_SPEAK){
-      window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल आवाज आहे.");
-    } else {
-      alert("Voice script लोड झाला नाही. पेज reload करा.");
-    }
+    if(window.SAT_SPEAK) window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल आवाज आहे.");
+    else alert("Voice script लोड झाला नाही.");
   };
 
   $("#twx").onclick = () => { $("#tw").classList.remove("open"); $("#twf").src = "about:blank"; };
-  $("#twgo").onclick = () => {
-    const t = $("#twt").value.trim();
-    if(!t) return;
-    $("#tw").classList.remove("open");
-    go("chat");
-    $("#in").value = t;
-    autoResize($("#in"));
-    sendMessage();
-  };
-
-  $("#hsave").onclick = () => {
-    const today = new Date().toISOString().slice(0,10);
-    const l = getLedger();
-    const rec = {
-      date: today,
-      orders: +$("#h_orders").value || 0,
-      cust: +$("#h_cust").value || 0,
-      rev: +$("#h_rev").value || 0,
-      posts: +$("#h_posts").value || 0,
-      note: $("#h_note").value.trim()
-    };
-    const idx = l.findIndex(x => x.date === today);
-    if(idx >= 0) l[idx] = rec; else l.push(rec);
-    LS("ledger", l);
-    LS("week_goal", +$("#h_goal").value || 0);
-    $("#hs").classList.remove("open");
-    alert("✅ सेव्ह झाला");
-  };
-  $("#hrev").onclick = () => {
-    $("#hs").classList.remove("open");
-    go("chat");
-    sendQuick("आठवड्याचा हिशोब रिव्ह्यू कर");
-  };
-  $("#hclose").onclick = () => $("#hs").classList.remove("open");
 
   window.addEventListener("saturday:login", e => {
     const p = e.detail || {};
     name = p.self || p.name || name;
     $("#subline").textContent = name ? `${name} · SATURDAY` : "तुमचा राईट हँड पार्टनर";
-    renderDash();
-    renderProf();
+    renderDash(); renderProf();
   });
 }
 
-/* ============ BOOT ============ */
+/* ---------- Boot ---------- */
 function boot(){
   renderNav();
-  renderChips();
   renderDash();
   renderTools();
   renderProf();
   bindEvents();
-  initStars();
   go("dash");
   $("#vb").classList.toggle("on", voiceOn);
   if(name) $("#subline").textContent = `${name} · SATURDAY`;
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
-  console.log("[BOOT] SATURDAY v5.0 ready. Theme:", LS(THEME_KEY) || "noir");
+  console.log("[SATURDAY] Clean layout ready");
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 </script>
+
 <script src="studio-pro-patch.js"></script>
-<script src="voice-pro.js"></script>
-<script src="themes-holistic.js"></script>
+<script src="voice-gemini.js"></script>
+<script src="icon-pro.js"></script>
 <script src="linkreader.js"></script>
 <script src="auth.js"></script>
-</body>
-</html>
 
 </body>
 </html>
