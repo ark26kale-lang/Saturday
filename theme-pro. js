@@ -1,218 +1,143 @@
 /* ============================================================
-   SATURDAY — 8 Premium Themes v5.0
-   FIXED: data-theme on <html> (works before body exists)
+   SATURDAY — Theme Engine v8.0 (Self-Healing + 8 Themes)
    ============================================================ */
 (function(){
 "use strict";
-if(window.__SAT_THEME_8__) return;
-window.__SAT_THEME_8__ = true;
+if(window.__SAT_THEME_V8__) return;
+window.__SAT_THEME_V8__ = true;
 
 const THEMES = [
-  { id:"noir", label:"NOIR", desc:"Corporate",
-    bg:"#05070f", bg2:"#0a1020", card:"#0e1628", cardHi:"#1a2742", cardLo:"#060a18",
-    accent:"#3b82f6", accent2:"#8fc0ff", accentDark:"#1e40af",
-    glow:"rgba(59,130,246,0.28)", txt:"#eef4ff", mut:"#7a8fc0",
-    gold:"#f6d58a", sky:"#8fc0ff", org:"#3b82f6",
-    hi:"rgba(143,192,255,0.28)", dark:"rgba(0,4,12,0.65)",
-    sh1:"rgba(0,4,12,0.75)", sh2:"rgba(0,4,12,0.92)",
-    h1:"linear-gradient(90deg,#8fc0ff,#3b82f6 45%,#eef4ff)",
-    swatch:"radial-gradient(circle at 30% 25%,#8fc0ff,#3b82f6 55%,#05070f)" },
-
-  { id:"empire", label:"EMPIRE", desc:"Luxury",
-    bg:"#080604", bg2:"#16120a", card:"#211a0d", cardHi:"#3d3020", cardLo:"#0f0a04",
-    accent:"#e8c47c", accent2:"#f6d58a", accentDark:"#a67c3a",
-    glow:"rgba(232,196,124,0.26)", txt:"#fff5d6", mut:"#b8a070",
-    gold:"#f6d58a", sky:"#e8c47c", org:"#e8a03a",
-    hi:"rgba(246,213,138,0.34)", dark:"rgba(8,6,4,0.70)",
-    sh1:"rgba(8,6,4,0.78)", sh2:"rgba(8,6,4,0.94)",
-    h1:"linear-gradient(90deg,#f6d58a,#e8a03a 45%,#fff5d6)",
-    swatch:"radial-gradient(circle at 30% 25%,#f6d58a,#e8a03a 55%,#080604)" },
-
-  { id:"verdant", label:"VERDANT", desc:"Wealth",
-    bg:"#030f0a", bg2:"#081a12", card:"#0b2418", cardHi:"#153828", cardLo:"#04140c",
-    accent:"#10b981", accent2:"#6ee7b7", accentDark:"#047857",
-    glow:"rgba(16,185,129,0.26)", txt:"#e6fff5", mut:"#7ab89a",
-    gold:"#f0d878", sky:"#6ee7b7", org:"#10b981",
-    hi:"rgba(110,231,183,0.30)", dark:"rgba(2,8,5,0.68)",
-    sh1:"rgba(2,8,5,0.76)", sh2:"rgba(2,8,5,0.92)",
-    h1:"linear-gradient(90deg,#6ee7b7,#10b981 45%,#e6fff5)",
-    swatch:"radial-gradient(circle at 30% 25%,#6ee7b7,#10b981 55%,#030f0a)" },
-
-  { id:"solar", label:"SOLAR", desc:"Energy",
-    bg:"#0d0705", bg2:"#1e100c", card:"#2a1610", cardHi:"#45261c", cardLo:"#150a06",
-    accent:"#ff6b35", accent2:"#ffb08a", accentDark:"#c24415",
-    glow:"rgba(255,107,53,0.28)", txt:"#ffefe6", mut:"#b88a80",
-    gold:"#ffd166", sky:"#ffb08a", org:"#ff6b35",
-    hi:"rgba(255,176,138,0.30)", dark:"rgba(12,6,4,0.68)",
-    sh1:"rgba(12,6,4,0.76)", sh2:"rgba(12,6,4,0.92)",
-    h1:"linear-gradient(90deg,#ffb08a,#ff6b35 45%,#ffefe6)",
-    swatch:"radial-gradient(circle at 30% 25%,#ffb08a,#ff6b35 55%,#0d0705)" },
-
-  { id:"crimson", label:"CRIMSON", desc:"Power",
-    bg:"#0a0303", bg2:"#1a0606", card:"#26090a", cardHi:"#400e0f", cardLo:"#140404",
-    accent:"#ef4444", accent2:"#fca5a5", accentDark:"#991b1b",
-    glow:"rgba(239,68,68,0.28)", txt:"#fff1f1", mut:"#c08888",
-    gold:"#ffd166", sky:"#fca5a5", org:"#ef4444",
-    hi:"rgba(252,165,165,0.30)", dark:"rgba(8,2,2,0.70)",
-    sh1:"rgba(8,2,2,0.78)", sh2:"rgba(8,2,2,0.94)",
-    h1:"linear-gradient(90deg,#fca5a5,#ef4444 45%,#fff1f1)",
-    swatch:"radial-gradient(circle at 30% 25%,#fca5a5,#ef4444 55%,#0a0303)" },
-
-  { id:"amethyst", label:"AMETHYST", desc:"Creative",
-    bg:"#0a0412", bg2:"#140828", card:"#1c0f38", cardHi:"#2a1752", cardLo:"#0f0720",
-    accent:"#a855f7", accent2:"#d8b4fe", accentDark:"#7c3aed",
-    glow:"rgba(168,85,247,0.28)", txt:"#f5ebff", mut:"#b69ade",
-    gold:"#e0c8ff", sky:"#d8b4fe", org:"#a855f7",
-    hi:"rgba(216,180,254,0.30)", dark:"rgba(6,2,10,0.70)",
-    sh1:"rgba(6,2,10,0.78)", sh2:"rgba(6,2,10,0.94)",
-    h1:"linear-gradient(90deg,#d8b4fe,#a855f7 45%,#f5ebff)",
-    swatch:"radial-gradient(circle at 30% 25%,#d8b4fe,#a855f7 55%,#0a0412)" },
-
-  { id:"arctic", label:"ARCTIC", desc:"Tech",
-    bg:"#04141a", bg2:"#082228", card:"#0b3038", cardHi:"#124552", cardLo:"#051a20",
-    accent:"#06b6d4", accent2:"#67e8f9", accentDark:"#0891b2",
-    glow:"rgba(6,182,212,0.28)", txt:"#ecfeff", mut:"#7ab4c4",
-    gold:"#a5f3fc", sky:"#67e8f9", org:"#06b6d4",
-    hi:"rgba(103,232,249,0.30)", dark:"rgba(2,10,14,0.70)",
-    sh1:"rgba(2,10,14,0.78)", sh2:"rgba(2,10,14,0.94)",
-    h1:"linear-gradient(90deg,#67e8f9,#06b6d4 45%,#ecfeff)",
-    swatch:"radial-gradient(circle at 30% 25%,#67e8f9,#06b6d4 55%,#04141a)" },
-
-  { id:"obsidian", label:"OBSIDIAN", desc:"Minimal",
-    bg:"#0a0a0a", bg2:"#141414", card:"#1a1a1a", cardHi:"#2a2a2a", cardLo:"#0a0a0a",
-    accent:"#e4e4e7", accent2:"#ffffff", accentDark:"#a1a1aa",
-    glow:"rgba(228,228,231,0.18)", txt:"#f4f4f5", mut:"#a1a1aa",
-    gold:"#fafafa", sky:"#e4e4e7", org:"#e4e4e7",
-    hi:"rgba(255,255,255,0.20)", dark:"rgba(0,0,0,0.75)",
-    sh1:"rgba(0,0,0,0.80)", sh2:"rgba(0,0,0,0.95)",
-    h1:"linear-gradient(90deg,#ffffff,#e4e4e7 45%,#a1a1aa)",
-    swatch:"radial-gradient(circle at 30% 25%,#ffffff,#888888 55%,#0a0a0a)" }
+  {id:"noir",label:"NOIR",desc:"CORPORATE",c1:"#8fc0ff",c2:"#3b82f6",c3:"#05070f",bg:"#05070f",bg2:"#0a1020",card:"#0e1628",cardHi:"#1a2742",cardLo:"#060a18",accent:"#3b82f6",accent2:"#8fc0ff",accentDark:"#1e40af",glow:"rgba(59,130,246,0.28)",txt:"#eef4ff",mut:"#7a8fc0",gold:"#f6d58a",hi:"rgba(143,192,255,0.28)",dark:"rgba(0,4,12,0.65)",sh1:"rgba(0,4,12,0.75)",sh2:"rgba(0,4,12,0.92)",h1:"linear-gradient(90deg,#8fc0ff,#3b82f6 45%,#eef4ff)"},
+  {id:"empire",label:"EMPIRE",desc:"LUXURY",c1:"#f6d58a",c2:"#e8a03a",c3:"#080604",bg:"#080604",bg2:"#16120a",card:"#211a0d",cardHi:"#3d3020",cardLo:"#0f0a04",accent:"#e8c47c",accent2:"#f6d58a",accentDark:"#a67c3a",glow:"rgba(232,196,124,0.26)",txt:"#fff5d6",mut:"#b8a070",gold:"#f6d58a",hi:"rgba(246,213,138,0.34)",dark:"rgba(8,6,4,0.70)",sh1:"rgba(8,6,4,0.78)",sh2:"rgba(8,6,4,0.94)",h1:"linear-gradient(90deg,#f6d58a,#e8a03a 45%,#fff5d6)"},
+  {id:"verdant",label:"VERDANT",desc:"WEALTH",c1:"#6ee7b7",c2:"#10b981",c3:"#030f0a",bg:"#030f0a",bg2:"#081a12",card:"#0b2418",cardHi:"#153828",cardLo:"#04140c",accent:"#10b981",accent2:"#6ee7b7",accentDark:"#047857",glow:"rgba(16,185,129,0.26)",txt:"#e6fff5",mut:"#7ab89a",gold:"#f0d878",hi:"rgba(110,231,183,0.30)",dark:"rgba(2,8,5,0.68)",sh1:"rgba(2,8,5,0.76)",sh2:"rgba(2,8,5,0.92)",h1:"linear-gradient(90deg,#6ee7b7,#10b981 45%,#e6fff5)"},
+  {id:"solar",label:"SOLAR",desc:"ENERGY",c1:"#ffb08a",c2:"#ff6b35",c3:"#0d0705",bg:"#0d0705",bg2:"#1e100c",card:"#2a1610",cardHi:"#45261c",cardLo:"#150a06",accent:"#ff6b35",accent2:"#ffb08a",accentDark:"#c24415",glow:"rgba(255,107,53,0.28)",txt:"#ffefe6",mut:"#b88a80",gold:"#ffd166",hi:"rgba(255,176,138,0.30)",dark:"rgba(12,6,4,0.68)",sh1:"rgba(12,6,4,0.76)",sh2:"rgba(12,6,4,0.92)",h1:"linear-gradient(90deg,#ffb08a,#ff6b35 45%,#ffefe6)"},
+  {id:"crimson",label:"CRIMSON",desc:"POWER",c1:"#fca5a5",c2:"#ef4444",c3:"#0a0303",bg:"#0a0303",bg2:"#1a0606",card:"#26090a",cardHi:"#400e0f",cardLo:"#140404",accent:"#ef4444",accent2:"#fca5a5",accentDark:"#991b1b",glow:"rgba(239,68,68,0.28)",txt:"#fff1f1",mut:"#c08888",gold:"#ffd166",hi:"rgba(252,165,165,0.30)",dark:"rgba(8,2,2,0.70)",sh1:"rgba(8,2,2,0.78)",sh2:"rgba(8,2,2,0.94)",h1:"linear-gradient(90deg,#fca5a5,#ef4444 45%,#fff1f1)"},
+  {id:"amethyst",label:"AMETHYST",desc:"CREATIVE",c1:"#d8b4fe",c2:"#a855f7",c3:"#0a0412",bg:"#0a0412",bg2:"#140828",card:"#1c0f38",cardHi:"#2a1752",cardLo:"#0f0720",accent:"#a855f7",accent2:"#d8b4fe",accentDark:"#7c3aed",glow:"rgba(168,85,247,0.28)",txt:"#f5ebff",mut:"#b69ade",gold:"#e0c8ff",hi:"rgba(216,180,254,0.30)",dark:"rgba(6,2,10,0.70)",sh1:"rgba(6,2,10,0.78)",sh2:"rgba(6,2,10,0.94)",h1:"linear-gradient(90deg,#d8b4fe,#a855f7 45%,#f5ebff)"},
+  {id:"arctic",label:"ARCTIC",desc:"TECH",c1:"#67e8f9",c2:"#06b6d4",c3:"#04141a",bg:"#04141a",bg2:"#082228",card:"#0b3038",cardHi:"#124552",cardLo:"#051a20",accent:"#06b6d4",accent2:"#67e8f9",accentDark:"#0891b2",glow:"rgba(6,182,212,0.28)",txt:"#ecfeff",mut:"#7ab4c4",gold:"#a5f3fc",hi:"rgba(103,232,249,0.30)",dark:"rgba(2,10,14,0.70)",sh1:"rgba(2,10,14,0.78)",sh2:"rgba(2,10,14,0.94)",h1:"linear-gradient(90deg,#67e8f9,#06b6d4 45%,#ecfeff)"},
+  {id:"obsidian",label:"OBSIDIAN",desc:"MINIMAL",c1:"#ffffff",c2:"#888888",c3:"#0a0a0a",bg:"#0a0a0a",bg2:"#141414",card:"#1a1a1a",cardHi:"#2a2a2a",cardLo:"#0a0a0a",accent:"#e4e4e7",accent2:"#ffffff",accentDark:"#a1a1aa",glow:"rgba(228,228,231,0.18)",txt:"#f4f4f5",mut:"#a1a1aa",gold:"#fafafa",hi:"rgba(255,255,255,0.20)",dark:"rgba(0,0,0,0.75)",sh1:"rgba(0,0,0,0.80)",sh2:"rgba(0,0,0,0.95)",h1:"linear-gradient(90deg,#ffffff,#e4e4e7 45%,#a1a1aa)"}
 ];
 
-/* ---------- Build CSS ---------- */
 function buildCSS(){
-  return THEMES.map(t => `
-html[data-theme="${t.id}"]{
-  --bg:${t.bg}; --bg2:${t.bg2}; --card:${t.card}; --card-hi:${t.cardHi}; --card-lo:${t.cardLo};
-  --accent:${t.accent}; --accent2:${t.accent2}; --accent-dark:${t.accentDark};
-  --accent-glow:${t.glow};
-  --txt:${t.txt}; --mut:${t.mut};
-  --blue:${t.sky}; --sky:${t.sky}; --org:${t.org}; --gold:${t.gold};
-  --hi-c:${t.hi}; --dark-c:${t.dark}; --sh-c1:${t.sh1}; --sh-c2:${t.sh2};
-  --h1-grad:${t.h1};
-  --card-grad:linear-gradient(160deg,${t.cardHi} 0%,${t.card} 45%,${t.cardLo} 100%);
-  --btn-grad:linear-gradient(180deg,${t.accent2} 0%,${t.accent} 45%,${t.accentDark} 100%);
-}
-`).join("\n") + `
-html[data-theme]{
-  background:
-    radial-gradient(900px 520px at 85% -8%, var(--accent-glow), transparent),
-    radial-gradient(700px 420px at -10% 105%, var(--accent-glow), transparent),
-    var(--bg) !important;
-  color: var(--txt);
-}
-body{background:transparent!important}
-[data-theme] header{background:rgba(0,0,0,.72)!important;backdrop-filter:blur(16px)!important;box-shadow:0 8px 30px #000a!important;border-bottom:0!important}
-[data-theme] header::after{background:linear-gradient(90deg,transparent,var(--accent),var(--accent2),var(--accent),transparent)!important}
-[data-theme] h1{background:var(--h1-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 0 10px var(--accent-glow))!important}
-[data-theme] .sub{color:var(--mut)!important}
-[data-theme] .orb,[data-theme] .orb2{background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--accent2) 22%,var(--accent) 45%,var(--accent-dark) 70%,var(--bg) 100%)!important;box-shadow:0 0 24px var(--accent-glow),0 0 48px var(--accent-glow),inset 0 0 20px rgba(255,255,255,.35)!important}
-[data-theme] .ib,[data-theme] .chips button,[data-theme] .row button,[data-theme] .att{background:var(--card-grad)!important;border:1px solid var(--hi-c)!important;color:var(--txt)!important;box-shadow:inset 0 1px 0 var(--hi-c),0 4px 14px var(--sh-c1)!important}
-[data-theme] .mic,[data-theme] .go,[data-theme] .row .pri,[data-theme] .fs button{background:var(--btn-grad)!important;color:#fff!important;border:0!important;box-shadow:0 6px 20px var(--sh-c2),0 0 24px var(--accent-glow),inset 0 2px 0 rgba(255,255,255,.28)!important}
-[data-theme] .card,[data-theme] .tl,[data-theme] .pc,[data-theme] .a{background:var(--card-grad)!important;border:1px solid var(--hi-c)!important;box-shadow:0 8px 26px var(--sh-c2),inset 0 1px 0 var(--hi-c)!important}
-[data-theme] .a{border-left:3px solid var(--accent)!important}
-[data-theme] .a b{color:var(--accent2)!important}
-[data-theme] .u{background:var(--btn-grad)!important;color:#fff!important;box-shadow:0 6px 18px var(--accent-glow)!important}
-[data-theme] form{background:rgba(0,0,0,.88)!important;border-top:1px solid var(--hi-c)!important;box-shadow:0 -8px 28px var(--sh-c2)!important}
-[data-theme] textarea,[data-theme] .sheet input,[data-theme] .sheet textarea,[data-theme] .fs input{background:var(--bg)!important;border:1px solid var(--dark-c)!important;color:var(--txt)!important;box-shadow:inset 0 2px 6px var(--sh-c1)!important}
-[data-theme] textarea:focus,[data-theme] .sheet input:focus{border-color:var(--accent)!important;box-shadow:inset 0 2px 6px var(--sh-c1),0 0 0 3px var(--accent-glow)!important;outline:0}
-[data-theme] nav{background:rgba(0,0,0,.92)!important;border-top:1px solid var(--hi-c)!important;box-shadow:0 -8px 28px var(--sh-c2)!important}
-[data-theme] nav button{color:var(--mut)!important}
-[data-theme] nav button.on{color:var(--accent2)!important;text-shadow:0 0 10px var(--accent-glow)!important}
-[data-theme] .sheet{background:var(--card-grad)!important;border-top:2px solid var(--accent)!important;box-shadow:0 -12px 40px var(--sh-c2)!important}
-[data-theme] .sheet h2{color:var(--accent2)!important}
-[data-theme] .sheet label{color:var(--mut)!important}
-[data-theme] .wave i{background:linear-gradient(180deg,var(--accent2),var(--accent))!important}
-[data-theme] .stat{color:var(--accent2)!important;text-shadow:0 0 10px var(--accent-glow)!important}
-[data-theme] .card b,[data-theme] .pc b,[data-theme] .tl b{color:var(--accent2)!important}
-[data-theme] .card em{background:var(--accent)!important;color:#fff!important;border:0!important;font-weight:700}
-[data-theme] .hello b{background:var(--h1-grad)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-[data-theme] #stars{opacity:.5;filter:saturate(.9)}
-[data-theme] .ci{color:var(--accent2)!important;filter:drop-shadow(0 0 6px var(--accent-glow))!important}
-
-.theme-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
-.th-btn{position:relative;height:62px;border-radius:14px;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;box-shadow:inset 0 2px 4px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.5),0 4px 12px rgba(0,0,0,.55);transition:transform .12s,box-shadow .15s}
-.th-btn:active{transform:translateY(2px) scale(.96)}
-.th-btn.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3),inset 0 2px 4px rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.7)}
-.th-btn::after{content:attr(data-label);position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000,0 0 6px #000;letter-spacing:.06em}
-.th-btn::before{content:attr(data-desc);position:absolute;top:4px;left:0;right:0;text-align:center;font-size:7.5px;font-weight:600;color:rgba(255,255,255,.75);text-shadow:0 1px 2px #000;letter-spacing:.04em}
-`;
+  let css = "";
+  THEMES.forEach(t => {
+    css += `html[data-theme="${t.id}"]{
+      --bg:${t.bg};--bg2:${t.bg2};--card:${t.card};--card-hi:${t.cardHi};--card-lo:${t.cardLo};
+      --accent:${t.accent};--accent2:${t.accent2};--accent-dark:${t.accentDark};
+      --accent-glow:${t.glow};--txt:${t.txt};--mut:${t.mut};
+      --blue:${t.accent2};--sky:${t.accent2};--org:${t.accent};--gold:${t.gold};
+      --hi-c:${t.hi};--dark-c:${t.dark};--sh-c1:${t.sh1};--sh-c2:${t.sh2};
+      --h1-grad:${t.h1};
+      --card-grad:linear-gradient(160deg,${t.cardHi},${t.card} 45%,${t.cardLo});
+      --btn-grad:linear-gradient(180deg,${t.accent2},${t.accent} 45%,${t.accentDark});
+    }\n`;
+  });
+  css += `
+  html[data-theme]{background:var(--bg)!important;color:var(--txt)!important}
+  body[data-theme],body{background:transparent!important;color:var(--txt)!important}
+  .theme-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+  .th-btn{position:relative;height:62px;border-radius:14px;border:2px solid transparent;cursor:pointer;padding:0;overflow:hidden;box-shadow:inset 0 2px 4px rgba(255,255,255,.25),0 4px 12px rgba(0,0,0,.5);transition:transform .1s}
+  .th-btn:active{transform:scale(.95)}
+  .th-btn.on{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35)}
+  .th-btn::after{content:attr(data-label);position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}
+  .th-btn::before{content:attr(data-desc);position:absolute;top:4px;left:0;right:0;text-align:center;font-size:7.5px;font-weight:600;color:rgba(255,255,255,.75);text-shadow:0 1px 2px #000}
+  `;
+  const s = document.createElement("style");
+  s.id = "sat-theme-style";
+  s.textContent = css;
+  document.head.appendChild(s);
 }
 
-/* ---------- Inject CSS immediately ---------- */
-const styleEl = document.createElement("style");
-styleEl.textContent = buildCSS();
-document.head.appendChild(styleEl);
-
-/* ---------- Theme API ---------- */
 const KEY = "sat_theme";
-
 function applyTheme(id){
   if(!id) id = "noir";
   document.documentElement.setAttribute("data-theme", id);
+  document.body.setAttribute("data-theme", id);
   try{ localStorage.setItem(KEY, id); }catch(e){}
   document.querySelectorAll(".th-btn").forEach(b => b.classList.toggle("on", b.dataset.th === id));
-  console.log("[THEME] applied:", id);
 }
 
-window.SAT_THEME = {
-  get(){ try{ return localStorage.getItem(KEY) || "noir"; } catch(e){ return "noir"; } },
-  set: applyTheme,
-  list: THEMES.map(t => ({ id:t.id, label:t.label, desc:t.desc })),
-  cycle(){
-    const cur = this.get();
-    const idx = THEMES.findIndex(t => t.id === cur);
-    const next = THEMES[(idx + 1) % THEMES.length].id;
-    applyTheme(next);
-    return next;
-  }
-};
-
-/* ---------- Apply immediately (works even before body exists) ---------- */
-applyTheme(window.SAT_THEME.get());
-
-/* ---------- Inject picker into settings ---------- */
-function injectPicker(){
+function injectIntoSheet(){
   const sheet = document.querySelector("#set .sheet");
-  if(!sheet) return setTimeout(injectPicker, 300);
-  if(sheet.querySelector(".theme-picker")) return;
-
-  const h2 = sheet.querySelector("h2");
-  const wrap = document.createElement("div");
-  wrap.innerHTML = `
-    <label style="display:block;font-size:12px;color:var(--mut);margin:12px 0 6px;font-weight:600">🎨 थीम — 8 Premium Collections</label>
+  if(!sheet) return false;
+  if(sheet.querySelector("#satThemeBlock")) return true;
+  const block = document.createElement("div");
+  block.id = "satThemeBlock";
+  block.innerHTML = `
+    <label style="display:block;font-size:12.5px;color:var(--mut);margin:12px 0 6px;font-weight:700">🎨 थीम निवडा — 8 Premium Collections</label>
     <div class="theme-picker">
-      ${THEMES.map(t => `<button type="button" class="th-btn" data-th="${t.id}" data-label="${t.label}" data-desc="${t.desc}" style="background:${t.swatch}"></button>`).join("")}
+      ${THEMES.map(t => `<button type="button" class="th-btn" data-th="${t.id}" data-label="${t.label}" data-desc="${t.desc}" style="background:radial-gradient(circle at 30% 25%,${t.c1},${t.c2} 55%,${t.c3})"></button>`).join("")}
+    </div>`;
+  const h2 = sheet.querySelector("h2");
+  if(h2 && h2.nextSibling) sheet.insertBefore(block, h2.nextSibling);
+  else sheet.insertBefore(block, sheet.firstChild);
+  applyTheme(localStorage.getItem(KEY) || "noir");
+  return true;
+}
+
+/* हेडरमध्ये थेम बटण ॲड करा जेणेकरून लगेच दिसेल */
+function injectHeaderButton(){
+  if(document.getElementById("satThemeBtn")) return;
+  const header = document.querySelector("header");
+  if(!header) return;
+  const btn = document.createElement("button");
+  btn.id = "satThemeBtn";
+  btn.className = "ib";
+  btn.title = "Theme";
+  btn.textContent = "🎨";
+  btn.onclick = () => {
+    const set = document.getElementById("set");
+    if(set){ set.classList.add("open"); injectIntoSheet(); }
+    const modal = document.getElementById("satThemeModal");
+    if(!modal) openThemeModal();
+    else modal.remove();
+  };
+  header.appendChild(btn);
+}
+
+function openThemeModal(){
+  const m = document.createElement("div");
+  m.id = "satThemeModal";
+  m.style.cssText = "position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:18px";
+  m.innerHTML = `<div style="width:100%;max-width:420px;background:#0b1224;border:1px solid #3b82f6;border-radius:20px;padding:18px;color:#fff">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b style="font-size:16px">🎨 थीम निवडा (8 Themes)</b>
+      <button id="satTmClose" style="background:none;border:0;color:#fff;font-size:20px">✕</button>
     </div>
-  `;
-  if(h2 && h2.parentNode === sheet){
-    h2.parentNode.insertBefore(wrap, h2.nextSibling);
-  } else {
-    sheet.insertBefore(wrap, sheet.firstChild);
-  }
-  applyTheme(window.SAT_THEME.get());
+    <div class="theme-picker">
+      ${THEMES.map(t => `<button type="button" class="th-btn" data-th="${t.id}" data-label="${t.label}" data-desc="${t.desc}" style="background:radial-gradient(circle at 30% 25%,${t.c1},${t.c2} 55%,${t.c3})"></button>`).join("")}
+    </div>
+  </div>`;
+  document.body.appendChild(m);
+  m.querySelector("#satTmClose").onclick = () => m.remove();
+  m.addEventListener("click", e => { if(e.target === m) m.remove(); });
+  applyTheme(localStorage.getItem(KEY) || "noir");
 }
 
 document.addEventListener("click", e => {
   const btn = e.target.closest(".th-btn");
-  if(btn && btn.dataset.th) applyTheme(btn.dataset.th);
+  if(btn && btn.dataset.th){
+    applyTheme(btn.dataset.th);
+    const m = document.getElementById("satThemeModal");
+    if(m) setTimeout(()=>m.remove(), 250);
+  }
 }, { passive: true });
 
-if(document.readyState === "loading"){
-  document.addEventListener("DOMContentLoaded", injectPicker);
-} else {
-  injectPicker();
-}
+buildCSS();
+applyTheme(localStorage.getItem(KEY) || "noir");
 
-console.log("[THEME-PRO] v5.0 loaded, 8 themes ready");
+function boot(){
+  injectHeaderButton();
+  injectIntoSheet();
+  const obs = new MutationObserver(() => {
+    injectHeaderButton();
+    const set = document.getElementById("set");
+    if(set && set.classList.contains("open")) injectIntoSheet();
+  });
+  obs.observe(document.body, { childList: true, subtree: true });
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+else boot();
+
+window.SAT_THEME = { set: applyTheme, get: () => localStorage.getItem(KEY) || "noir" };
+console.log("[THEME v8] 8 themes ready");
 })();
