@@ -17,6 +17,7 @@ export default async function handler(req, res) {
     res.setHeader('Content-Length', buf.length);
     return res.status(200).send(buf);
   } catch (error) {
-    return res.status(500).json({ error: error.message });
+    console.error('TTS Error:', error);
+    return res.status(500).json({ error: 'TTS failed', detail: error.message });
   }
 }
