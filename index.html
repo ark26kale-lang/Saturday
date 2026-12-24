@@ -23,10 +23,8 @@ body{
   font-family:"Mukta","Inter",system-ui,sans-serif;
   color:#f8fafc;
 }
-
-/* Header */
 header{
-  display:flex;align-items:center;gap:10px;padding:12px 14px;
+  display:flex;align-items:center;gap:8px;padding:12px 14px;
   position:relative;z-index:10;
 }
 .orb{
@@ -51,7 +49,6 @@ h1{font-size:18px;font-weight:800;letter-spacing:-.01em}
 .ib.on{background:var(--accent,#38bdf8);border-color:transparent;color:#041018}
 .ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 
-/* HUD */
 .hud{position:relative;height:32px;overflow:hidden;flex:none;perspective:140px;z-index:1}
 .grid{
   position:absolute;left:-60%;right:-60%;bottom:0;height:160%;
@@ -66,20 +63,17 @@ h1{font-size:18px;font-weight:800;letter-spacing:-.01em}
   color:var(--accent,#38bdf8);letter-spacing:.16em;opacity:.85;
 }
 
-/* Views */
 #dash,#tools,#prof{display:none;flex:1;overflow-y:auto;padding:10px 14px 98px}
 body[data-v=dash] #dash,body[data-v=tools] #tools,body[data-v=prof] #prof{display:block}
 #chat{display:none;flex:1;flex-direction:column;min-height:0}
 body[data-v=chat] #chat{display:flex}
 body[data-v=dash] .hud,body[data-v=prof] .hud,body[data-v=tools] .hud{display:none}
 
-/* Chat */
 #log{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
 .m{max-width:90%;padding:11px 14px;border-radius:16px;line-height:1.55;font-size:15px;white-space:pre-wrap;word-wrap:break-word}
 .u{align-self:flex-end;color:#fff;border-bottom-right-radius:4px}
 .a{align-self:flex-start;border-bottom-left-radius:4px}
 .a b{font-weight:700}
-.a .sp{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:8px;font-size:12.5px;cursor:pointer}
 .err{color:#f87171}
 
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none;flex:none}
@@ -88,7 +82,6 @@ body[data-v=dash] .hud,body[data-v=prof] .hud,body[data-v=tools] .hud{display:no
   flex:none;border:1px solid rgba(255,255,255,.2);border-radius:20px;
   padding:7px 13px;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;
   background:rgba(255,255,255,.08);color:#fff;
-  display:inline-flex;align-items:center;gap:6px;
 }
 
 form{
@@ -98,6 +91,7 @@ form{
 textarea{
   flex:1;padding:11px 14px;font-size:15px;font-family:inherit;
   resize:none;max-height:110px;min-height:42px;color:#fff;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;
 }
 .mic,.go,.att{
   border:0;border-radius:50%;width:44px;height:44px;flex:none;cursor:pointer;
@@ -106,7 +100,6 @@ textarea{
 .mic.on{background:#ef4444!important;color:#fff!important;animation:pulse 1s infinite}
 .mic svg,.go svg,.att svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
 
-/* Nav */
 nav{display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));position:relative;z-index:10}
 nav button{
   flex:1;background:none;border:0;color:inherit;opacity:.65;
@@ -116,7 +109,6 @@ nav button{
 nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9}
 nav button.on{opacity:1}
 
-/* Dashboard Hero + Orb */
 .dash-hero{margin-bottom:14px;position:relative;overflow:hidden}
 .dash-hero .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;opacity:.75;margin-bottom:5px}
 .dash-hero .topic{font-size:19px;font-weight:800;margin-bottom:4px}
@@ -143,7 +135,6 @@ nav button.on{opacity:1}
 .orb2.talk+.wave i{animation:wv .9s ease-in-out infinite;opacity:1}
 @keyframes wv{50%{height:24px}}
 
-/* Cards */
 .dash-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dash-grid.mini{grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .card{
@@ -161,25 +152,23 @@ nav button.on{opacity:1}
 .dash-grid.mini .card{padding:10px 6px;align-items:center;text-align:center;min-height:72px;justify-content:center}
 .dash-grid.mini .card b{font-size:11.5px}
 
-/* Headers, Tools, Profile */
 .dh{margin-bottom:14px}
 .dh h2{font-size:20px;font-weight:800}
 .dh p{font-size:13px;opacity:.72;margin-top:2px}
 .fs{display:flex;gap:8px;margin-bottom:14px}
-.fs input{flex:1;padding:11px 13px;font-size:14px;font-family:inherit;color:#fff}
-.fs button{padding:0 16px;font-weight:700;font-family:inherit;border:0;cursor:pointer}
+.fs input{flex:1;padding:11px 13px;font-size:14px;font-family:inherit;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px}
+.fs button{padding:0 16px;font-weight:700;font-family:inherit;border:0;cursor:pointer;border-radius:12px;background:var(--accent,#38bdf8);color:#041018}
 .pc{padding:14px;margin-bottom:10px}
 .pc .lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.65;margin-bottom:4px}
 .pc .val{font-size:15px;font-weight:700}
 .pc p{font-size:13px;opacity:.8;margin-top:5px;line-height:1.5}
 
-/* Sheets */
 #set,#hs{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);display:none;align-items:flex-end;z-index:30}
 #set.open,#hs.open{display:flex}
-.sheet{width:100%;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto;color:#fff}
+.sheet{width:100%;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;overflow-y:auto;color:#fff;background:#0d1224}
 .sheet h2{font-size:18px;font-weight:800;margin-bottom:12px}
 .sheet label{display:block;font-size:11.5px;font-weight:700;opacity:.7;margin:14px 0 6px}
-.sheet input[type=password],.sheet input[type=text],.sheet input[type=number],.sheet textarea{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:#fff}
+.sheet input[type=password],.sheet input[type=text],.sheet input[type=number],.sheet textarea{width:100%;padding:11px 13px;font-size:15px;font-family:inherit;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px}
 .sheet textarea{min-height:68px}
 .row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
 .row button{flex:1;min-width:100px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-weight:700;cursor:pointer}
@@ -189,7 +178,6 @@ nav button.on{opacity:1}
 .v-btn{padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .v-btn.on{background:var(--accent,#38bdf8);color:#041018;border-color:transparent}
 
-/* In-App Browser */
 #tw{position:fixed;inset:0;z-index:40;background:#000;display:none;flex-direction:column}
 #tw.open{display:flex}
 .twb{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;border-bottom:1px solid rgba(255,255,255,.15);background:#0b1020}
@@ -239,7 +227,6 @@ nav button.on{opacity:1}
 
 <nav id="tab"></nav>
 
-<!-- SETTINGS SHEET -->
 <div id="set">
   <div class="sheet">
     <h2>सेटिंग्ज</h2>
@@ -311,7 +298,6 @@ nav button.on{opacity:1}
   </div>
 </div>
 
-<!-- IN-APP BROWSER -->
 <div id="tw">
   <div class="twb">
     <button id="twx" type="button">✕</button>
@@ -329,7 +315,6 @@ nav button.on{opacity:1}
   </div>
 </div>
 
-<!-- DAILY LEDGER SHEET -->
 <div id="hs">
   <div class="sheet">
     <h2>📒 आजचा हिशोब</h2>
@@ -357,7 +342,7 @@ nav button.on{opacity:1}
 
 <script>
 /* ============================================================
-   SATURDAY — Core Application (Full Features + Artistic Themes)
+   SATURDAY — Core Application v9.0 (Final Integrated)
    ============================================================ */
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -368,7 +353,6 @@ const LS = (k, v) => {
   }catch(e){ return null; }
 };
 
-/* ---------- Clean old hist entries ---------- */
 function cleanHist(raw){
   if(!Array.isArray(raw)) return [];
   const out = [];
@@ -384,7 +368,6 @@ function cleanHist(raw){
   return out;
 }
 
-/* ---------- State ---------- */
 let key = LS("key") || "";
 let name = LS("nm") || "";
 let mem = Array.isArray(LS("mem")) ? LS("mem") : [];
@@ -408,7 +391,6 @@ window.S = {
 var S = window.S;
 window.MODEL = MODEL;
 
-/* ---------- Global Spk ---------- */
 var spkId = 0;
 window.spkId = spkId;
 
@@ -432,7 +414,6 @@ window.Spk = {
 };
 var Spk = window.Spk;
 
-/* ---------- Topics ---------- */
 const TOPICS = [
   "सायकॉलॉजी",
   "कम्युनिकेशन",
@@ -442,7 +423,6 @@ const TOPICS = [
   "मार्केटिंग"
 ];
 
-/* ---------- Ledger ---------- */
 function getLedger(){ return LS("ledger") || []; }
 function ledgerTxt(){
   const l = getLedger();
@@ -453,7 +433,6 @@ function ledgerTxt(){
 }
 window.ledgerTxt = ledgerTxt;
 
-/* ---------- System Prompt (Full Original) ---------- */
 const SYS = () => {
   const d = new Date();
   const doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 864e5);
@@ -470,38 +449,28 @@ const SYS = () => {
 तू एक अत्यंत प्रोफेशनल, शिस्तबद्ध आणि स्मार्ट असिस्टंट आहेस.
 बॉसच्या रुटीनचा तू स्वतः फॉलो-अप घेतोस.
 नेहमी फक्त मराठीत बोल. थेट, डीटेल्ड पण क्लिअर. हाजी हाजी करू नको, खुशामत करू नको.
-जे खरं आहे तेच सांग; एखादी गोष्ट माहीत नसेल किंवा खात्री नसेल तर तसं स्पष्ट सांग. बॉस चुकत असेल तर सरळ सांग.
+जे खरं आहे तेच सांग; माहीत नसेल तर स्पष्ट सांग. बॉस चुकत असेल तर सरळ सांग.
 
-उत्तराची पद्धत नेहमी: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे (डीटेल्ड पण क्लिअर). शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव.
+उत्तराची पद्धत: पहिली ओळ = थेट उत्तर १ ओळीत. नंतर ३ ते ४ मुद्दे. शेवटी "आजची कृती:" म्हणून १ कृती. उत्तर बोलून ऐकवता येईल इतकं सोपं ठेव.
 
-तुझी कामं:
-(१) रोज ८ मिनिटांचा पुस्तक सारांश + १ कृती; आजचा विषय: ${TOPICS[doy % 6]}.
-(२) रोजचा प्लॅनर: सकाळी ७ ते रात्री १० वेळापत्रक दे. बॉसचं ध्येय आठवड्याला १ करोड कमावणं आहे; त्यासाठी रोजचा टार्गेट दे आणि रात्री प्रामाणिक फीडबॅक दे.
-(३) YouTube/Instagram साठी कंटेंट, स्क्रिप्ट, शूटिंग प्लॅन दे.
-(४) WhatsApp/Email मेसेजचं उत्तर लिहून दे.
-(५) अॅप बनवून दे.
-
-बॉसचा खरा हिशोब (शेवटचे ७ दिवस):
-${ledgerTxt()}
-
+आजचा विषय: ${TOPICS[doy % 6]}.
+बॉसचा खरा हिशोब (शेवटचे ७ दिवस): ${ledgerTxt()}
 बॉसची कामांची यादी (tasks): ${S.tasks || "अजून नाही"}.
-तुझ्याकडे टूल्स आहेत: ईमेल, कॅलेंडर, YouTube स्टॅट्स, WhatsApp लिंक, हवामान, स्टॉक्स, अलार्म, गेम्स. गरज असेल तेव्हा वापर.
 आत्ताची तारीख-वेळ: ${d.toLocaleString("mr-IN", {dateStyle:"full", timeStyle:"short"})}.
 बॉसबद्दल आठवणी: ${mem.length ? mem.join("; ") : "अजून काही नाही"}.`;
 
   if(customSkills.length){
-    sys += `\n\nतुझ्याकडे खालील कस्टम स्किल्स (APIs) उपलब्ध आहेत:\n`;
+    sys += `\n\nकस्टम स्किल्स (APIs):\n`;
     customSkills.forEach(s => { sys += `- ${s.name}: ${s.url}\n`; });
   }
   return sys;
 };
 
-/* ---------- Custom Skills ---------- */
 function renderSkills(){
   const el = document.getElementById("customSkillsList");
   if(!el) return;
   if(!customSkills.length){
-    el.innerHTML = "अजून कोणतीही स्किल ॲड केलेली नाही.";
+    el.innerHTML = "अजून कोणतीही स्किल नाही.";
     return;
   }
   el.innerHTML = customSkills.map((s, i) => `
@@ -517,52 +486,38 @@ window.removeSkill = index => {
   renderSkills();
 };
 
-/* ---------- Chips ---------- */
 const CHIPS = [
   ["🎬 रील बनवा", "fill:माझ्यासाठी या विषयावर ३० सेकंदाची रील बनव: "],
-  ["📲 प्लॅन → कॅलेंडर", "fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव आणि त्यात कामांची यादी टाक"],
-  ["📚 आजचा सारांश", "fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे आणि १ कृती सांग"],
-  ["💰 आजचा टार्गेट", "fill:आजचा कमाईचा टार्गेट आणि त्यासाठी काय करायचं ते सांग"],
+  ["📲 प्लॅन → कॅलेंडर", "fill:आजचा सकाळी ७ ते रात्री १० चा प्लॅन बनव"],
+  ["📚 आजचा सारांश", "fill:आजचा ८ मिनिटांचा पुस्तक सारांश दे"],
+  ["💰 आजचा टार्गेट", "fill:आजचा कमाईचा टार्गेट सांग"],
   ["📒 हिशोब", "open:hs"],
   ["🧩 स्किल्स", "open:set"]
 ];
 
-/* ---------- Gemini with Model Fallback ---------- */
 const FUNCS = [];
 const TOOLS = {};
 window.FUNCS = FUNCS;
 window.TOOLS = TOOLS;
 
-const MODEL_CHAIN = [
-  "gemini-2.0-flash",
-  "gemini-1.5-flash",
-  "gemini-1.5-flash-8b",
-  "gemini-2.5-flash",
-  "gemini-2.0-flash-lite"
-];
+const MODEL_CHAIN = ["gemini-2.0-flash","gemini-1.5-flash","gemini-1.5-flash-8b","gemini-2.5-flash","gemini-2.0-flash-lite"];
 
 async function gem(model, body){
   if(!key) throw new Error("आधी सेटिंग्जमध्ये Gemini API Key टाका.");
   const models = [];
   if(model) models.push(model);
   for(const m of MODEL_CHAIN){ if(!models.includes(m)) models.push(m); }
-
   let lastErr = null;
   for(const m of models){
     try{
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent?key=${encodeURIComponent(key)}`;
       const res = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
+        method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body)
       });
       const j = await res.json();
       if(res.ok){
-        if(m !== model){
-          MODEL = m;
-          LS("model", m);
-          window.MODEL = m;
-        }
+        if(m !== model){ MODEL = m; LS("model", m); window.MODEL = m; }
         return j;
       }
       const msg = j.error?.message || ("HTTP " + res.status);
@@ -570,7 +525,7 @@ async function gem(model, body){
       if(!/high demand|overloaded|unavailable|503|429|quota|try again/i.test(msg)) throw lastErr;
     }catch(e){
       lastErr = e;
-      if(!/high demand|overloaded|unavailable|503|429|quota|try again|fetch|network|failed/i.test(e.message || "")) throw e;
+      if(!/high demand|overloaded|unavailable|503|429|quota|try again|fetch|network/i.test(e.message||"")) throw e;
     }
     await new Promise(r => setTimeout(r, 400));
   }
@@ -578,10 +533,7 @@ async function gem(model, body){
 }
 window.gem = gem;
 
-/* ---------- Helpers ---------- */
-function esc(s){
-  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-}
+function esc(s){ return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function mdLite(s){
   return esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
@@ -591,7 +543,6 @@ function mdLite(s){
 window.esc = esc;
 window.mdLite = mdLite;
 
-/* ---------- Nav ---------- */
 const NAV_ITEMS = [
   ["dash", "Home", '<path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>'],
   ["chat", "Chat", '<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>'],
@@ -624,7 +575,7 @@ window.go = go;
 
 function renderChips(){
   const el = $("#chips");
-  el.innerHTML = "";
+  if(el.children.length) return;
   CHIPS.forEach(([label, action]) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -635,17 +586,21 @@ function renderChips(){
         ta.value = action.slice(5);
         ta.focus();
         autoResize(ta);
-      } else if(action === "open:hs"){
-        openLedger();
-      } else if(action === "open:set"){
-        openSet();
-      }
+      } else if(action === "open:hs") openLedger();
+      else if(action === "open:set") openSet();
     };
     el.appendChild(b);
   });
 }
 
-/* ---------- Dashboard (Restored Orb + HUD + Mini Cards + Studio Pro) ---------- */
+function openStudio(){
+  if(typeof window.openStudioPro === "function"){
+    window.openStudioPro();
+  } else {
+    alert("Studio Pro लोड झाला नाही. कृपया पेज reload करा.");
+  }
+}
+
 function renderDash(){
   const el = $("#dash");
   const u = window.SATURDAY_USER || {};
@@ -662,7 +617,7 @@ function renderDash(){
         <div class="wave">${Array.from({length: 9}, () => "<i></i>").join("")}</div>
       </div>
       <div class="topic">${topic}</div>
-      <div class="desc">आजचा ८ मिनिटांचा सारांश आणि प्लॅन तयार आहे. चॅटमध्ये विचारा.</div>
+      <div class="desc">आजचा ८ मिनिटांचा सारांश आणि प्लॅन तयार आहे.</div>
       <button class="btn" data-act="summary">📖 आजचा सारांश</button>
     </div>
 
@@ -707,7 +662,7 @@ function renderDash(){
       if(act === "chat") go("chat");
       else if(act === "plan"){ go("chat"); sendQuick("आजचा प्लॅन दे"); }
       else if(act === "ledger") openLedger();
-      else if(act === "studio"){ if(window.openStudioPro) window.openStudioPro(); }
+      else if(act === "studio") openStudio();
       else if(act === "summary"){ go("chat"); sendQuick("आजचा ८ मिनिटांचा पुस्तक सारांश दे"); }
       else if(act === "target"){ go("chat"); sendQuick("आजचा कमाईचा टार्गेट सांग"); }
       else if(act === "reel"){ go("chat"); sendQuick("माझ्यासाठी ३० सेकंदाची रील प्लॅन बनव"); }
@@ -716,7 +671,6 @@ function renderDash(){
   });
 }
 
-/* ---------- Tools (Restored All 8) ---------- */
 function renderTools(){
   const el = $("#tools");
   el.innerHTML = `
@@ -726,43 +680,26 @@ function renderTools(){
       <button id="toolGo">उघडा</button>
     </div>
     <div class="dash-grid">
-      <button class="card" data-tool="weather">
-        <span class="ic">🌤️</span><b>हवामान</b><span>${esc(S.city)}</span><em>पहा</em>
-      </button>
-      <button class="card" data-tool="stocks">
-        <span class="ic">📈</span><b>स्टॉक्स</b><span>वॉचलिस्ट</span><em>पहा</em>
-      </button>
-      <button class="card" data-tool="youtube">
-        <span class="ic">▶️</span><b>YouTube</b><span>स्टॅट्स / स्टुडिओ</span><em>उघडा</em>
-      </button>
-      <button class="card" data-tool="whatsapp">
-        <span class="ic">💬</span><b>WhatsApp</b><span>मेसेज लिंक</span><em>उघडा</em>
-      </button>
-      <button class="card" data-tool="calendar">
-        <span class="ic">📅</span><b>Calendar</b><span>Google Calendar</span><em>उघडा</em>
-      </button>
-      <button class="card" data-tool="gmail">
-        <span class="ic">✉️</span><b>Gmail</b><span>ईमेल</span><em>उघडा</em>
-      </button>
-      <button class="card" data-tool="studio">
-        <span class="ic">🎬</span><b>Studio Pro</b><span>व्हिडिओ एडिटर</span><em>उघडा</em>
-      </button>
-      <button class="card" data-tool="ledger">
-        <span class="ic">📒</span><b>हिशोब</b><span>आजची नोंद</span><em>उघडा</em>
-      </button>
+      <button class="card" data-tool="weather"><span class="ic">🌤️</span><b>हवामान</b><span>${esc(S.city)}</span><em>पहा</em></button>
+      <button class="card" data-tool="stocks"><span class="ic">📈</span><b>स्टॉक्स</b><span>वॉचलिस्ट</span><em>पहा</em></button>
+      <button class="card" data-tool="youtube"><span class="ic">▶️</span><b>YouTube</b><span>स्टुडिओ</span><em>उघडा</em></button>
+      <button class="card" data-tool="whatsapp"><span class="ic">💬</span><b>WhatsApp</b><span>Web</span><em>उघडा</em></button>
+      <button class="card" data-tool="calendar"><span class="ic">📅</span><b>Calendar</b><span>Google</span><em>उघडा</em></button>
+      <button class="card" data-tool="gmail"><span class="ic">✉️</span><b>Gmail</b><span>ईमेल</span><em>उघडा</em></button>
+      <button class="card" data-tool="studio"><span class="ic">🎬</span><b>Studio Pro</b><span>व्हिडिओ एडिटर</span><em>उघडा</em></button>
+      <button class="card" data-tool="ledger"><span class="ic">📒</span><b>हिशोब</b><span>आजची नोंद</span><em>उघडा</em></button>
     </div>
   `;
 
   $("#toolGo").onclick = () => {
     const url = $("#toolUrl").value.trim();
-    if(!url) return;
-    openBrowser(url);
+    if(url) openBrowser(url);
   };
 
   el.querySelectorAll("[data-tool]").forEach(btn => {
     btn.onclick = () => {
       const t = btn.dataset.tool;
-      if(t === "studio"){ if(window.openStudioPro) window.openStudioPro(); }
+      if(t === "studio") openStudio();
       else if(t === "ledger") openLedger();
       else if(t === "weather"){ go("chat"); sendQuick("आजचं हवामान सांग"); }
       else if(t === "stocks"){ go("chat"); sendQuick("आजचे स्टॉक्स अपडेट सांग"); }
@@ -774,7 +711,6 @@ function renderTools(){
   });
 }
 
-/* ---------- Profile ---------- */
 function renderProf(){
   const el = $("#prof");
   const u = window.SATURDAY_USER || {};
@@ -789,12 +725,7 @@ function renderProf(){
     <div class="pc">
       <div class="lbl">User</div>
       <div class="val">${esc(self)}</div>
-      <p>
-        हाक: ${esc(call)}<br>
-        Customer ID: <b>${esc(id)}</b><br>
-        कॉलेज: ${esc(college)}<br>
-        Signature: ${esc(sign)}
-      </p>
+      <p>हाक: ${esc(call)}<br>Customer ID: <b>${esc(id)}</b><br>कॉलेज: ${esc(college)}<br>Signature: ${esc(sign)}</p>
     </div>
     <div class="dash-grid">
       <button class="card" data-p="edit"><span class="ic">⚙️</span><b>सेटिंग्ज</b><span>API Key, आवाज, थीम</span><em>उघडा</em></button>
@@ -803,7 +734,7 @@ function renderProf(){
     </div>
     <div class="pc" style="margin-top:12px">
       <div class="lbl">SATURDAY</div>
-      <p>Version 8.0 · Premium AI Assistant<br>तुमचा राईट हँड पार्टनर</p>
+      <p>Version 9.0 · Premium AI Assistant</p>
     </div>
   `;
 
@@ -820,16 +751,12 @@ function renderProf(){
   });
 }
 
-/* ---------- Chat ---------- */
 function addMsg(role, text){
   const log = $("#log");
   const div = document.createElement("div");
   div.className = "m " + (role === "u" ? "u" : "a");
-  if(role === "a"){
-    div.innerHTML = mdLite(text);
-  } else {
-    div.textContent = text;
-  }
+  if(role === "a") div.innerHTML = mdLite(text);
+  else div.textContent = text;
   log.appendChild(div);
   log.scrollTop = log.scrollHeight;
   return div;
@@ -927,7 +854,6 @@ async function sendMessage(){
     LS("hist", hist);
 
     if(voiceOn && window.Spk) Spk.push(reply);
-
   }catch(e){
     const msg = e.message || "त्रुटी";
     const friendly = /high demand|overloaded|unavailable|503|429|quota/i.test(msg)
@@ -939,8 +865,8 @@ async function sendMessage(){
     busy = false;
   }
 }
+window.sendMessage = sendMessage;
 
-/* ---------- Speech Recognition ---------- */
 let recog = null;
 let listening = false;
 
@@ -967,8 +893,8 @@ function autoResize(ta){
   ta.style.height = "auto";
   ta.style.height = Math.min(ta.scrollHeight, 120) + "px";
 }
+window.autoResize = autoResize;
 
-/* ---------- Settings Sheet ---------- */
 function openSet(){
   $("#key").value = key;
   $("#nm").value = name;
@@ -988,7 +914,6 @@ function openSet(){
 }
 function closeSet(){ $("#set").classList.remove("open"); }
 
-/* ---------- Full Ledger Sheet ---------- */
 function openLedger(){
   const l = getLedger();
   const today = new Date().toISOString().slice(0, 10);
@@ -1006,7 +931,6 @@ function openLedger(){
   $("#hs").classList.add("open");
 }
 
-/* ---------- In-App Browser ---------- */
 function openBrowser(url){
   $("#twn").textContent = url;
   $("#twf").src = url;
@@ -1014,7 +938,6 @@ function openBrowser(url){
   $("#tw").classList.add("open");
 }
 
-/* ---------- Events ---------- */
 function bindEvents(){
   $("#f").addEventListener("submit", e => { e.preventDefault(); sendMessage(); });
   $("#in").addEventListener("input", e => autoResize(e.target));
@@ -1093,8 +1016,7 @@ function bindEvents(){
     if(!n || !u) return alert("नाव आणि URL दोन्ही भरा");
     customSkills.push({ name: n, url: u });
     LS("custom_skills", customSkills);
-    $("#skillName").value = "";
-    $("#skillUrl").value = "";
+    $("#skillName").value = ""; $("#skillUrl").value = "";
     renderSkills();
   };
 
@@ -1113,21 +1035,13 @@ function bindEvents(){
   $("#testVoiceBtn").onclick = () => {
     if(window.SAT_SPEAK){
       window.SAT_SPEAK("नमस्कार! मी SATURDAY आहे. हा माझा प्रोफेशनल Gemini Neural आवाज आहे.");
-    } else {
-      alert("Voice script लोड झाला नाही.");
-    }
+    } else alert("Voice script लोड झाला नाही.");
   };
 
-  /* In-app browser */
-  $("#twx").onclick = () => {
-    $("#tw").classList.remove("open");
-    $("#twf").src = "about:blank";
-  };
+  $("#twx").onclick = () => { $("#tw").classList.remove("open"); $("#twf").src = "about:blank"; };
   $("#twpaste").onclick = async () => {
-    try{
-      const t = await navigator.clipboard.readText();
-      $("#twt").value = t;
-    }catch(e){ alert("Clipboard वाचता आला नाही"); }
+    try{ const t = await navigator.clipboard.readText(); $("#twt").value = t; }
+    catch(e){ alert("Clipboard वाचता आला नाही"); }
   };
   $("#twgo").onclick = () => {
     const t = $("#twt").value.trim();
@@ -1140,7 +1054,6 @@ function bindEvents(){
     sendMessage();
   };
 
-  /* Ledger */
   $("#hsave").onclick = () => {
     const today = new Date().toISOString().slice(0, 10);
     const l = getLedger();
@@ -1162,11 +1075,10 @@ function bindEvents(){
   $("#hrev").onclick = () => {
     $("#hs").classList.remove("open");
     go("chat");
-    sendQuick("आठवड्याचा हिशोब रिव्ह्यू कर आणि पुढच्या आठवड्याचं ध्येय सांग");
+    sendQuick("आठवड्याचा हिशोब रिव्ह्यू कर");
   };
   $("#hclose").onclick = () => $("#hs").classList.remove("open");
 
-  /* PWA Install */
   window.addEventListener("beforeinstallprompt", e => {
     e.preventDefault();
     installPrompt = e;
@@ -1179,17 +1091,14 @@ function bindEvents(){
     $("#ins").style.display = "none";
   };
 
-  /* Auth login event */
   window.addEventListener("saturday:login", e => {
     const p = e.detail || {};
     name = p.self || p.name || name;
     $("#subline").textContent = name ? `${name} · SATURDAY` : "तुमचा राईट हँड पार्टनर";
-    renderDash();
-    renderProf();
+    renderDash(); renderProf();
   });
 }
 
-/* ---------- Boot ---------- */
 function boot(){
   renderNav();
   renderDash();
@@ -1203,13 +1112,13 @@ function boot(){
   if("serviceWorker" in navigator){
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
-  console.log("[BOOT] SATURDAY v8.0 Full Features + Artistic Themes ready");
+  console.log("[BOOT] SATURDAY v9.0 ready");
 }
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
 else boot();
 </script>
 
-<!-- Load order: Themes → Voice → Icons → Studio → Link → Auth -->
+<!-- Load order -->
 <script src="theme-artistic.js"></script>
 <script src="voice-gemini.js"></script>
 <script src="icon-pro.js"></script>
@@ -1218,6 +1127,6 @@ else boot();
 <script src="project-agent.js"></script>
 <script src="linkreader.js"></script>
 <script src="auth.js"></script>
-</body>
+
 </body>
 </html>
