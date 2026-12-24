@@ -74,7 +74,6 @@ function injectIntoSheet(){
   return true;
 }
 
-/* हेडरमध्ये थेम बटण ॲड करा जेणेकरून लगेच दिसेल */
 function injectHeaderButton(){
   if(document.getElementById("satThemeBtn")) return;
   const header = document.querySelector("header");
